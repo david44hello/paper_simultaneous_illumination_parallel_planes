@@ -1,7 +1,9 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{xcolor,eso-pic,needspace}
 \definecolor{slatenavy}{HTML}{4A607A}
@@ -37,11 +39,14 @@
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\area}{\operatorname{area}}
 \newcommand{\vertset}{\operatorname{vert}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
 
 \title[Simultaneous illumination and Hadwiger's conjecture]{Martini and Soltan's (1999) Planar Illumination Problem Is Solved, and Hadwiger's (1957) Conjecture Holds for 4D Convex Hulls of Six Parallel Planar Sets}
 \author{Dave Goel}
 \subjclass[2020]{Primary 52A20; Secondary 52A10, 52C17, 52A37}
-\keywords{Hadwiger illumination conjecture, simultaneous illumination, illumination number, planar convex bodies, projections of convex bodies, circular arcs, antipodal points, parallelotopes}
+\keywords{Hadwiger illumination conjecture, simultaneous illumination, illumination number, planar convex bodies, projections of convex bodies, codimension-two projections, circular arcs, antipodal points, parallelotopes}
 
 \begin{document}
 
@@ -54,11 +59,12 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Martini and Soltan (1999) asked for the least number $b(t,d)$ of directions that always suffice to illuminate $t$ convex bodies in $\mathbb{R}^d$ at the same time, where the bodies do not hide each other. We solve this problem in the plane: $b(t,2)=4,6,7,9$ for $t=1,2,3,4$, and $b(t,2)=2t$ for all $t\ge 5$. For $t\ge 5$ this improves the upper bound $2t+1$ of Soltan. We also compare the number of directions that $t$ planar bodies need with the largest number of pairwise disjoint intervals of illuminating directions at their boundary points, and we determine all pairs of values that occur. Then we use planar bodies as the fibers of bodies in higher dimensions. Hadwiger's illumination conjecture says that every convex body in $\mathbb{R}^d$ can be illuminated by at most $2^d$ directions, and that only parallelotopes need all $2^d$. We prove it, with the case of equality, for all convex bodies in $\mathbb{R}^4$ whose extreme points lie in at most six parallel two-dimensional planes, that is, for all convex hulls of six parallel planar sets, and for all convex bodies in $\mathbb{R}^{n+2}$, $n\ge 2$, whose extreme points lie in at most $2^n+1$ such planes. The sections of the body by these planes can be arbitrary. In $\mathbb{R}^3$ we prove that a convex body whose extreme points lie in at most three parallel planes needs eight directions only if it is a parallelepiped. The proofs are elementary. The conjecture remains open in general.\footnotemark[2]
+Martini and Soltan (1999) asked for the least number $b(t,d)$ of directions that always suffice to illuminate $t$ convex bodies in $\mathbb{R}^d$ at the same time, where the bodies do not hide each other. We solve this problem in the plane: $b(t,2)=4,6,7,9$ for $t=1,2,3,4$, and $b(t,2)=2t$ for all $t\ge 5$. For $t\ge 5$ this improves the upper bound $2t+1$ of Soltan. We also compare the number of directions that $t$ planar bodies need with the largest number of pairwise disjoint intervals of illuminating directions at their boundary points, and we determine all pairs of values that occur. Then we use planar bodies as the fibers of bodies in higher dimensions. Hadwiger's illumination conjecture says that every convex body in $\mathbb{R}^d$ can be illuminated by at most $2^d$ directions, and that only parallelotopes need all $2^d$. In the finite-plane setting, we prove the conjecture with the case of equality for all convex bodies in $\mathbb{R}^4$ whose extreme points lie in at most six parallel two-dimensional planes, that is, for all convex hulls of six parallel planar sets, and for all convex bodies in $\mathbb{R}^{n+2}$, $n\ge 2$, whose extreme points lie in at most $2^n+1$ such planes (with arbitrary planar sections); in $\mathbb{R}^3$, we prove that a convex body whose extreme points lie in at most three parallel planes needs eight directions only if it is a parallelepiped. Beyond finite families of parallel planes, we treat compact convex bodies $K\subseteq B\times[0,1]^2\subset\mathbb{R}^{n+2}$ projecting onto an arbitrary compact convex body $B\subset\mathbb{R}^n$ whose extreme-base fibers meet all four sides of $[0,1]^2$, with no polygonality, finiteness, smoothness, symmetry, or fiber-continuity hypotheses. For every planar convex body $B\subset\mathbb{R}^2$, if every extreme-base fiber contains either a horizontal or a vertical unit chord (with orientation allowed to vary freely across extreme points, subsuming crossed-chord fibers), we prove $I(K)\le 16$, with equality if and only if $K$ is a four-dimensional parallelotope (and $I(K)\le 15$ whenever $B$ is not a parallelogram). Without any unit-chord hypothesis, we establish an all-dimension corner-localized diagonal bound, prove $I(K)\le 16$ in $\mathbb{R}^4$ whenever every corner of $[0,1]^2$ occurring in an extreme-base fiber is non-isolated along an incident side, and for paired convex $2k$-gons in which every corner occurs over every closed edge, prove $I(K)\le 14$ ($k\ge 4$, mixed unit chords) and $I(K)\le 12$ ($k\ge 8$, with no chord or corner-isolation assumption). The proofs are elementary. The conjecture remains open in general.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GTKWV.XRSDS}{mathpreprints.org/GTKWV.XRSDS} and \href{https://github.com/david44hello/paper_simultaneous_illumination_parallel_planes/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-30, 01:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25773870}{doi:10.5281/zenodo.25773870} (latest \href{https://doi.org/10.5281/zenodo.25773869}{25773869}) \textperiodcentered{} \href{https://github.com/david44hello/paper_simultaneous_illumination_parallel_planes/tree/v1}{GitHub v1}
+\item \textbf{2026-12-30, 15:45 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25798055}{doi:10.5281/zenodo.25798055} \textperiodcentered{} \href{https://github.com/david44hello/paper_simultaneous_illumination_parallel_planes/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_simultaneous_illumination_parallel_planes/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -96,19 +102,23 @@ least $K(t)$ such that $\nu\ge K(t)$ forces $I=\nu$ & $3$ & $4$ & $5$ & $6$ & $t
 \end{tabular}
 
 \bigskip
-\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}llll@{}}
+\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}llll@{}}
 \toprule
-dimension & $\ext K$ lies in & result & where\\
+dimension & hypotheses & result & where\\
 \midrule
 $3$ & $\le 3$ parallel planes & $I(K)\le 8$, equality only for parallelepipeds & Theorem~\ref{thm:3d-planes}\\
 $4$ & $\le 6$ parallel $2$-planes & $I(K)\le 16$, equality only for parallelotopes & Theorem~\ref{thm:4d-six}\\
 $n+2\ge 4$ & $\le 2^n+1$ parallel $2$-planes & $I(K)\le 2^{n+2}$, equality only for parallelotopes & Theorem~\ref{thm:beyond}\\
+\midrule
+$4$ & planar $B$, mixed unit chords & $I(K)\le 16$, equality only for parallelotopes & Theorem~\ref{thm:main}\\
+$n+2\ge 3$ & arbitrary $B$, non-isolated corners & $I(K)\le 2I(B)+p_{01}+p_{10}+2\min(r_{01},r_{10})$ & Theorem~\ref{thm:diag-bound}\\
+$4$ & planar $B$, non-isolated corners & $I(K)\le 16$ (no unit-chord assumption) & Theorem~\ref{thm:non-iso}\\
+$4$ & paired $2k$-gon, full-edge corners & $I\le 14$ ($k\ge 4$, unit chord); $I\le 12$ ($k\ge 8$, free) & Theorem~\ref{thm:inner-poly}\\
 \bottomrule
 \end{tabular}
 \caption{Above: the directions needed for $t$ planar bodies at the same time. Here $I$ is the least number of
 directions for a family of $t$ bodies, and $\nu$ is the largest number of pairwise disjoint light intervals (Theorems~\ref{thm:planar-b}
-and~\ref{thm:spectrum}). Below: Hadwiger's conjecture for bodies with extreme points in few parallel planes, without a condition on the
-sections.}\label{tab:results}
+and~\ref{thm:spectrum}). Below: Hadwiger's conjecture for bodies with extreme points in few parallel planes (arbitrary sections) and for bodies over arbitrary planar or higher-dimensional bases with four-side fibers in $[0,1]^2$.}\label{tab:results}
 \end{table}
 
 \subsection*{Several planar bodies at the same time}
@@ -212,18 +222,115 @@ without the condition on the costs.
 Part~(a) is about polytopes $B$ in their own dimension. A polytope with $N$ vertices satisfies $I(B)\le N$, so the first cases
 that need a proof are $N=2^n$, $2^n+1$ and $2^n+2$.
 
+
+\subsection*{Arbitrary planar bases with unit-chord or non-isolated corner fibers}
+We also remove the finiteness assumption on $\pi(\ext K)$ completely. Consider a compact convex body $K\subset\R^{n+2}$ ($n\ge 1$) projecting under $\pi:\R^n\times\R^2\to\R^n$ onto an arbitrary compact convex body $B=\pi(K)\subset\R^n$, enclosed in $B\times S$ where $S=[0,1]^2$ carries coordinates $(x,y)$. Write $\{x+y=1\}:=\R^n\times\{(x,y)\in\R^2:x+y=1\}$ and $\{x=y\}:=\R^n\times\{(x,y)\in\R^2:x=y\}$ for the two diagonal hyperplanes in $\R^{n+2}$. For each $p\in B$, let $K_p:=\{(x,y)\in S:(p,x,y)\in K\}$ denote its planar fiber, and write the corners of $S$ as $00=(0,0)$, $10=(1,0)$, $01=(0,1)$, and $11=(1,1)$. For any compact subset $C\subseteq B$, let $I_B(C)$ denote the least number of nonzero directions in $\R^n\setminus\{0\}$ illuminating every point of $C$ in $B$ (with $I_B(\emptyset)=0$, and $I_B(C)=1$ for any nonempty compact $C\subseteq\intr B$). For each corner $c\in\{0,1\}^2$, define the compact occurrence set
+\[
+  H_c:=\{p\in B: c\in K_p\},
+\]
+the base illumination count $p_c:=I_B(H_c)$, and the complementary count
+\[
+  r_c:=\sup\bigl\{I_B(R): R\subseteq B\setminus H_c\text{ compact}\bigr\}.
+\]
+A \emph{paired convex $2k$-gon} ($k\ge 2$) is a planar convex polygon with $2k$ edges in which every edge has a parallel opposite edge.
+
+Theorem~\ref{thm:universal-six} below establishes the general six-ray bound $I(K)\le 6I(B)$ for arbitrary compact crossed-chord fiber families (where every fiber contains both a horizontal and a vertical unit chord), leaving a gap above $16$ even for non-parallelogram planar bases ($6\cdot 3=18$). In Part~\ref{part:arbitrary}, by completely self-contained arguments relying externally only on Levi's planar theorem~\cite{Lev}, we close this gap over \emph{every} planar convex body $B\subset\R^2$ while simultaneously cutting the chord hypothesis in half---requiring only a \emph{single} unit chord (horizontal or vertical) per extreme-base fiber, with orientation allowed to vary freely across $\ext B$---and still proving the full four-dimensional Hadwiger conjecture $I(K)\le 16$ together with exact parallelotope rigidity ($I(K)\le 15$ whenever $B$ is not a parallelogram). Because the disjunction ``horizontal unit chord or vertical unit chord'' does not interpolate to non-extreme base points, non-extreme fibers need not contain any unit chord at all; in particular, Theorem~\ref{thm:main} subsumes all crossed-chord bodies over arbitrary planar bases. We further eliminate unit chords altogether for the all-dimension corner-localized diagonal bound, for the four-dimensional $16$-light bound under non-isolated extreme square corners, and for an unconditional $12$-light bound over full-edge paired $2k$-gons ($k\ge 8$).
+
+\begin{theorem}[Mixed single-chord Hadwiger conjecture and parallelotope rigidity]
+\label{thm:main}
+Let $B\subset\R^2$ be an arbitrary planar convex body and let
+$K\subseteq B\times[0,1]^2\subset\R^4$ be a compact convex body
+projecting onto $B$. Assume that for every extreme point
+$p\in\ext B$, the fiber $K_p$ meets all four sides of $[0,1]^2$ and
+contains either a horizontal unit chord $[0,1]\times\{a_p\}$
+($a_p\in[0,1]$) or a vertical unit chord $\{b_p\}\times[0,1]$
+($b_p\in[0,1]$), with the choice of orientation allowed to vary
+arbitrarily across $\ext B$. Then
+\[
+  I(K)\le 16,
+\]
+with equality $I(K)=16$ if and only if $K$ is a four-dimensional
+parallelotope. In particular, whenever $B$ is not a parallelogram,
+$I(K)\le 15$.
+\end{theorem}
+
+\begin{theorem}[All-dimension chord-free corner-localized diagonal bound]
+\label{thm:diag-bound}
+Let $n\ge 1$, let $B\subset\R^n$ be a compact convex body, and let
+$K\subseteq B\times[0,1]^2\subset\R^{n+2}$ be a compact convex body
+projecting onto $B$ that contains points strictly on both sides of the
+hyperplane $\{x+y=1\}$. Assume that for every extreme point
+$p\in\ext B$, the fiber $K_p$ meets all four sides of $[0,1]^2$, and
+whenever $00\in K_p$ (respectively, $11\in K_p$), at least one of the
+two sides of $[0,1]^2$ incident to $00$ (respectively, $11$) meets
+$K_p$ in a nontrivial interval. Then
+\begin{equation}\label{eq:diag-bound}
+  I(K)\le 2I(B)+p_{01}+p_{10}+2\min(r_{01},r_{10}).
+\end{equation}
+The reflected inequality holds for the opposite corner pair
+$\{00,11\}$ when $K$ crosses $\{x=y\}$ strictly and the incident-side
+condition is assumed at $01$ and $10$.
+\end{theorem}
+
+\begin{theorem}[Chord-free four-dimensional bound under non-isolated extreme corners]
+\label{thm:non-iso}
+Let $B\subset\R^2$ be an arbitrary planar convex body and let
+$K\subseteq B\times[0,1]^2\subset\R^4$ be a compact convex body
+projecting onto $B$. Assume that for every extreme point
+$p\in\ext B$, the fiber $K_p$ meets all four sides of $[0,1]^2$, and
+whenever $K_p$ contains a corner $c\in\{0,1\}^2$, at least one of the
+two sides of $[0,1]^2$ incident to $c$ meets $K_p$ in a nontrivial
+interval. Then
+\[
+  I(K)\le 16.
+\]
+\end{theorem}
+
+Observe that the incident-side clause of Theorem~\ref{thm:non-iso} is
+vacuous at any extreme-base fiber avoiding all four square corners
+(only four-side contacts are required there); the theorem imposes no
+unit chord, no smoothness or polygonality on $B$, no finiteness on
+$\pi(\ext K)$, and no fiber-continuity or Hausdorff-limit assumption.
+The hypothesis of Theorem~\ref{thm:main} implies that of
+Theorem~\ref{thm:non-iso} (at any extreme fiber containing a corner,
+either a horizontal or vertical unit chord meets an incident side in an
+endpoint distinct from that corner, making that incident side
+nontrivial).
+
+Finally, over paired polygons in which all four corners of $S$ appear
+over every closed edge, short-diagonal crossings produce a full-square
+inner product $T\times S\subseteq K$, yielding stronger bounds
+including a completely chord-free $12$-light bound without even the
+non-isolated corner assumption.
+
+\begin{theorem}[Inner polygon and chord-free bound for paired polygons]
+\label{thm:inner-poly}
+Let $B\subset\R^2$ be a paired convex $2k$-gon ($k\ge 4$), and let
+$K\subseteq B\times[0,1]^2\subset\R^4$ be a compact convex body
+projecting onto $B$ such that every corner $c\in\{0,1\}^2$ occurs in
+$K_p$ for at least one point $p$ on every closed edge of~$B$ (possibly
+different points for different corners).
+\begin{enumerate}
+\item[(a)] If every vertex fiber $K_v$ ($v\in\vertset B$) meets all
+  four sides of $[0,1]^2$ and contains either a horizontal unit chord
+  or a vertical unit chord (in particular, if $K$ is a crossed-chord
+  body), then $I(K)\le 14$.
+\item[(b)] If $k\ge 8$, then $I(K)\le 12$ with no chord or
+  non-isolated corner assumption whatsoever.
+\end{enumerate}
+\end{theorem}
+
 \subsection*{Further results}
 Section~\ref{sec:results} states four more theorems. Theorem~\ref{thm:spectrum} describes all possible values of the pair $(\nu,I)$ for $t$
 planar bodies, where $\nu$ is the largest number of pairwise disjoint light intervals.
 Theorem~\ref{thm:finite-proj} turns the numbers $b(t,2)$ into a bound for $I(K)$ in terms of $X$ and $I(B)$, with the case of equality. Theorem~\ref{thm:assign} proves
 $I(K)\le 4v$ for a base $B$ with $v$ vertices if the other locations can be assigned to disjoint sets of
-two or three vertices. Theorem~\ref{thm:universal-six} gives $I(K)\le 6I(B)$ for certain bodies over
-infinitely many locations.
+two or three vertices. Theorem~\ref{thm:universal-six} gives the preliminary bound $I(K)\le 6I(B)$ and a five-direction triple bound for crossed-chord fibers over arbitrary compact sets of locations (used in Part~\ref{part:proj}, and superseded over arbitrary planar bases by Part~\ref{part:arbitrary}).
 
 \subsection*{What remains open}
 Hadwiger's conjecture remains open in general. So do its case of equality in $\R^3$, already for extreme
 points in four parallel planes, the conjecture for seven parallel two-planes in $\R^4$, and the case
-of $2^n+2$ locations for $n\ge 3$ without the conditions in Theorem~\ref{thm:beyond}. We do not know $b(t,d)$ for $t\ge 2$ and $d\ge 3$.
+of $2^n+2$ locations for $n\ge 3$ without the conditions in Theorem~\ref{thm:beyond}. We do not know $b(t,d)$ for $t\ge 2$ and $d\ge 3$, nor whether parallelotope rigidity holds under the non-isolated corner hypothesis of Theorem~\ref{thm:non-iso} alone, or whether $I(K)\le 16$ holds for general four-side fibers over non-paired planar bases with no chord or corner-isolation hypothesis.
 
 \subsection*{Relation to other work}
 Wu~\cite{Wu} proved that seven directions suffice for a convex body in $\R^3$ with five pairwise antipodal points if it is not a
@@ -231,14 +338,13 @@ parallelepiped. Davis~\cite{Dav} proved the conjecture for every convex body tha
 parallelotope, with the case of equality. The proof uses a parity count of Pullagurla~\cite[Corollary~6.1]{Pul} and Schejter~\cite[Theorem~4]{Sch}. Lemma~\ref{lem:davis} is this theorem. We
 include a proof that follows the method of the largest slope in~\cite{Dav}, and we use the lemma whenever a body has parallel longest chords in enough
 of its sections. Our paper~\cite{GoelGraph} also treats projections along a plane. There the image is a polytope with at most $2^n$ vertices, infinitely many
-points $\pi(x)$ with $x\in\ext K$ are allowed, and the proofs need a lower bound for the angles of the fibers and a condition on the normal vectors. Here
-we need no such conditions, but $X$ is finite. Our paper~\cite{GoelLevel} contains lower bounds for $b(t,d)$ with $d\ge 3$, and Hadwiger's conjecture for bodies
+points $\pi(x)$ with $x\in\ext K$ are allowed, and the proofs need a lower bound for the angles of the fibers and a condition on the normal vectors. In Part~\ref{part:proj} we need no such conditions on the sections, with $X$ finite; in Part~\ref{part:arbitrary} we allow arbitrary (possibly infinite, non-polytopal) bases $B$ with no angle lower bound, normal-cone restriction, or fiber continuity. Our paper~\cite{GoelLevel} contains lower bounds for $b(t,d)$ with $d\ge 3$, and Hadwiger's conjecture for bodies
 with extreme points in three parallel hyperplanes under conditions on the sections.
 
 \subsection*{Organization}
 Section~\ref{sec:idea} explains the main ideas, and Section~\ref{sec:results} states the remaining theorems. Part~\ref{part:planar} (Sections~\ref{sec:prelim}
 to~\ref{sec:spectrum}) treats several planar bodies. Part~\ref{part:proj} (Sections~\ref{sec:ambient} to~\ref{sec:beyond}) treats bodies over finitely many
-locations and, in Section~\ref{sec:universal}, over compact sets of locations. The proofs use only elementary convex geometry, compactness and counting. They include proofs of Levi's theorem and
+locations and, in Section~\ref{sec:universal}, the preliminary crossed-chord bounds over compact sets of locations. Part~\ref{part:arbitrary} (Sections~\ref{sec:core} to~\ref{sec:inner-poly}) proves Theorems~\ref{thm:main}--\ref{thm:inner-poly} for arbitrary planar and higher-dimensional bases with unit-chord or non-isolated corner fibers. The proofs use only elementary convex geometry, compactness and counting. They include proofs of Levi's theorem and
 of the theorem of Danzer and Gr\"unbaum~\cite{DG} on $2^d$ pairwise antipodal points. No computer calculations are used.
 
 \section{Idea of the proofs}\label{sec:idea}
@@ -260,6 +366,22 @@ of the square and a point of the opposite side. If two such fibers lie over loca
 in one direction give a projection of $K$ along a line onto a cube, and Lemma~\ref{lem:davis} applies. In the other cases we find translations that carry parts of two
 fibers into the interior of $K$ at the same time. In the case of equality, $K$ has $2^d$ points no two of which can be illuminated together, so it is a parallelotope by the theorem of Danzer and Gr\"unbaum. For Theorem~\ref{thm:beyond}(a) we compare the volume of $2B$ with
 the volume of the union of the translates $x+B$ over the vertices $x$ of $B$, and we study the graph of the pairs of vertices that can be illuminated together.
+
+
+\subsection*{Arbitrary planar bases with unit-chord or non-isolated corner fibers}
+Part~\ref{part:arbitrary} proceeds in four stages, each eliminating a structural layer without invoking fiber continuity or polygonality until the base itself forces them.
+
+\emph{1. Single-coordinate room without fiber continuity.}
+For Theorem~\ref{thm:diag-bound}, we first illuminate the corner sets $H_{01}\times\{01\}$ and $H_{10}\times\{10\}$ with $p_{01}+p_{10}$ small tilts of the diagonal vectors $\pm(1,-1)$, using the strict crossing of $\{x+y=1\}$ to rule out tying outward normals. The unilluminated compact remainder $E_0$ stays uniformly separated from $01$ and $10$ by some $\delta>0$, so every remaining fiber has nonempty planar interior. Rather than taking Hausdorff limits of fibers, we exploit a purely local \emph{single-coordinate room} property on each actual fiber $K_p$: every point of $E_0$ admits a signed horizontal or vertical displacement inside $K_p$ (guaranteed at $00,11$ by the incident-side hypothesis and elsewhere by convexity against the four side contacts). Testing any outward normal $(g,n)$ against the opposite side contact traps $n$ inside a compact circular arc uniformly bounded away from the tilted cardinal rays $E=(1,\varepsilon)$, $N=(\varepsilon,1)$, $W=-E$, $D=-N$. Over $H_{10}$, only $E$ and $D$ are ever needed, costing $2I(B)$ lights; the remaining points project outside $H_{10}$ and need only $N$ and $W$, costing at most $2r_{10}$ lights.
+
+\emph{2. Base classification via normal cones.}
+If $B$ is a parallelogram, normalizing $B=[0,1]^2$ reduces the $4$-dimensional problem to a line projection onto the unit cube $[0,1]^3$, settled by Lemma~\ref{lem:davis}. For any non-parallelogram planar base $B$ ($I(B)=3$), assuming $I(K)\ge 16$ forces $p_c+p_{c'}\ge 4$ and tightly constrains where corners can occur. A uniquely exposed base point whose opposite outward normal also supports a boundary point must carry a full-square fiber (Lemma~\ref{lem:two-except}(a)), and disjoint opposite support pairs cannot split an opposite corner pair (Lemma~\ref{lem:two-except}(c)). When $B$ has infinitely many parallel edge pairs, passing to a convergent subsequence yields an exposed opposite pair whose fibers either both fill $S$ (giving $I(K)\le 15$ via the diagonal prism of Lemma~\ref{lem:diag-prism}) or omit an opposite corner pair together (also giving $I(K)\le 15$, Proposition~\ref{prop:inf-pairs}). A planar normal-arc classification (Proposition~\ref{prop:classify}) therefore reduces every remaining non-parallelogram base to two explicit families: \emph{Class~I} (bases with a single distinguished corner and finitely many alternating chains opposite a convex arc) and \emph{Class~II} (finite paired $2k$-gons with $k\ge 3$).
+
+\emph{3. Closing Class~I and Class~II under mixed single chords.}
+In Class~I, fibers are continuous along the polygonal chains, and compact generator averages (Minkowski averages of mixed horizontal and vertical single-chord generators) provide uniform positive section widths on $(0,1)$, allowing explicit $14$- or $15$-light covers for truncated squares ($k=1$) and chain-cap bases ($k\ge 2$). In Class~II, every vertex belongs to an opposite column $\{v_i,v_{i+k}\}$. On any diagonal with $\min(p_{01},p_{10})\le 2$, no single vertex fiber can contain both $01$ and $10$ (Proposition~\ref{prop:no-double}). Four explicit \emph{endpoint tests} ($E,D,N,W$) force every missing column to meet any graph edge whose two endpoints pass the test (Proposition~\ref{prop:endpoint}) and yield extra omissions off edges carrying a shared corner (Proposition~\ref{prop:extra-omit}), while a small-speed side-clearing calculus shows that clearing opposite sides at two distinct columns with $m$ lights finishes the entire body in $m+8$ lights. Combining these tools closes all five large-corner configurations on paired $2k$-gons with $I(K)\le 15$, proving Theorem~\ref{thm:main}.
+
+\emph{4. Chord-free non-isolated corners and full-edge inner polygons.}
+For Theorem~\ref{thm:non-iso}, allowing $16$ lights instead of $15$ removes the unit-chord requirement entirely: under $I(K)\ge 17$, Theorem~\ref{thm:diag-bound} and Proposition~\ref{prop:classify}(b) reduce directly to paired $2k$-gons with $r_c=3$ for all four corners and at least one large corner ($p_c=3$) on each diagonal, where a chord-free side-clearing argument finishes in at most $16$ lights. For Theorem~\ref{thm:inner-poly}, when every corner of $S$ occurs on every closed edge of a paired $2k$-gon $B$, linear separation forces every short-diagonal crossing $X_i$ into every $H_c$, so $T\times S\subseteq K$. Each closed boundary arc of $k-3$ (or $k-2$ from a favorable start) edges is steered into $T\times\intr S$ by four ambient lights, covering all of $B$ in $12$ lights once $k\ge 8$ and covering at least $k$ edges in $8$ lights for $k\ge 4$ (leaving one base group illuminated by $6$ lights under mixed single chords).
 
 \section{Further theorems}\label{sec:results}
 
@@ -3774,6 +3896,2858 @@ most $2$ ($|H|=T+1$).}
 The converse for parallelotopes holds by their $4T$ inward orthants.
 \end{proof}
 
+
+
+
+\part{Arbitrary planar bases with unit-chord or non-isolated corner fibers}\label{part:arbitrary}
+
+\section{Core tools, single-coordinate room, and proof of Theorem~\ref{thm:diag-bound}}
+\label{sec:core}
+
+Throughout, $S=[0,1]^2$ with coordinates $(x,y)$. For a compact convex
+body $X\subset\R^d$ and $p\in\bd X$, $N_X(p)$ denotes the set of unit
+outward normal vectors to $X$ at $p$, and $L_X(h)$ denotes the set of
+points of $X$ illuminated by $h\in\R^d\setminus\{0\}$ (with
+$\intr X\subseteq L_X(h)$). By Hahn--Banach separation, $h$
+illuminates $p\in\bd X$ if and only if $n\cdot h<0$ for every
+$n\in N_X(p)$.
+
+\subsection{Illumination basics, fiber continuity, and tilting}
+
+\begin{lemma}[Basic illumination and radial-extension continuity]
+\label{lem:basics}
+Let $K\subseteq B\times S\subset\R^{n+2}$ be a compact convex body
+projecting onto a compact convex body $B\subset\R^n$.
+\begin{enumerate}
+\item[(a)] For every $h\neq 0$, $L_K(h)$ is relatively open in $K$.
+  Consequently, if $h_1,\dots,h_m$ illuminate a compact set
+  $C\subseteq B$, then $C$ admits a closed refinement
+  $C=\bigcup_{i=1}^m G_i$ with $G_i\subseteq L_B(h_i)$ compact.
+\item[(b)] If $h$ illuminates $q_1\in K$ and $q_2\in K$ is arbitrary,
+  then $h$ illuminates $(1-\lambda)q_1+\lambda q_2$ for every
+  $0\le\lambda<1$. In particular, if $h$ illuminates
+  $q_1,\dots,q_r\in K$, then $h$ illuminates $\conv\{q_1,\dots,q_r\}$,
+  and illuminating $K\cap(H\times S)$ for any compact $H\subseteq B$
+  with $\pi(\ext K)\subseteq H$ illuminates all of~$K$.
+\item[(c)] Suppose $L\subseteq B$ is compact and every $p_0\in L$
+  admits $r_0>0$ such that for every $p\in L\setminus\{p_0\}$
+  sufficiently close to $p_0$, the ray from $p_0$ through $p$ extends
+  to a point $q(p)\in L$ with $\|q(p)-p_0\|=r_0$ and
+  $[p_0,q(p)]\subseteq L$ (this holds whenever $L$ is a convex
+  polytope, such as a polygon or a cube $[0,1]^d$, or a finite union of
+  closed segments such as a polygonal boundary arc). Then $p\mapsto K_p$
+  is Hausdorff continuous on $L$. Moreover, if every fiber over $L$
+  meets every horizontal level $y\in[0,1]$ (resp.\ vertical level
+  $x\in[0,1]$), then the $x$-interval endpoints of
+  $K_p\cap(\R\times\{y\})$ (resp.\ $y$-interval endpoints of
+  $K_p\cap(\{x\}\times\R)$) are continuous on $L\times[0,1]$; similarly,
+  for a compact convex body $K\subset\R^{d+1}$ projecting onto
+  $Q=[0,1]^d$, its vertical fiber endpoints are continuous on~$Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $p+th\in\intr K$ ($t>0$), an open ball $B_\eta(p+th)\subseteq K$
+gives $q+th\in\intr K$ for all $q\in B_\eta(p)\cap K$. Shrinking the
+open cover $\{L_B(h_i)\}_{i=1}^m$ of the compact Hausdorff space $C$
+yields the closed refinement.
+(b) If $q_1+th\in\intr K$ ($t>0$) and $0\le\lambda<1$, then
+$(1-\lambda)q_1+\lambda q_2+(1-\lambda)th=(1-\lambda)(q_1+th)+\lambda q_2\in\intr K$.
+Induction covers $\conv\{q_1,\dots,q_r\}$, and $K=\conv(\ext K)$ gives
+the last statement.
+(c) Upper semicontinuity of $p\mapsto K_p$ follows from compactness of
+$K$. For lower semicontinuity at $p_0\in L$, given $z_0\in K_{p_0}$ and
+$p\in L\setminus\{p_0\}$ close to $p_0$, pick $w\in K_{q(p)}\subseteq S$;
+writing $p=(1-\lambda)p_0+\lambda q(p)$ with
+$\lambda=\|p-p_0\|/r_0\to 0$, convexity of $K$ yields
+$(1-\lambda)z_0+\lambda w\in K_p$ within $\lambda\diam S\to 0$ of $z_0$.
+For $L\times[0,1]$, at $(p_0,y_0)$ the radius
+$r_1:=\min(\{r_0\}\cup\{|y_0-e|:e\in\{0,1\},\,e\neq y_0\})>0$ preserves
+the identical radial-extension property, giving continuity of the
+coordinate-interval endpoints on $L\times[0,1]$ and of the vertical
+endpoints on~$Q$.
+\end{proof}
+
+\begin{lemma}[Uniform normal-cone tilting and weak-entry criteria]
+\label{lem:tilting-compact}
+Let $K\subseteq B\times S\subset\R^{n+2}$ be a compact convex body
+projecting onto a compact convex body $B\subset\R^n$, let $G\subseteq B$
+be compact, and let $h\in\R^n\setminus\{0\}$ illuminate $G$ in~$B$. Fix
+a planar direction $d\in\R^2\setminus\{0\}$.
+\begin{enumerate}
+\item[(a)] \emph{Uniform normal-cone tilting.} Suppose $E\subseteq K$
+  is a subset (not necessarily closed) and $\kappa>0$ is a constant
+  such that at every $(p,z)\in E$ with $p\in G$, every outward normal
+  $(g,n)$ of $K$ at $(p,z)$ satisfies
+  \begin{equation}\label{eq:unif-normal}
+    n\cdot d\le -\kappa\|n\|.
+  \end{equation}
+  (In particular, \eqref{eq:unif-normal} holds with $\kappa=\rho/M$
+  whenever $(p,z)$ is a $(\rho,M)$-\emph{uniform hit} for $d$, meaning
+  $\overline{B}_\rho(z+sd)\subseteq K_p$ for some $s\in(0,M]$.) Then
+  there exists $\tau_0>0$ such that for every $0<\tau<\tau_0$, the
+  direction $(\tau h,d)$ illuminates every $(p,z)\in E$ with $p\in G$.
+\item[(b)] \emph{Weak entry with resolved ties.} Let
+  $T\subseteq K\cap(G\times S)$ be compact and let
+  $v=(h,w)\in\R^n\times\R^2$. Suppose that at every $(p,z)\in T$:
+  (i)~$z+s_0 d\in K_p$ for some $s_0>0$, and
+  (ii)~every nonzero outward normal $(g,n)$ of $K$ at $(p,z)$ with
+  $n\cdot d=0$ satisfies $g\cdot h+n\cdot w<0$.
+  Then for all sufficiently small $\tau>0$, the direction
+  $(\tau h,d+\tau w)$ illuminates all of~$T$.
+\item[(c)] \emph{Chord-tie verification.} In~(b) with $w=0$, suppose
+  $d$ points along a line $\ell\subset\R^2$ through $z$ meeting every
+  fiber $K_q$ ($q\in B$), and suppose $K$ contains points strictly on
+  both sides of $\ell$. Then every nonzero outward normal $(g,n)$ of
+  $K$ at $(p,z)$ with $n\cdot d=0$ has $g\neq 0$ supporting $B$ at~$p$,
+  hence satisfies $g\cdot h<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\overline{B}_\rho(z+sd)\subseteq K_p$ with $s\in(0,M]$, then
+testing any outward normal $(g,n)$ against $(p,z+sd+\rho u)-(p,z)$ for
+unit $u\in\R^2$ yields $s(n\cdot d)+\rho\|n\|\le 0$, giving
+\eqref{eq:unif-normal} with $\kappa=\rho/M$. Now suppose along
+$\tau_j\downarrow 0$ there exist $(p_j,z_j)\in E$ ($p_j\in G$) missed
+by $(\tau_j h,d)$, witnessed by unit outward normals $(g_j,n_j)$ with
+$\tau_j(g_j\cdot h)+n_j\cdot d\ge 0$. By~\eqref{eq:unif-normal},
+$\kappa\|n_j\|\le -n_j\cdot d\le\tau_j\|h\|\to 0$, so $n_j\to 0$, and
+$g_j\cdot h\ge -n_j\cdot d/\tau_j\ge 0$. Passing to a convergent
+subsequence $(p_j,z_j)\to(p,z)\in K$ ($p\in G$) and
+$(g_j,n_j)\to(g,0)$ yields a unit normal $g\in N_B(p)$ with
+$g\cdot h\ge 0$, contradicting $G\subseteq L_B(h)$.
+
+(b) Along hypothetical misses $(p_j,z_j)\in T$ for
+$(\tau_j h,d+\tau_j w)$ ($\tau_j\downarrow 0$), unit outward normals
+$(g_j,n_j)$ satisfy $n_j\cdot d\le 0$ by~(i) and
+$n_j\cdot d+\tau_j(g_j\cdot h+n_j\cdot w)\ge 0$. Thus
+$g_j\cdot h+n_j\cdot w\ge 0$ and $n_j\cdot d\to 0$. A convergent
+subsequence gives a unit outward normal $(g,n)$ at $(p,z)\in T$ with
+$n\cdot d=0$ and $g\cdot h+n\cdot w\ge 0$, contradicting~(ii).
+
+(c) If $n\cdot d=0$, then $n\cdot z'$ is constant on $\ell$. For every
+$q\in B$, picking $z_q\in K_q\cap\ell$ and testing $(g,n)$ against
+$(q,z_q)-(p,z)$ gives $g\cdot(q-p)\le 0$, so $g$ supports $B$ at~$p$.
+If $g=0$, then $n\neq 0$ would force $K$ to lie on one closed side of
+$\ell$, a contradiction. Thus $g\neq 0$ supports $B$ at $p\in G$, so
+$g\cdot h<0$.
+\end{proof}
+
+\begin{lemma}[One-sided diagonal bodies]\label{lem:one-sided}
+Let $B\subset\R^2$ be a planar convex body with $I(B)=3$, and let
+$K\subseteq B\times S\subset\R^4$ be a compact convex body projecting
+onto $B$ such that every extreme-base fiber meets all four sides of
+$S$. If $K$ is contained in $\{x+y\le 1\}$ (or in $\{x+y\ge 1\}$, or on
+one closed side of $x=y$), then $I(K)\le 9$.
+\end{lemma}
+
+\begin{proof}
+By symmetry assume $K\subseteq\{x+y\le 1\}$. By interpolation every
+fiber $K_p$ ($p\in B$) meets all four sides of $S$; since $K_p$ lies in
+$\{x+y\le 1\}$, its contacts on $x=1$ and $y=1$ must be $10$ and $01$
+respectively, so $K_p$ contains the diagonal segment $[10,01]$. Hence
+$F:=B\times[10,01]\subseteq K$ is a facet of $K$ lying in $\{x+y=1\}$.
+
+Let $\{h_1,h_2,h_3\}$ be unit directions illuminating $B$, and refine
+$B=\bigcup_{i=1}^3 G_i$ with $G_i\subseteq L_B(h_i)$ compact. By
+compactness of $G_i$ and convexity of $B$, there exists $t_0>0$ such
+that $p+t_0 h_i\in\intr B$ for all $p\in G_i$ and all $i\in\{1,2,3\}$
+(cover each $G_i$ by finitely many balls on which a fixed positive step
+along $h_i$ enters $\intr B$, and take $t_0$ to be their minimum).
+Choose $\eta>0$ with $\eta t_0<1/2$. For each $(p,z)\in F$ with
+$p\in G_i$, at least one of the two directions $(h_i,\pm\eta(1,-1))$
+sends $(p,z)$ at step $t_0$ into
+$\intr B\times\relint[10,01]=\relint F$. Since the unique outward unit
+normal of $K$ at any point of $\relint F$ is
+$\frac{1}{\sqrt{2}}(0,0,1,1)$, adding a sufficiently small negative
+normal tilt $-\tau(0,0,1,1)$ produces $6$ ambient lights
+$(h_i,\pm\eta(1,-1)-\tau(1,1))$ illuminating all of~$F$: indeed, along
+any missed sequence on $F$ as $\tau\downarrow 0$, passing to a repeated
+relative-illuminating direction, unit witnesses have nonpositive
+pairing with $(h_i,\pm\eta(1,-1))$ and limit to a normal annihilating
+$F$, hence $\frac{1}{\sqrt{2}}(0,0,1,1)$, contradicting failure for
+$-\tau(1,1)$.
+
+Fix these $6$ lights. Every point $(p,x,y)$ in the compact remainder
+$E_0\subseteq K\setminus F$ satisfies $x+y<1$. Take the $3$ lights
+$(t_0 h_i,1/2,1/2)$ ($i=1,2,3$). For any $(p,x,y)\in E_0$ with
+$p\in G_i$, set $t:=1-x-y\in(0,1]$. At step $t$,
+\[
+  q_1:=(p,x,y)+t(t_0 h_i,1/2,1/2)
+  =\Bigl((1-t)p+t(p+t_0 h_i),\,\frac{1+x-y}{2},\,\frac{1+y-x}{2}\Bigr)
+\]
+lies in $\intr B\times\relint[10,01]=\relint F$. Because the unique
+supporting hyperplane of $K$ at $q_1\in\relint F$ is $\{x+y=1\}$ while
+$x+y<1$, no supporting hyperplane of $K$ can contain the segment
+$[(p,x,y),q_1]$; hence $(p,x,y)+t'(t_0 h_i,1/2,1/2)\in\intr K$ for all
+$t'\in(0,t)$. Thus $I(K)\le 6+3=9$.
+\end{proof}
+
+\subsection{Single-coordinate room and proof of Theorem~\ref{thm:diag-bound}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diag-bound}]
+By interpolation from $\ext B$, every actual fiber $K_p$ ($p\in B$)
+meets all four sides of $S$. Moreover, every fiber $K_p$ has either a
+left contact $(0,a)$ with $a>0$ or a bottom contact $(b,0)$ with $b>0$:
+at every $q\in\ext B$ this holds automatically if $00\notin K_q$ and by
+the incident-side hypothesis if $00\in K_q$; writing
+$p=\sum_i\lambda_i q_i$ ($\lambda_i>0,q_i\in\ext B$) and picking the
+indicated contact in $K_{q_1}$ together with arbitrary contacts on the
+same side in the other $K_{q_i}$ preserves positivity by convexity.
+Symmetrically, every $K_p$ has a right contact with height $<1$ or a
+top contact with abscissa $<1$. In particular, no fiber $K_p$ can
+degenerate to the diagonal $[00,11]$, so the only possible degenerate
+fiber is the diagonal $[01,10]$.
+
+\emph{Stage 1: Serving $01$ and $10$ ($p_{01}+p_{10}$ lights).}
+For any $p\in B$, let $(0,a),(t,1)\in K_p$ be left and top contacts.
+If $a=1$ and $t=0$, then $01\in K_p$, which lies on $x+y=1$; otherwise
+$t+(1-a)>0$, and the convex combination
+\[
+  (x_0,y_0):=\frac{t}{t+(1-a)}(0,a)+\frac{1-a}{t+(1-a)}(t,1)\in K_p
+\]
+satisfies $x_0+y_0=1$ and $x_0=\frac{(1-a)t}{t+(1-a)}<1$ (since
+$t+(1-a)-(1-a)t=t+(1-a)(1-t)>0$). Thus every fiber $K_p$ meets
+$x+y=1$, and whenever $10\in K_p$ the direction $-J=(-1,1)$ takes a
+positive step $s=1-x_0>0$ in $K_p$ along $x+y=1$ (with $s=1$ when
+$01\in K_p$). Symmetrically, whenever $01\in K_p$, $J=(1,-1)$ takes a
+positive step in $K_p$ along $x+y=1$. Because $K$ has points strictly
+on both sides of $x+y=1$, Lemma~\ref{lem:basics}(a) and
+Lemma~\ref{lem:tilting-compact}(b)--(c) yield $p_{01}$ tilted lights of $J$
+illuminating $H_{01}\times\{01\}$ and $p_{10}$ tilted lights of $-J$
+illuminating $H_{10}\times\{10\}$. Fix these $p_{01}+p_{10}$ lights.
+
+Every degenerate fiber $[01,10]$ has both endpoints served, hence is
+completely illuminated by Lemma~\ref{lem:basics}(b). Therefore, for
+every point $(p,z)$ of the compact unilluminated remainder $E_0$, the
+fiber $K_p$ has \emph{nonempty planar interior}, and there exists
+$\delta\in(0,1/2)$ such that every $(p,(x,y))\in E_0$ satisfies
+\begin{equation}\label{eq:sep-delta}
+  \max(x,1-y)\ge\delta\qquad\text{and}\qquad\max(1-x,y)\ge\delta.
+\end{equation}
+Fix $0<\varepsilon<\delta$ and set
+\[
+  E=(1,\varepsilon),\qquad N=(\varepsilon,1),\qquad
+  W=-E=(-1,-\varepsilon),\qquad D=-N=(-\varepsilon,-1).
+\]
+
+\emph{Stage 2: Single-coordinate room on actual fibers.}
+We verify that at every $(p,(x,y))\in E_0$, the planar fiber $K_p$
+admits a strictly signed coordinate displacement as follows:
+\begin{itemize}
+\item \emph{Case $x+y<1$:} $K_p$ has either positive $x$-room at $(x,y)$
+  (some $(x',y)\in K_p$ with $x'>x$) or positive $y$-room at $(x,y)$
+  (some $(x,y')\in K_p$ with $y'>y$). Indeed, at $(x,y)=00$ this is
+  the incident-side property established above; if $x=0$ and $0<y<1$
+  (resp.\ $y=0$ and $0<x<1$), positive horizontal (resp.\ vertical)
+  width of the nondegenerate fiber $K_p$ at an intermediate coordinate
+  gives positive $x$-room (resp.\ $y$-room). If $0<x,y<1$ and neither
+  room exists, positive vertical width at $x$ gives negative $y$-room
+  $(x,y')\in K_p$ with $y'<y$; choosing $\lambda\in(y,1-x)$ and taking
+  top and right contacts $(t,1),(1,R)\in K_p$, the point
+  $w=\lambda(t,1)+(1-\lambda)(1,R)\in K_p$ satisfies
+  $w_x\ge 1-\lambda>x$ and $w_y\ge\lambda>y$, so the segment
+  $[(x,y'),w]\subseteq K_p$ crosses height $y$ strictly to the right of
+  $x$, giving positive $x$-room, a contradiction. Moreover, if
+  $10\in K_p$, then $(1-y)(1,0)+y(t,1)\in K_p$ has height $y$ and
+  abscissa $1-y+yt\ge 1-y>x$, so positive $x$-room always holds.
+\item \emph{Case $x+y>1$:} Central reflection $(x,y)\mapsto(1-x,1-y)$
+  gives negative $x$-room or negative $y$-room; reflection across
+  $x+y=1$ (which fixes $10$) gives negative $y$-room whenever
+  $10\in K_p$.
+\item \emph{Case $x+y=1$:} Here $x,y\in[\delta,1-\delta]\subset(0,1)$
+  by~\eqref{eq:sep-delta}, so positive horizontal width at $y$ gives
+  positive or negative $x$-room. If $10\in K_p$ and negative $y$-room
+  fails, positive vertical width at $x$ gives positive $y$-room
+  $(x,y')\in K_p$ ($y'>y$), and the segment $[(x,y'),(1,0)]\subseteq K_p$
+  crosses height $y$ strictly to the right of $x$, giving positive
+  $x$-room.
+\end{itemize}
+
+\emph{Stage 3: Uniform normal-cone bound.}
+Assign $E$ whenever positive $x$-room occurs on $\{x+y\le 1\}$, $N$
+whenever positive $y$-room occurs on $\{x+y\le 1\}$, $W$ whenever
+negative $x$-room occurs on $\{x+y\ge 1\}$, and $D$ whenever negative
+$y$-room occurs on $\{x+y\ge 1\}$. Consider any $(p,(x,y))\in E_0$
+assigned $E$ (so $x+y\le 1$ and positive $x$-room holds in $K_p$).
+By~\eqref{eq:sep-delta}, $1-y\ge\delta$ (if $1-y<\delta$, then
+$x\ge\delta$, forcing $x+y>1$). For any unit planar vector
+$n=(u,v)\in\R^2$ supporting $K_p$ outward at $(x,y)$, positive $x$-room
+forces $u\le 0$. If $v>0$, testing against a top contact $(t,1)\in K_p$
+gives $u(t-x)+v(1-y)\le 0$, whence
+\[
+  \delta v\le v(1-y)\le (-u)(t-x)\le -u
+\]
+(since $-u\ge 0$ and $t-x\le 1$). Consequently $n=(u,v)$ lies in the
+compact circular arc
+$\mathcal{A}:=\{u^2+v^2=1:\,u\le 0\text{ and }\delta v\le -u\}$.
+On $\mathcal{A}$, if $v>0$ then $u+\varepsilon v\le -(\delta-\varepsilon)v<0$,
+and if $v\le 0$ then $u+\varepsilon v<0$ (since $u\le 0$ and
+$u^2+v^2=1$). By compactness of $\mathcal{A}$,
+$\kappa:=\min_{(u,v)\in\mathcal{A}}(-(u+\varepsilon v))>0$ depends only
+on $\delta$ and $\varepsilon$. Thus every ambient outward normal
+$(g,n)$ of $K$ at $(p,(x,y))$ satisfies $n\cdot E\le -\kappa\|n\|$.
+By exact reflections across $x=y$, $(1/2,1/2)$, and $x+y=1$, the
+identical uniform inequality $n\cdot d\le -\kappa\|n\|$ holds for the
+assigned ray $d\in\{E,N,W,D\}$ at every point of $E_0$, with the same
+constant $\kappa>0$.
+
+\emph{Stage 4: Completing the cover ($2I(B)+2\min(r_{01},r_{10})$ lights).}
+By symmetry assume $r_{10}\le r_{01}$. Take a serving base list
+$h_1,\dots,h_m$ of $B$ ($m=I(B)$) with compact refinement
+$B=\bigcup_{i=1}^m G_i$. By Stage~2, every point of $E_0$ over $H_{10}$
+is assigned $E$ or $D$, so by Lemma~\ref{lem:tilting-compact}(a), $2m$
+sufficiently small tilts $(\tau h_i,E),(\tau h_i,D)$ illuminate every
+point of $E_0$ assigned $E$ or $D$, and in particular all of $E_0$ over
+$H_{10}$. The compact remainder $E_1\subseteq E_0$ projects to a
+compact subset $R=\pi(E_1)\subseteq B\setminus H_{10}$ (so
+$I_B(R)\le r_{10}$), and every point of $E_1$ is assigned $N$ or $W$.
+Covering $R$ by at most $r_{10}$ compact groups and applying
+Lemma~\ref{lem:tilting-compact}(a) to $N$ and $W$ costs at most $2r_{10}$
+lights. Hence $I(K)\le 2I(B)+p_{01}+p_{10}+2r_{10}$.
+\end{proof}
+
+\subsection{Consequences for mixed single-chord bodies}
+
+Under the hypotheses of Theorem~\ref{thm:main}, we also record the
+compact generator-average properties and local $6\ell$-light bound.
+
+\begin{lemma}[Mixed-chord generator averages and local $6\ell$-light bound]
+\label{lem:mixed-gen}
+Let $B\subset\R^n$ be a compact convex body and let
+$K\subseteq B\times S\subset\R^{n+2}$ be a compact convex body
+projecting onto $B$ so that every extreme-base fiber $K_p$
+($p\in\ext B$) meets all four sides of $S$ and contains a horizontal or
+vertical unit chord.
+\begin{enumerate}
+\item[(a)] Every fiber $K_p$ ($p\in B$) contains a Minkowski average of
+  at most $n+1$ \emph{generators} (convex hulls of a horizontal unit
+  chord with top and bottom contacts, or the rotated vertical version).
+  Consequently, every fiber $K_p$ has area at least $1/2$ (hence
+  nonempty interior), meets both square diagonals in positive-length
+  segments, satisfies $\max_{K_p}(x+y)-\min_{K_p}(x+y)\ge 1$, satisfies
+  the non-isolated incident-side condition at all four corners, and on
+  every closed subinterval $[a,b]\subset(0,1)$ has horizontal and
+  vertical section lengths bounded uniformly below by a positive
+  constant depending only on~$[a,b]$.
+\item[(b)] If $K$ crosses $x+y=1$ strictly and $C\subseteq B$ is
+  compact with $I_B(C)\le\ell$, illuminated by $h_1,\dots,h_\ell$, then
+  for all independently sufficiently small $\tau_+,\tau_->0$, the
+  $2\ell$ lights $(\tau_+ h_i,(1,-1))$ and $(\tau_- h_i,(-1,1))$
+  illuminate $K\cap(C\times\{x+y=1\})$, and $K\cap(C\times S)$ is
+  illuminated in $K$ by at most $6\ell$ ambient lights.
+\item[(c)] If $B\subset\R^2$ is not a parallelogram ($I(B)=3$) and
+  $I(K)\ge 16$, then $K$ crosses both diagonals strictly, all four
+  corners of $S$ occur in $K$ ($p_c\ge 1$), $p_c+p_{c'}\ge 4$ for both
+  opposite pairs $\{c,c'\}$, and whenever $\min(p_c,p_{c'})\le 2$ (or
+  $p_c+p_{c'}\le 5$) we have $r_c=r_{c'}=3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Carath\'eodory's theorem, each $p\in B$ is a convex combination
+of at most $n+1$ points of $\ext B$, so $K_p$ contains the
+corresponding Minkowski average of generators. Each generator $G$ with
+horizontal chord $[0,1]\times\{h\}$ and top/bottom contacts $(t,1),(b,0)$
+has area at least $\frac{1}{2}\cdot 1\cdot 1=\frac{1}{2}$, meets
+$x+y=1$ in a positive-length segment (through $(1-h,h)\in\intr G$ if
+$0<h<1$, or through the nondegenerate triangle with the opposite
+contact if $h\in\{0,1\}$) and similarly meets $x=y$, has
+$\max_G(x+y)-\min_G(x+y)\ge (1+h)-h=1$, has a positive-height left
+contact or positive-abscissa bottom contact (and symmetrically at all
+four corners), and has positive horizontal and vertical section lengths
+at every intermediate coordinate in $(0,1)$; the same holds for
+vertical generators. All these properties are preserved under Minkowski averages (area by
+Brunn--Minkowski; positive-length diagonal intersections by averaging
+positive-length subsegments on each diagonal, and width by linearity of
+support functions; section lengths by Minkowskian inclusion). Since the
+family of Minkowski averages of at most $n+1$ generators is compact in
+the Hausdorff metric and every member has positive section lengths on
+$(0,1)$, any closed subinterval of the relative interior of a limiting
+section persists in nearby members, giving a uniform positive lower
+bound on~$[a,b]$.
+
+(b) Because every $K_p$ meets $x+y=1$ in a positive-length segment, at
+every $(p,z)\in K\cap(C\times\{x+y=1\})$ at least one of $J=(1,-1)$ or
+$-J=(-1,1)$ enters $K_p$ weakly along $x+y=1$. Refine
+$C=\bigcup_{i=1}^\ell G_i$ with $G_i\subseteq L_B(h_i)$ compact. Along
+any hypothetical missed sequence as $\tau_+,\tau_-\downarrow 0$, pass
+to a constant group $G_i$, constant weak-entry sign $\sigma\in\{\pm 1\}$,
+and convergent unit outward normal witnesses $(g_j,n_j)\to(g,n)$ for
+$(\tau_{\sigma,j}h_i,\sigma J)$; weak entry gives
+$n_j\cdot(\sigma J)\le 0$, so $g_j\cdot h_i\ge 0$ and
+$n_j\cdot(\sigma J)\to 0$, contradicting Lemma~\ref{lem:tilting-compact}(c).
+After fixing these $2\ell$ diagonal lights, the compact remainder in
+$K\cap(C\times S)$ satisfies $|x+y-1|\ge\delta$ for some
+$\delta\in(0,1/2)$ (decreasing $\delta$ if needed), hence
+\eqref{eq:sep-delta}; Stage~3 of Theorem~\ref{thm:diag-bound} and
+Lemma~\ref{lem:tilting-compact}(a) then cover it with $4\ell$ small tilts of
+$E,N,W,D$, costing $2\ell+4\ell=6\ell$ lights.
+
+(c) Immediate from Lemma~\ref{lem:one-sided} (if $K$ lies on one side
+of either diagonal, $I(K)\le 9$) and Theorem~\ref{thm:diag-bound} with
+$I(B)=3$ (since $p_c,p_{c'},r_c,r_{c'}\le 3$ and
+$6+p_c+p_{c'}+2\min(r_c,r_{c'})\ge 16$).
+\end{proof}
+
+\section{Parallelogram bases, normal cones, and classification of planar bases}
+\label{sec:classification}
+
+\subsection{Parallelogram bases}
+
+When $B\subset\R^2$ is a parallelogram, an affine map makes
+$B=[0,1]^2$. Under the hypotheses of either Theorem~\ref{thm:main} or
+Theorem~\ref{thm:non-iso}, every extreme-base fiber meets $x=0$ and
+$x=1$, so the projection of $K$ onto $(p,x)\in\R^3$ is the exact unit
+$3$-cube $Q=[0,1]^3$. Applying Lemma~\ref{lem:davis} ($n=3$) immediately
+gives $I(K)\le 16$, with equality if and only if $K$ is a
+four-dimensional parallelotope.
+
+\subsection{Planar normal cones, face-avoiding tangents, and saturated fibers}
+
+For a planar convex body $B\subset\R^2$ and $p\in\bd B$, $N_B(p)\subseteq S^1$
+is a closed arc of length $<\pi$. Call $p$ a \emph{corner} if
+$\intr N_B(p)\neq\emptyset$, set
+$M:=S^1\setminus\bigcup_{p\in\bd B}\intr N_B(p)$, and let
+$F(u):=\{p\in B:u\in N_B(p)\}$. Call a positive-length face $F(u)$ an
+\emph{edge}, and $\{u,-u\}$ an \emph{edge pair} if both $F(u),F(-u)$
+are edges.
+
+\begin{lemma}[Face-avoiding tangent lemma]\label{lem:face-avoid}
+Let $B\subset\R^2$ be a planar convex body and $u\in S^1$.
+\begin{enumerate}
+\item[(a)] If $-u\in M$ and $C\subseteq B\setminus F(u)$ is compact,
+  then $I_B(C)\le 2$; specifically, for $t\perp u$,
+  $h_\pm=\pm t+\varepsilon u$ illuminate $C$ in $B$ for all small
+  $\varepsilon>0$.
+\item[(b)] If $u\in\intr N_B(p)$ for a corner $p$ and $-u\in M$, then
+  for a fixed small $\varepsilon>0$, $h_\pm=\pm t+\varepsilon u$
+  illuminate $B\setminus\{p\}$ and each endpoint normal of $N_B(p)$
+  pairs strictly negatively with one of $h_+,h_-$.
+\item[(c)] If $u,-u$ uniquely expose opposite points $p,q\in\bd B$,
+  then $\pm t\perp u$ illuminate $B\setminus\{p,q\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose along $\varepsilon_j\downarrow 0$ there exist $q_j\in C$
+missed by both $h_\pm(\varepsilon_j)$, witnessed by
+$n_j,r_j\in N_B(q_j)$ with $n_j\cdot(t+\varepsilon_j u)\ge 0$ and
+$r_j\cdot(-t+\varepsilon_j u)\ge 0$. Pass to convergent
+$q_j\to q\in C$ and $n_j\to n,r_j\to r\in N_B(q)$. Pointedness of
+$N_B(q)$ and $u\notin N_B(q)$ force $-u\in N_B(q)$. If $q_j=q$
+infinitely often, $-u\in M$ places $N_B(q)$ in one closed semicircle
+bounded by $\pm u$ away from $u$, so one of $\pm t+\varepsilon u$
+pairs strictly negatively with $N_B(q)$, contradiction. Otherwise
+$q_j\neq q$ eventually; for a limiting unit secant
+$s=\lim(q_j-q)/\|q_j-q\|$, support gives $n\cdot s=r\cdot s=0$, so
+$n=r=-u$. Then $n_j\cdot u,r_j\cdot u<0$ eventually, forcing
+$n_j\cdot t>0$ and $r_j\cdot t<0$, which puts $-u\in\intr N_B(q_j)$,
+contradicting $-u\in M$.
+
+(b) The identical argument handles limits $q\neq p$; if $q_j\to p$ with
+$q_j\neq p$, the secant gives $n=r=u\in\intr N_B(p)$, impossible since
+$u$ pairs strictly negatively with every inward secant at $p$. Since
+neither endpoint normal of $N_B(p)$ equals $\pm u$, each pairs strictly
+negatively with one of $\pm t$, hence with $\pm t+\varepsilon u$ for
+small $\varepsilon>0$.
+(c) Failure of both $\pm t$ at $r\in\bd B$ puts $u$ or $-u$ in $N_B(r)$,
+forcing $r\in\{p,q\}$.
+\end{proof}
+
+\begin{lemma}[Saturation, two exceptions, and corner-tangent lemma]
+\label{lem:two-except}
+Let $B\subset\R^2$ be a non-parallelogram planar convex body and let
+$K\subseteq B\times S$ satisfy the mixed single-chord hypothesis of
+Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item[(a)] Suppose $p\in\bd B$ is uniquely exposed by $u$ with
+  $-u\in M$. If $I(K)\ge 16$, then $K_p=S$.
+\item[(b)] Suppose $P_1,P_2\subset\bd B$ are disjoint exceptional sets,
+  each either a singleton corner $\{p\}$ with $u\in\intr N_B(p)$,
+  $-u\in M$, or a unique opposite pair $\{p,q\}=F(u)\cup F(-u)$. If
+  $K_r=S$ for all $r\in P_1\cup P_2$, then $I(K)\le 14$.
+\item[(c)] \emph{Corner-tangent lemma.} Let $u,v\in S^1$,
+  $P=F(u)\cup F(-u)$, $Q=F(v)\cup F(-v)$. If $P\cap Q=\emptyset$,
+  $10\in K_p$ for all $p\in P$, and $01\in K_q$ for all $q\in Q$, then
+  $I(K)\le 14$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\{p\}\times K_p$ had ambient illumination cost $\le 3$,
+Lemma~\ref{lem:face-avoid}(a) and Lemma~\ref{lem:mixed-gen}(b) would
+give $I(K)\le 3+12=15$. Thus $\{p\}\times K_p$ has ambient cost~$4$.
+Note that the planar illumination cost $I(K_p)$ bounds the ambient cost
+on $\{p\}\times K_p$: refining a planar cover of $K_p$ by compact
+subsets and picking one inward base direction $h=w-p$ for any $w\in\intr B$,
+Lemma~\ref{lem:tilting-compact}(a) lifts each planar direction $d_i$ to
+$(\tau h,d_i)$ for small $\tau>0$. Hence $I(K_p)=4$, so by Levi's
+theorem $K_p$ is a parallelogram. Moreover, no two vertices of
+$\{p\}\times K_p$ can share an ambient light in $K$, else covering
+those two vertices with $1$ light and the other two with $2$ lights
+would illuminate all of $\{p\}\times K_p$ by convexity
+(Lemma~\ref{lem:basics}(b)), giving ambient cost $\le 3$.
+
+Map $K_p$ affinely onto $[0,1]^2$ with vertices $00,10,01,11$, and
+consider the two adjacent pairs $\{00,10\}$ and $\{00,01\}$ sharing
+$00$. Because $(p,00)$ and $(p,10)$ share no ambient light, their open
+inward cones in $K$ are disjoint, so hyperplane separation yields a
+nonzero linear functional $g_1\cdot r+u_1x+v_1y$ minimized on $K$ at
+$(p,00)$ and maximized on $K$ at $(p,10)$. Testing at $(p,01)$ gives
+$v_1\ge 0$ and testing at $(p,11)$ gives $v_1\le 0$, forcing $v_1=0$.
+If $u_1=0$, then $g_1\neq 0$ is both minimized and maximized at $p$,
+contradicting full dimension of $K$. Thus $u_1>0$ (as the maximum at
+$10$ exceeds the minimum at $00$), giving a global affine slab
+$0\le x-t_1(r)\le 1$ on $K$. Symmetrically, separating $(p,00)$ and
+$(p,01)$ forces $u_2=0$ and $v_2>0$, giving $0\le y-t_2(r)\le 1$ on
+$K$. Applying the inverse of the planar affine map sends the strip pair
+$0\le x-t_1(r)\le 1$, $0\le y-t_2(r)\le 1$ back to a translate
+$K_p+t(r)$ of the original parallelogram $K_p$ in the original square
+coordinates, so $K_r\subseteq K_p+t(r)$ for every $r\in B$. Comparing
+the $x$- and $y$-projections in the original coordinates, since every
+$K_r$ meets all four sides of $S$ and $K_p\subseteq S$, both $K_r$ and
+$K_p$ have $x$- and $y$-projections $[0,1]$, forcing $t(r)=(0,0)$ and
+$K_r\subseteq K_p$
+for all $r\in B$.
+
+Suppose $K_p\neq S$. Because $p\in\ext B$, $K_p$ contains a unit chord.
+If $K_p$ has no axis-parallel side, its four coordinate extrema
+$x=0,1$, $y=0,1$ are uniquely attained at its four distinct vertices
+(a unit chord joining two opposite extrema has intermediate position,
+distinct from the other two), so every $K_r\subseteq K_p$ contains all
+four vertices, giving $K=B\times K_p$ and $I(K)\le 4I(B)=12$,
+contradiction. If $K_p$ has an axis-parallel side, say vertical (after
+exchanging $x,y$), a vertical unit chord would force $K_p=S$; thus
+$K_p$ has a horizontal unit chord, and every extreme fiber
+$K_r\subseteq K_p$ must likewise have a horizontal unit chord (since
+its vertical sides have length $<1$). Reflecting $y$ if needed,
+$K_p=\{0\le x\le 1,\,ax\le y\le ax+1-a\}$ with $0<a<1$, whose unique
+vertical extrema are $00$ and $11$, hence present in every $K_r$. In
+the sheared square coordinates $(x,(y-ax)/(1-a))$, every fiber lies in
+$[0,1]^2$, contains $00$ and $11$, and any old horizontal unit chord at
+height $d$ yields left contact $d/(1-a)$ and right contact
+$(d-a)/(1-a)<d/(1-a)$, which together with $00,11$ contains a
+horizontal unit chord. Theorem~\ref{thm:diag-bound} on $\{00,11\}$ in
+the sheared coordinates has $r_{00}=r_{11}=0$ and gives
+$I(K)\le 6+6+0=12$, contradiction. Hence $K_p=S$.
+
+(b) Choose base pairs $\mathcal{H}_1$ serving $B\setminus P_1$ and
+$\mathcal{H}_2$ serving $B\setminus P_2$ via
+Lemma~\ref{lem:face-avoid}(b)--(c). Fix $6$ diagonal lights covering
+$x+y=1$ via Lemma~\ref{lem:mixed-gen}(b), leaving compact $E_0$ with
+$|x+y-1|\ge\delta>0$. Fix $0<\varepsilon<\delta$ and take the $8$
+lights $(\tau h,\pm(1,\varepsilon))$ ($h\in\mathcal{H}_1$) and
+$(\tau h,\pm(\varepsilon,1))$ ($h\in\mathcal{H}_2$). By Stage~3 of
+Theorem~\ref{thm:diag-bound}, every point of $E_0$ satisfies
+$n\cdot d\le -\kappa\|n\|$ for some $d\in\{\pm(1,\varepsilon),\pm(\varepsilon,1)\}$.
+Along hypothetical misses $(q_j,z_j)\to(q,z)$ as $\tau_j\downarrow 0$,
+pass to a repeated ray $d$; if $q_j=q\in P_1$ infinitely often, since
+$K_q=S$ we may instead use $d'\in\{\pm(\varepsilon,1)\}$ with
+$\mathcal{H}_2$ serving $q\notin P_2$, contradiction (and symmetrically
+if $q_j=q\in P_2$ infinitely often, using $d'\in\{\pm(1,\varepsilon)\}$
+with $\mathcal{H}_1$ serving $q\notin P_1$). Thus for the pair
+$\mathcal{H}_m$ assigned to $d$, witnesses $(g_j,n_j),(g'_j,n'_j)$
+satisfy $\|n_j\|,\|n'_j\|\to 0$ and pair nonnegatively with
+$\mathcal{H}_m$, forcing $q\in P_m$ and $q_j\neq q$ eventually. Testing
+against $(q,z_j)\in K$ (as $K_q=S$) gives
+\begin{equation}\label{eq:secant-sq}
+  g_j\cdot(q_j-q)\ge 0,\qquad g'_j\cdot(q_j-q)\ge 0.
+\end{equation}
+A limiting unit secant forces $g=g'\in N_B(q)$, contradicting
+Lemma~\ref{lem:face-avoid}(b) if $P_m=\{q\}$, and (orienting $u$ to
+expose $q$) forcing $g=g'=u$ with $\mathcal{H}_m=\{\pm t\}$ if $P_m$ is
+a unique opposite pair, where $u\cdot(q_j-q)<0$ makes~\eqref{eq:secant-sq}
+incompatible with $g_j\cdot t\ge 0, g'_j\cdot(-t)\ge 0$. Thus $I(K)\le 6+8=14$.
+
+(c) If $K$ lies on one side of $x+y=1$, Lemma~\ref{lem:one-sided} gives
+$I(K)\le 9$. Otherwise fix $6$ diagonal lights covering $x+y=1$,
+leaving compact $E_0$ with $|x+y-1|\ge\delta>0$. Fix
+$0<\varepsilon<\delta$, $E=(1,\varepsilon)$, $D=(-\varepsilon,-1)$,
+$N=-D$, $W=-E$, and take the $8$ lights $(\tau h,E),(\tau h,D)$ for
+unit $h\perp v$ and $(\tau h',N),(\tau h',W)$ for unit $h'\perp u$.
+Along hypothetical misses $(q_j,z_j)\to(p,z)$ as $\tau_j\downarrow 0$,
+assume by symmetries $x_j+y_j\le 1-\delta$ and $p\in P$ (outside
+$P\cup Q$ Lemma~\ref{lem:tilting-compact}(a) contradicts directly). Pick
+$h\perp v$ illuminating $p\notin Q$. Then $E$ cannot have the uniform
+estimate along the subsequence, so $N$ satisfies
+$n'\cdot N\le -\kappa\|n'\|$.
+
+At $p\in P$, $10\in K_p$ gives positive $x$-room in $K_p$ at $z$
+(Stage~2 of Theorem~\ref{thm:diag-bound}), so $E$ enters $\intr K_p$
+strictly. Witnesses $(g_j,n_j)$ for $(\tau_j h,E)$ limit to $(g,0)$
+with $g\in N_B(p)$ and $g\cdot h<0$, so $n_j\cdot E\ge\eta\tau_j$ for
+some $\eta>0$. Writing $n_j=(r_j,s_j)$: $r_j\le 0$ fails by testing a
+top contact of $K_{q_j}$ (as $1-y_j\ge\delta>\varepsilon$), and
+$r_j>0,s_j\ge 0$ fails by testing right and top contacts (as
+$x_j+y_j<1$). Thus $r_j>0,s_j<0$, and testing $(g_j,n_j)$ against
+$(p,1,0)\in K$ gives
+$g_j\cdot(q_j-p)\ge r_j(1-x_j)+(-s_j)y_j\ge\delta\eta\tau_j$. Hence
+$\rho_j=\|q_j-p\|>0$; dividing by $\rho_j$ and passing to a limiting
+unit secant $d_0$ gives $g\cdot d_0\ge\limsup(\delta\eta\tau_j/\rho_j)$,
+while $g\in N_B(p)$ forces $g\cdot d_0\le 0$, so $\tau_j/\rho_j\to 0$.
+
+For each $h'\perp u$, witnesses $(g'_j,n'_j)$ for $(\tau_j h',N)$
+satisfy $\tau_j(g'_j\cdot h')\ge\kappa\|n'_j\|$, so
+$\|n'_j\|=O(\tau_j)$, and testing $(p,1,0)$ gives
+$g'_j\cdot(q_j-p)\ge -2\|n'_j\|$. Dividing by $\rho_j$ forces both
+limiting base normals at $p$ to be orthogonal to the limiting unit
+secant $d_0$ and hence coincide as $u$ (with tangents $\pm d_0$).
+Writing $q_j-p=\alpha_j d_0+\beta_j u$, we have
+$\alpha_j/\tau_j\to+\infty$ and $\beta_j<0$ eventually (since
+$q_j\in P$ would give $10\in K_{q_j}$ and the uniform $E$-estimate).
+Taking $h'=-d_0$ yields
+$g'_j\cdot(q_j-p)\le -(\alpha_j/\tau_j)\kappa\|n'_j\|+\beta_j(g'_j\cdot u)<-2\|n'_j\|$
+for large $j$, contradiction. Thus $I(K)\le 14$.
+\end{proof}
+
+\subsection{Diagonal prism, infinitely many parallel pairs, and base classification}
+
+\begin{lemma}[Diagonal prism lemma]\label{lem:diag-prism}
+Let $B\subset\R^2$ be non-parallelogram and let $K\subseteq B\times S$
+satisfy the mixed single-chord hypothesis of Theorem~\ref{thm:main}.
+Suppose $p,q\in\bd B$ are distinct with $K_p=K_q=S$, and affine
+coordinates $(f,g)$ on $\R^2$ satisfy $f(B)=[0,1]$, $f(p)=0$,
+$f(q)=1$, $g=0$ on $pq$, $g>0$ on $(B\cap\{f=0\})\setminus\{p\}$, and
+$g<0$ on $(B\cap\{f=1\})\setminus\{q\}$. If either (i)~$p$ is a corner
+with $u\in\intr N_B(p)$ and $-u\in M$, or
+(ii)~$(p,q)=\lim_{j\to\infty}(p_j,q_j)$ for \emph{strict opposite
+pairs} $\{p_j,q_j\}$ (meaning unique opposite exposures
+$F(w_j)=\{p_j\}$ and $F(-w_j)=\{q_j\}$ for some $w_j\in S^1$), then
+$I(K)\le 15$.
+\end{lemma}
+
+\begin{proof}
+For any compact $C\subseteq B\setminus[p,q]$, choosing $\gamma>0$ small
+yields $0<f+\gamma g<1$ on $C$.
+
+\emph{Case 1: $(p,q)\subset\bd B$.} Then $[p,q]\times S\subseteq K$ and
+only one sign $\sigma\in\{\pm 1\}$ of $g$ occurs off $[p,q]$. Eight
+tilted inward diagonal lights at $p$ and $q$ cover $[p,q]\times S$; on
+the compact remainder ($\sigma g\ge g_0>0$), four lights with base
+velocity $(\sigma\gamma,-\sigma)$ and planar signs $(\pm\eta,\pm\eta)$
+($\eta\max|g|<1/2$) hit $(p,q)\times\intr S$ at step $|g|$ and enter
+$\intr K$ at a shorter step, costing $8+4=12$.
+
+\emph{Case 2: $(p,q)\subset\intr B$.} Perturbing a normal perpendicular
+to $pq$ yields unique opposite support points $w,c\in\bd B$ strictly on
+opposite sides of $pq$ with orthogonal tangent $h$ entering $B$ at $p$
+and $-h$ entering $B$ at $q$ (so $\{\pm h\}$ illuminates
+$B\setminus\{w,c\}$).
+If one of $w,c$ misses a square corner: take $8$ lights tilting the
+four inward diagonal signs of $S$ by $\pm h$; these illuminate
+$[p,q]\times S$ and, for each $e\in\{w,c\}$ missing a corner $z_e$,
+illuminate $(H_{z_e}\cap B_e)\times\{z_e\}$ on its closed half $B_e$
+bounded by $pq$ via Lemma~\ref{lem:tilting-compact}(b)--(c) (using positive
+diagonal steps at $z_e$ from Stage~1 of Theorem~\ref{thm:diag-bound}
+and $K_p=S$). On each half $B_e$, the base velocity
+$(\sigma\gamma,-\sigma)$ with all four planar signs if $K_e=S$ and the
+three signs other than $z_e$'s inward diagonal if $z_e\notin K_e$ sends
+the compact remainder into $(p,q)\times\intr S\subseteq\intr K$,
+costing at most $8+4+3=15$.
+
+If $K_w=K_c=S$: under~(i), Lemma~\ref{lem:two-except}(b) gives
+$I(K)\le 14$. Under~(ii), fix $6$ diagonal lights covering $x+y=1$,
+leaving compact $E_0$ with $|x+y-1|\ge\delta>0$, and take
+$0<\varepsilon<\delta$ and $\kappa>0$ from Stage~3 of
+Theorem~\ref{thm:diag-bound}. Apply the $4$ lights
+$(\pm\tau h,E),(\pm\tau h,D)$. For small $\tau>0$, these cover every
+point of $E_0$ over $B\setminus\{w,c\}$ assigned $E$ or $D$: otherwise
+along $\tau_j\downarrow 0$, misses $(z_j,y_j)\to(z,y)$ have witnesses
+with planar parts tending to $0$ and $a_j\cdot h\ge 0, a'_j\cdot(-h)\ge 0$,
+forcing $z\in\{w,c\}$ and $z_j\neq z$, contradicting~\eqref{eq:secant-sq}
+against $(z,y_j)\in K$ since $K_w=K_c=S$. Fixing these $4$ lights
+covers all of $E_0$ over $\{p,q\}$ (since $K_p=K_q=S\ni 10$ assigns
+$E$ or $D$ there and $\{p,q\}\cap\{w,c\}=\emptyset$). The compact
+remainder $E_1$ avoids $\{p,q\}$, so some late strict pair
+$\{p_j,q_j\}$ misses $\pi(E_1)$; its two opposite tangents with $N,W$
+cover $E_1$ in $4$ more lights, giving $6+4+4=14$.
+\end{proof}
+
+\begin{proposition}[Infinitely many parallel edge pairs]
+\label{prop:inf-pairs}
+Under the hypotheses of Theorem~\ref{thm:main}, if $B\subset\R^2$ has
+infinitely many pairs of parallel edges, then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. Passing to a monotone subsequence of paired edge
+normals converging from one side, choose perpendicular unit vectors
+$u,v$ so that $u_j=(u+\varepsilon_j v)/\|u+\varepsilon_j v\|$
+($\varepsilon_j\downarrow 0$) expose paired edges. Let $p$ maximize $v$
+on $F(u)$ and $p'$ minimize $v$ on $F(-u)$. Both $p,p'$ are endpoints
+of exposed faces, hence lie in $\ext B$. As $w(\theta)=(u+\theta v)/\|u+\theta v\|$
+tends to $u$ ($\theta\downarrow 0$), $F(w(\theta))\to p$ and
+$F(-w(\theta))\to p'$, so $(p,p')$ is a limit of strict opposite pairs,
+and Lemma~\ref{lem:face-avoid}(a) applied to late edges $F(u_j),F(-u_j)$
+shows that every compact subset of $B\setminus\{p\}$ (or $B\setminus\{p'\}$)
+has $I_B\le 2$.
+
+Thus for each corner $c$, $p_c=3\implies p,p'\in H_c$ and
+$r_c=3\implies p,p'\notin H_c$. By Lemma~\ref{lem:mixed-gen}(c), on
+each diagonal either both corners lie in $K_p\cap K_{p'}$ or both are
+absent from $K_p\cup K_{p'}$. If all four lie in $K_p\cap K_{p'}$,
+Lemma~\ref{lem:diag-prism}(ii) gives $I(K)\le 15$, contradiction.
+Normalize so $01,10\notin K_p\cup K_{p'}$, while $00,11$ are either
+both in $K_p\cap K_{p'}$ or both absent from $K_p\cup K_{p'}$.
+
+For each $j$, choose $w_j$ to be an \emph{endpoint} of the exposed edge
+$F(u_j)$, so $w_j\in\ext B$. For large $j$, $u\cdot(w_j-p)<0$,
+$v\cdot(w_j-p)>0$, and $w_j,p$ share no supporting line, so $h:=w_j-p$
+enters $B$ strictly at $p$ and $\{\pm h\}$ illuminates
+$B\setminus(F(d_j)\cup F(-d_j))$, where the unit normal $d_j\perp h$
+oriented with $d_j\cdot u>0$ approaches $u$ from the $+v$ side (so
+$F(d_j)\to p$ and $F(-d_j)\to p'$). Fix $j$ large enough that
+$\{\pm h\}$ illuminates $H_{01}\cup H_{10}$ (and all four $H_c$ in the
+empty-corner case).
+
+Because $p\in\ext B$, exchange $x,y$ if needed so $K_p$ contains a
+horizontal unit chord $[0,1]\times\{Y\}$ ($Y\in(0,1)$ since
+$01,10\notin K_p$). Pick a bottom contact $(b,0)$ and a top contact
+$(t,1)$ of $K_p$. If $K_p$ has no corner, reflect $y$ so $Y\ge 1/2$,
+then reflect $x$ so $b\le 1/2$; if $Y=1/2$ and one of $b,t$ differs
+from $1/2$, place it on the bottom first so $b<Y$. Only when
+$Y=b=t=1/2$ can equality $b=Y$ occur; then all reflections preserve
+$Y=b=t=1/2$, so choose them so that $K_{w_j}$ contains a point
+$(a_0,b_0)$ with $a_0+b_0\le 1/2$ (available from either unit chord of
+$K_{w_j}$, since $w_j\in\ext B$: take $(0,h')$ or $(1,h')$ reflected if
+horizontal, or $(v',0)$ reflected if vertical).
+
+Take $4$ diagonal lights for $J=(1,-1)$ and $-J=(-1,1)$ with $\pm\tau h$
+serving $H_{01}\times\{01\}$ and $H_{10}\times\{10\}$, requiring in
+addition that $(\tau h,J)$ illuminates the compact target
+$T_p:=\{(p,x,y)\in K:x+y\le 1,\,y\ge Y\}$. On $T_p$: if $y>Y$, $J$ hits
+the open horizontal chord at $(x+y-Y,Y)$ (strict entry); if $y=Y$ and
+$x>0$, $x\le 1-Y<1$ lies on the open horizontal chord and any bottom
+contact gives strict entry; at $(p,0,Y)$, if $00\in K_p$ the triangle
+$\conv\{00,(0,Y),(1,Y)\}$ gives strict entry, and if $b<Y$ then $J$
+lies strictly between $(1,0)$ and $(b,-Y)$ (strict entry). Only when
+$K_p$ has no corner and $Y=b=t=1/2$ is $(p,0,1/2)$ a weak hit toward
+$(1/2,0)$. There any outward normal $(g,n)$ tying on $J$ has
+$n=-\lambda(1,1)$ ($\lambda\ge 0$, tested against $(p,1,1/2)$), and
+testing against $(w_j,a_0,b_0)\in K$ gives
+$g\cdot h\le\lambda(a_0+b_0-1/2)\le 0$. Replacing $(\tau h,J)$ by
+$(\tau h,J+\tau\delta'(1,1))$ for small $\delta'>0$ yields
+$g\cdot h+\delta' n\cdot(1,1)\le -2\delta'\lambda<0$ for $\lambda>0$
+and $g\cdot h<0$ for $\lambda=0$, while preserving strictness on the
+compact $h$-group of $H_{01}$ by compactness. Fix these $4$ lights.
+
+The compact remainder $E_0$ satisfies~\eqref{eq:sep-delta} for some
+$\delta_0\in(0,1/2)$. Fix $0<\varepsilon<\delta_0$ and $\kappa>0$ from
+Stage~3 of Theorem~\ref{thm:diag-bound}. Over $p$, every point of $E_0$
+with $x+y\le 1$ has $y<Y$, so $N=(\varepsilon,1)$ targets the open
+horizontal chord at $(x+\varepsilon(Y-y),Y)$ (strict relative entry),
+giving a $(\rho,M)$-uniform $N$-hit on the compact set
+$E_0\cap(\{p\}\times\{x+y\le 1\})$, while points over $p$ with $x+y>1$
+have uniform $W$- or $D$-estimates. Decreasing $\kappa>0$ if needed,
+every point of $E_0$ over $p$ satisfies~\eqref{eq:unif-normal} for $N,W,$
+or $D$. Nine lights ($3$ base tilts each for $N,W,D$) cover all points
+assigned $N,W,$ or $D$ (including all of $E_0$ over $p$); the compact
+remainder projects off $p$ (so $I_B\le 2$) and is covered by $2$ tilts
+of $E$. Thus $I(K)\le 4+9+2=15$, contradiction.
+\end{proof}
+
+\begin{proposition}[Normal-arc classification]\label{prop:classify}
+Let $B\subset\R^2$ be a non-parallelogram planar convex body.
+\begin{enumerate}
+\item[(a)] Under the hypotheses of Theorem~\ref{thm:main}, if
+  $I(K)\ge 16$, then $B$ belongs to one of two exhaustive classes:
+  \begin{itemize}
+  \item[\textbf{Class I}] \emph{(Single distinguished corner):} Exactly
+    one open corner normal arc $I=(\alpha,\beta)$ meets $-M$, its
+    corner $s$ satisfies $K_s=S$, both $\alpha,\beta$ are paired edge
+    normals, and the complementary arcs $V=(\beta,\alpha+\pi)$ and $-V$
+    are partitioned by $k-1\ge 0$ interior opposite edge pairs into
+    $k\ge 1$ opposite corner pairs $a_1,\dots,a_k$ and $b_1,\dots,b_k$.
+  \item[\textbf{Class II}] \emph{(Finite paired polygon):} $I=\emptyset$
+    and $M=-M$ consists of $2k$ paired edge normals ($k\ge 3$), so $B$
+    is a convex $2k$-gon in which every edge has a parallel opposite
+    edge.
+  \end{itemize}
+\item[(b)] Under the hypotheses of Theorem~\ref{thm:non-iso}, if
+  $I(K)\ge 17$, then $B$ is a finite paired $2k$-gon with $k$ odd
+  ($k\ge 3$), every corner occurrence set $V_c=\{v\in\vertset B:c\in K_v\}$
+  is independent under cycle adjacency and strict opposition, every
+  large mark ($p_c=3$) occupies a full parity class, and every small
+  mark ($p_c=2$) misses some strict pair.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) At most one open corner arc can meet $-M$, else
+Lemma~\ref{lem:two-except}(a)--(b) gives $I(K)\le 14$. Let $I$ be this
+arc (with corner $s$, $K_s=S$) if it exists, else $I=\emptyset$, and
+set $U:=S^1\setminus(\overline{I}\cup(-\overline{I}))$. Then
+$M\cap U=(-M)\cap U$. Isolated points of $M\cap U$ are paired edge
+normals, hence finite in number by Proposition~\ref{prop:inf-pairs}. If
+$M\cap U$ were infinite, removing those isolated points would leave a
+nonempty subset closed relative to $U$ with no isolated points, hence
+uncountable,
+yielding two disjoint smooth opposite pairs with full squares via
+Lemma~\ref{lem:two-except}(a), contradicting Lemma~\ref{lem:two-except}(b).
+Thus $M\cap U$ is finite. If $I=\emptyset$, $B$ lies in Class~II
+($k\ge 3$ as $B$ is not a parallelogram). If $I=(\alpha,\beta)\neq\emptyset$,
+both $\alpha,\beta$ are edge normals; if $-\alpha$ uniquely exposed a
+point $r$, then $K_r=S$ by Lemma~\ref{lem:two-except}(a), and
+Lemma~\ref{lem:diag-prism}(i) would give $I(K)\le 15$, contradiction.
+Symmetrically $-\beta$ is an edge normal, placing $B$ in Class~I.
+
+(b) Suppose $I(K)\ge 17$ under Theorem~\ref{thm:non-iso}. By
+Lemma~\ref{lem:one-sided}, $K$ crosses both diagonals strictly.
+Theorem~\ref{thm:diag-bound} on both diagonals with $I(B)=3$ yields
+$6+p_c+p_{c'}+2\min(r_c,r_{c'})\ge 17$, forcing $r_c=3$ for all four
+corners $c$ and, on each diagonal, one corner with $p=3$ and the other
+with $p\ge 2$. Fix a corner $c$ with $p_c=r_c=3$, and fix a compact
+set $R\subseteq B\setminus H_c$ with $I_B(R)=3$.
+
+For every $u\in S^1$ with $-u\in M$, Lemma~\ref{lem:face-avoid}(a)
+gives $I_B(C)\le 2$ for every compact $C\subseteq B\setminus F(u)$.
+Hence both $H_c$ and $R$ must meet $F(u)$; since $H_c\cap R=\emptyset$,
+$F(u)$ must contain at least two distinct points, so $F(u)$ is an edge
+of $B$. In particular, $-u\in M$ can never have $u\in\intr N_B(p)$ for
+a corner $p$ (which uniquely exposes $p$), so $M=-M$, and every
+$u\in M$ is an edge normal of $B$ with parallel opposite edge $F(-u)$.
+If $M$ were infinite, passing to a monotone subsequence
+$u_j\to u\in M$ would yield a single point $p=\lim F(u_j)\in F(u)$
+such that every compact subset of $B\setminus\{p\}$ has $I_B\le 2$ (as
+in Proposition~\ref{prop:inf-pairs}), forcing $p\in H_c\cap R$, a
+contradiction. Therefore $M=-M$ is finite, so $B$ is a paired $2k$-gon
+with $k\ge 3$.
+
+Finally, for every corner $c'$ (each has $r_{c'}=3$): $V_{c'}$ cannot
+contain a cycle edge (else that edge lies in $H_{c'}$ and
+Lemma~\ref{lem:face-avoid}(a) gives $r_{c'}\le 2$) nor a strict pair
+$\{v_i,v_{i+k}\}$ (else Lemma~\ref{lem:face-avoid}(c) gives
+$r_{c'}\le 2$). Thus $V_{c'}$ is independent under cycle adjacency and
+strict opposition. For a large mark ($p_c=3$), $V_c$ meets every strict
+pair (by Lemma~\ref{lem:face-avoid}(c)), so $|V_c|\ge k$; cycle
+independence forces $|V_c|=k$, so $V_c$ is a full parity class, and
+strict-pair independence forces $k$ to be odd. For a small mark
+($p_{c'}=2$), any single direction illuminates a run of at most $k-1$
+consecutive vertices, containing at most $(k-1)/2$ vertices of one
+parity, so two directions illuminate at most $k-1<k$ vertices of a
+full parity class; hence $V_{c'}$ cannot meet every strict pair, i.e.\
+$V_{c'}$ misses some strict pair.
+\end{proof}
+
+
+\section{Class I: Distinguished-corner planar bases under mixed single chords}
+\label{sec:distinguished}
+
+Throughout this section, $B\subset\R^2$ lies in Class~I of
+Proposition~\ref{prop:classify}(a) and $K\subseteq B\times S$ satisfies
+the mixed single-chord hypothesis of Theorem~\ref{thm:main}. We prove
+$I(K)\le 15$ for both $k=1$ and $k\ge 2$.
+
+\begin{proposition}[Class I with $k=1$: truncated squares]
+\label{prop:trunc-sq}
+Let $B\subseteq[0,1]^2$ be a planar convex body containing $s=(0,0)$,
+$a=(1,0)$, $b=(0,1)$ and missing $(1,1)$, and let
+$K\subseteq B\times S$ satisfy the mixed single-chord hypothesis of
+Theorem~\ref{thm:main}. Then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $I(K)\ge 16$ (so Lemma~\ref{lem:mixed-gen}(c) ensures that $K$ crosses both diagonals strictly). Write $(u,v)$ for base coordinates and $(x,y)$ for fiber coordinates.
+Fix $\delta>0$ small and set $h_s=(1,1)$, $h_a=(-1,\delta)$,
+$h_b=(\delta,-1)$. Then $h_s$ illuminates $s$ and the open edges
+$(s,a),(s,b)$, while $\{h_a,h_b\}$ illuminates $B\setminus\{s\}$:
+specifically, $h_a$ illuminates $(s,a]$ and $h_b$ illuminates $(s,b]$,
+and any boundary point with $u,v>0$ has outward normals in the closed
+first quadrant (failure of both $h_a,h_b$ as $\delta\downarrow 0$
+forces $(1,0),(0,1)\in N_B(q)$, hence $q=(1,1)\notin B$).
+
+If $\{s\}\times K_s$ costs at most $3$ lights, Lemma~\ref{lem:mixed-gen}(b)
+on the compact complement covered by $\{h_a,h_b\}$ gives
+$I(K)\le 3+12=15$. Otherwise, as in Lemma~\ref{lem:two-except}(a),
+$K_s=S$. Set $A=K_a$ and $C=K_b$.
+
+\emph{Case 1: $A$ and $C$ share a square corner.} Reflect $S$ so
+$10\in A\cap C$. Since $(1,-1)$ uniquely exposes $a$ and $-(1,-1)$
+uniquely exposes $b$ with tangents $\pm(1,1)$, take $6$ diagonal lights
+covering $x+y=1$ via Lemma~\ref{lem:mixed-gen}(b), leaving compact
+$E_0$ with $|x+y-1|\ge\delta_0>0$. Fix $0<\varepsilon<\delta_0$ and
+take the $8$ lights $(\tau h_a,E),(\tau h_a,D),(\tau h_b,E),(\tau h_b,D)$
+and $(\pm\tau(1,1),N),(\pm\tau(1,1),W)$. Along hypothetical misses
+$(q_j,z_j)\to(q,z)$ as $\tau_j\downarrow 0$: if $q\neq s$, then
+$\{h_a,h_b\}$ illuminates $q$ and the argument of
+Lemma~\ref{lem:two-except}(c) (with $\{a,b\}$ for $P$ and $\{h_a,h_b\}$
+for the $v$-tangents, using $10\in A\cap C$) gives a contradiction; if
+$q=s$, then $K_s=S$ gives a contradiction via $(1,1)$ if $q_j=s$
+infinitely often, or via~\eqref{eq:secant-sq} forcing the limiting
+normal to be $(-1,0)$ or $(0,-1)$, each illuminated by $h_a$ or $h_b$,
+if $q_j\neq s$. Thus $I(K)\le 14$.
+
+\emph{Case 2: $A$ and $C$ have disjoint corner sets.} Fix $4$ lights
+tilting the four inward diagonal signs of $S$ by a small positive
+multiple of $h_s$; these cover $\{s\}\times S$ and (by
+Lemma~\ref{lem:tilting-compact}(b)--(c) using Stage~1 of
+Theorem~\ref{thm:diag-bound}) all occurrences over $sa$ of every corner
+absent from $A$, and over $sb$ of every corner absent from $C$. On the
+compact remainder over $sa$, every square corner absent from $A$ is
+gone. Three inward diagonal signs of $S$ suffice when one corner is
+absent from $A$, and two opposite inward diagonal signs suffice when
+the retained corners of $A$ form a subset of an opposite pair: for
+sufficiently small planar speed $\eta>0$, moving along $(-1,0)$ with
+the chosen sign enters $\{s\}\times\intr S$ at step $u$ with a uniform
+margin by compactness away from the excluded corners, so any tying
+outward normal has zero fiber part and supports $B$ at both base
+points, resolved by tilting slightly toward $h_s$ (which enters $B$
+strictly at $s$). The symmetric construction holds over~$sb$.
+\begin{itemize}
+\item If $A=S$ (so $C$ has no corner): $8$ diagonal lights at $s$ and
+  $a$ cover $sa\times S$, $2$ lights cover the remainder over $sb$, and
+  $4$ lights with base velocity $(-\gamma,-1)$ and small planar signs
+  $(\pm\eta,\pm\eta)$ send the remainder ($u,v>0$) into
+  $(s,a)\times\intr S$, giving $8+2+4=14$. Symmetrically if $C=S$.
+\item If neither $A$ nor $C$ is $S$ and one (say $C$) has no adjacent
+  pair of corners: $4+3+2=9$ lights leave a compact remainder in
+  $\{u>0,v>0\}$ illuminated by the single base direction $(-1,-1)$,
+  costing at most $6$ more lights via Lemma~\ref{lem:mixed-gen}(b)
+  ($9+6=15$).
+\item Otherwise, up to symmetry, $A$ contains the full bottom
+  $[0,1]\times\{0\}$ and no top corner, while $C$ contains the full top
+  $[0,1]\times\{1\}$ and no bottom corner. Neither $A$ nor $C$ is a
+  parallelogram, so $\{a\}\times A$ and $\{b\}\times C$ each cost at
+  most $3$ lights. If $a$ uniquely maximizes $u$ on $B$, then $(1,0)$
+  exposes $a$ while $(-1,0)\in M$ exposes $sb$, so
+  Lemma~\ref{lem:face-avoid}(a) and Lemma~\ref{lem:mixed-gen}(b) give
+  $3+12=15$; symmetrically if $b$ uniquely maximizes $v$. Hence both
+  far support faces $B\cap\{u=1\}$ and $B\cap\{v=1\}$ have positive
+  length, so $[0,1]\times[0,c_0]\subseteq B$ and
+  $[0,c_0]\times[0,1]\subseteq B$ for some $c_0>0$.
+
+  Keep the $4$ diagonal lights at $s$. Add $(\tau h_a,0,-1)$ to cover
+  remaining $y=1$ points over $sa$ (every fiber over $sa$ contains the
+  full bottom $[0,1]\times\{0\}$, giving a uniform disk hit on the
+  compact remainder) and $(\tau h_b,0,1)$ for remaining $y=0$ points
+  over $sb$ ($6$ lights). The compact remaining $y=0$ set is disjoint
+  from $\{u=0\}=sb$, so $u\ge u_0>0$ everywhere on it; fix
+  $0<\sigma<\min(1,u_0)$. On all remaining $y=0$ points with $v>0$, the
+  two directions $(-\sigma,-1,\pm 1/4,\sigma/2)$ land at step $v$ in
+  $(u',0)\times([0,1]\times[0,1-u'])$ with $0<\sigma v/2<1-u'$ and one
+  sign keeping $x\pm v/4\in(0,1)$, hence entering $\intr K$ at a
+  shorter step. Symmetrically $2$ directions cover remaining $y=1$
+  points with $u>0$ ($10$ lights).
+
+  On the compact remainder $R$, $y=0$ occurs only over $(s,a]$ and
+  $y=1$ only over $(s,b]$. Take the $4$ lights $(\tau h_a,\pm 1,\tau)$
+  and $(\tau h_b,\pm 1,-\tau)$ for small $\tau>0$. Along any
+  convergent sequence $(u_j,v_j,x_j,y_j)\to(u,v,x,y)$ in $R$, the
+  $x$-section length at height $y_j$ stays bounded away from $0$:
+  for $0<y<1$ this follows from Lemma~\ref{lem:mixed-gen}(a) on a
+  closed subinterval of $(0,1)$; for $y=0$ (so $v=0,u\in(0,1]$),
+  interpolating the full bottom over $(u_j,0)$ with a bottom contact
+  over $(u_j,c_0)$ (valid up to $u=1$ since $[0,1]\times[0,c_0]\subseteq B$)
+  gives bottom length $\ge 1-v_j/c_0$ over $(u_j,v_j)$,
+  and interpolating with a top contact over $(u_j,v_j)$ gives
+  $x$-length $\ge (1-y_j)(1-v_j/c_0)\to 1$ at height $y_j$;
+  symmetrically for $y=1$. Choosing the projected direction among
+  $(h_a,1),(h_b,-1)$ entering $B\times[0,1]$ and an $x$-sign with
+  positive room along a subsequence contradicts support as
+  $\tau\downarrow 0$. Thus $I(K)\le 10+4=14\le 15$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Class I with $k\ge 2$: regular opposite whole sides]
+\label{prop:chain-regular}
+Suppose $B$ is in Class~I with $k\ge 2$ and $I(K)\ge 16$. Write
+$I=(\alpha,\beta)$, $a_0=s$, and let $a_1,\dots,a_k$ and
+$b_1,\dots,b_k$ be the two opposite chains of corners on
+$V=(\beta,\alpha+\pi)$ and $-V$. Then, up to square symmetry, each
+chain alternates between fibers containing the full bottom side and no
+top corner and fibers containing the full top side and no bottom
+corner, with $a_i$ and $b_i$ of opposite types for all $i=1,\dots,k$.
+\end{proposition}
+
+\begin{proof}
+Write $C(p)=\{c\in\{0,1\}^2:c\in K_p\}$. Since $K_s=S$ and
+Lemma~\ref{lem:face-avoid}(b) gives $h_1,h_2$ serving $B\setminus\{s\}$,
+every $r_c\le 2$, so Lemma~\ref{lem:mixed-gen}(c) forces $p_c=3$ for
+all four corners $c$. Thus $C(a_i)\cup C(b_i)=\{0,1\}^2$ for all~$i$.
+
+\emph{Step 1: Disjointness across opposite pairs and chain edges.}
+Suppose a corner (normalized to $10$) lies in both endpoints of
+$P=\{a_i,b_i\}$ or $P=[a_i,a_{i+1}]$ (or $[b_i,b_{i+1}]$). Take $2$ directions serving $B\setminus P$: opposite tangents for a
+pair $\{a_i,b_i\}$, or $\pm t+\varepsilon u$ for a chain edge
+$P=[a_i,a_{i+1}]$ with outward edge normal $u$ (where $-u\in M$, local
+polygonality at $P$ keeps the normals of the two adjacent edges at
+$a_i,a_{i+1}$ bounded away from $u$, and compactness away from $P$
+with Lemma~\ref{lem:face-avoid}(a) gives a single fixed $\varepsilon>0$
+serving all of $B\setminus P$). Note $s\notin P$, and $B$ is locally
+polygonal at $s$ and along $P$ (so Lemma~\ref{lem:basics}(c) gives
+fiber continuity there). Fix $6$ diagonal lights covering
+$x+y=1$, leaving compact $E_0$ with $|x+y-1|\ge\delta>0$, fix
+$0<\varepsilon<\delta$, and take $E,D$ tilted by $\{h_1,h_2\}$ and
+$N,W$ tilted by the $2$ directions serving $B\setminus P$ ($6+4+4=14$
+lights). By Stage~3 of Theorem~\ref{thm:diag-bound}, outside
+$P\cup\{s\}$ all four rays have inward base choices; near $q\in P$
+($10\in K_q$), $E$ or $D$ enters $\intr K_q$ strictly (persisting
+uniformly by local polygonal fiber continuity) and $\{h_1,h_2\}$ serves
+$q$; near $s$ ($K_s=S$), $N$ or $W$ enters strictly and $B\setminus P$
+includes $s$. Thus $I(K)\le 14$, contradiction. Hence
+$C(b_i)=C(a_i)^c$ and $C(a_{i+1})=C(a_i)^c$, so $C(a_i)$ alternates
+between a fixed $D\subseteq\{0,1\}^2$ and $D^c$.
+
+\emph{Step 2: Forcing $D$ and $D^c$ to be opposite whole sides.}
+Suppose not. Pick $p=a_i,p'=b_i$ ($i\in\{1,2\}$) so that either
+$C(p)$ has size $\le 2$ with $00\in C(p)$ and $01,10\notin C(p)$ (so
+$01\in C(p')$), or $C(p)=\emptyset$ with $K_{p'}=K_q=S$ for
+$q=a_{i-1}$ (where $a_0=s$). Since $p\in\ext B$, interchange $x,y$ if
+needed so $K_p$ contains a horizontal unit chord $[0,1]\times\{Y\}$
+($Y\in(0,1)$); in the empty-set case choose reflections (keeping
+$01,10$ absent and $K_{p'}=K_q=S$) so that a bottom contact $(b,0)\in K_p$
+satisfies $b\le Y$ (as in Proposition~\ref{prop:inf-pairs}).
+
+Cover $x+y=1$ by $6$ tilted diagonal lights (three base directions for
+each of $J=(1,-1)$ and $-J=(-1,1)$), requiring $J$ with a designated
+direction $h$ entering at $p$ to cover
+$T_p:=\{(p,x,y)\in K:x+y\le 1,\,y\ge Y\}$. As in
+Proposition~\ref{prop:inf-pairs}, $J$ enters strictly on $T_p$ except
+possibly at $(p,0,Y)$ in the empty-set case when $b=Y$ (a weak hit
+toward $(b,0)$). In that tie case, let $\theta$ be the outward normal
+angle of $[q,p]$ and $F$ the edge after $p$ (whose normal lies in $-M$,
+with its last normal strictly before $\theta+\pi$ because
+$I=(\alpha,\beta)$ meets $-M$, including at the cap endpoint as in
+Proposition~\ref{prop:chain-cap}); for $w\in\intr B$ and small
+$\delta>0$, $h=(q-p)+\delta(w-p)$ illuminates all of $F$, so
+Lemma~\ref{lem:face-avoid}(a) extends $h$ to a serving triple of $B$. Any outward normal $(g,n)$ at $(p,0,Y)$ tying
+on $J$ has $n=-\lambda(1,1)$ ($\lambda\ge 0$); testing against
+$(q,0,0)\in K$ (as $K_q=S$) and a point over $w$ gives
+$g\cdot h\le -\lambda Y+2\delta\lambda<0$ for $\lambda>0$ (taking
+$2\delta<Y$) and $g\cdot h<0$ for $\lambda=0$. Fix these $6$ diagonal
+lights.
+
+On the compact remainder $E_0$ ($|x+y-1|\ge\delta_0>0$), fix
+$0<\varepsilon<\delta_0$ and take $9$ nearly axial lights: $E$ with the
+$2$ opposite tangents serving $B\setminus\{p,p'\}$, $N$ and $W$ each
+with $\{h_1,h_2\}$ serving $B\setminus\{s\}$, and $D$ with $3$
+directions serving $B$. Outside $\{s,p,p'\}$ all four rays are
+available; at $s$, $E,D$ suffice ($K_s=S$); at $p,p'$, $W,D$ cover
+$x+y>1$, while for $x+y<1$ we have $N$ at $p'$ ($01\in K_{p'}$) and $N$
+at $p$ ($y<Y$, targeting the open horizontal chord). Local polygonality
+at $s,p,p'$ gives uniform hits near all three sites, yielding
+$I(K)\le 6+9=15$, contradiction.
+\end{proof}
+
+\begin{proposition}[Class I with $k\ge 2$: chain-cap closure]
+\label{prop:chain-cap}
+In Class~I with $k\ge 2$ under Theorem~\ref{thm:main}, $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$, so Proposition~\ref{prop:chain-regular} applies.
+Let $z$ be the far endpoint of the edge from $a_k$ with normal
+$\alpha+\pi$ (so $z\in\ext B$), and let $L$ be the closed polygonal arc
+from $s$ through $a_1,\dots,a_k$ to $z$. We observe that:
+(i)~one direction $h_A$ illuminates every $a_i$ ($1\le i\le k$) and $z$
+(their normal arcs lie in $[\beta,\beta+\pi)$ strictly away from
+$\beta+\pi$ because $I=(\alpha,\beta)$ meets $-M$);
+(ii)~every compact subset of $B\setminus L$ is illuminated by one
+direction $h_B$ (its normals span a compact subarc of
+$(\alpha+\pi,\alpha+2\pi]$ of length $<\pi$). By
+Lemma~\ref{lem:basics}(c), fibers and $x$-intervals are continuous
+relative to $L$ and $L\times[0,1]$.
+
+At each $a_i$ pick a contact on the side opposite its full side, with
+abscissa $t_i\in(0,1)$. We claim that after reflections of $x$ and/or
+$y$ (carrying $t_i$ along),
+\begin{equation}\label{eq:chain-t}
+  t:=\min\{t_i:a_i\text{ bottom-type}\},\qquad
+  t+\max\{t_i:a_i\text{ top-type}\}\le 1,
+\end{equation}
+and if $K_z$ has a singleton bottom $(X,0)$, then either
+(A)~$T=(t,1)$ enters $K_z$ at $(X,0)$ strictly or weakly along a chord
+from $(X,0)$ to the top side, or (B)~$U=(-1,1)$ enters $K_z$ at
+$(X,0)$ strictly.
+
+Let us verify sufficient conditions at $z$ (since $z\in\ext B$, $K_z$
+has a horizontal or vertical unit chord) assuming $K_z$ has singleton
+bottom $(X,0)$:
+\begin{itemize}
+\item If $K_z$ has a horizontal unit chord $[0,1]\times\{Y\}$, then
+  $Y>0$ (else bottom is $[0,1]\times\{0\}$). Here $T=(t,1)$ enters
+  strictly if $X+tY<1$ (hitting $(X+tY,Y)$ on the open chord) and gives
+  a permitted chord tie if $X+tY=1$ with $Y=1$; $U=(-1,1)$ enters
+  strictly if $X>Y$ (hitting $(X-Y,Y)$ on the open chord).
+\item If $K_z$ has a vertical unit chord $\{X_0\}\times[0,1]$, then
+  $X_0=X$ (since bottom is singleton $(X,0)$). Pick left and right
+  contacts $(0,A)$ and $(1,C)$ of $K_z$. If $X+tC<1$, then $C=0$ forces
+  $X=1$ (impossible since $X+tC<1$), so $C>0$ and $X<1$, whence
+  $0<t<(1-X)/C$ puts $T=(t,1)$ strictly between $(0,1)$ and $(1-X,C)$
+  (strict entry into $\conv\{(X,0),(X,1),(1,C)\}$); equality $X+tC=1$
+  with $C=1$ gives a permitted chord tie to $(1,1)$. Symmetrically,
+  $U=(-1,1)$ enters strictly whenever $X>A$ (noting $A=0$ forces $X=0$,
+  so $X>A$ cannot hold when $A=0$).
+\end{itemize}
+Now check the four reflection orientations using
+$A_+:=\min_{\text{bot}}t_i+\max_{\text{top}}t_i$ and
+$A_-:=\min_{\text{bot}}(1-t_i)+\max_{\text{top}}(1-t_i)$ (flipping $y$
+replaces $(A_+,A_-)$ by $(2-A_-,2-A_+)$):
+\begin{itemize}
+\item If both $x$-orientations satisfy~\eqref{eq:chain-t} for a fixed
+  $y$-orientation (or after flipping $y$ when neither originally does),
+  then $t_++t_-\le 1$. In the horizontal case
+  $(X+t_+Y)+((1-X)+t_-Y)=1+(t_++t_-)Y\le 1+Y$, giving~(A) for one
+  $x$-orientation; in the vertical case
+  $(X+t_+C)+((1-X)+t_-A)\le 1+\max(A,C)\le 2$, with both $\ge 1$
+  forcing $A=C=1$ and equality $1$ (permitted tie), again giving~(A).
+\item Otherwise, exactly one $x$-orientation works, and it works with
+  \emph{both} $y$-orientations (since flipping $y$ replaces $A_+$ by
+  $2-A_-<1$). We need only consider $K_z$ having both bottom and top
+  faces singletons (else put a nonsingleton face on the bottom, so the
+  singleton-bottom condition is vacuous). In the horizontal case,
+  choose $y$ so $Y\le 1/2$; if~(A) fails, $X\ge 1-tY>1-Y\ge Y$,
+  giving~(B). In the vertical case, $X$ is unchanged under flipping $y$
+  and $C$ becomes $1-C$; if~(A) fails for both $y$-orientations, then
+  $X>1/2$ (immediate if $X=1$; else $C,1-C>0$ and $X\ge 1-tC>1-C$,
+  $X\ge 1-t'(1-C)>C$ since $t,t'<1$, averaging to $X>1/2$). Choosing the $y$-orientation
+  with left contact height $A\le 1/2$ gives $X>1/2\ge A$, giving~(B).
+\end{itemize}
+
+Fix this orientation, let $p=a_i$ attain $t$ in~\eqref{eq:chain-t}
+(bottom-type, with top-type mate $p'=b_i$), and put $T=(t,1)$,
+$U=(-1,1)$, $V=(1,-1)$.
+
+\emph{Stage 1 ($7$ initial lights).} Take $T$ tilted by $h_A$, and
+$U,V$ each tilted by $3$ base directions serving $B$. First fix a small
+tilt $v_T$ of $T$ along $h_A$ covering $(p,0,0)$ (chord to $(t,1)$),
+every top-type chain vertex $a_j$ with singleton bottom $(t_j,0)$
+(since $t_j+t\le 1$ by~\eqref{eq:chain-t}), and $z$'s singleton bottom
+if case~(A) holds. Observe that $v_T$ automatically illuminates every
+singleton bottom over the open edges of $L$: every edge before
+$[a_k,z]$ has a bottom-type endpoint (hence positive bottom length),
+while any singleton bottom over $(a_k,z)$ forces singleton bottoms at
+both $a_k$ and $z$, so $a_k$ is top-type (already illuminated by $v_T$)
+and scaling $a_k$'s step by its positive weight illuminates the convex
+combination by Lemma~\ref{lem:basics}(b).
+
+Next fix $U$ (3 base tilts) and $V$ (3 base tilts) to cover the entire
+diagonal $x+y=1$ via Lemma~\ref{lem:mixed-gen}(b) while requiring $U$
+also to cover the singleton bottom at $z$ in case~(B) and every
+remaining right endpoint $(R,0)$ of a positive-length bottom interval
+over $L$ (for any top contact $(Q,1)$, $-1\le Q-R$ gives strict entry
+into the triangle unless $R=1,Q=0$, a diagonal chord). Every chord tie
+joins bottom to top across $\intr S$, so $K_s=S$ and four-side contacts
+resolve all ties via Lemma~\ref{lem:tilting-compact}(b)--(c). Once $U$ is fixed, the entire bottom of $p$ is illuminated ($v_T$
+covers $[0,1)\times\{0\}$ by Lemma~\ref{lem:basics}(b), and $U$ covers
+$(p,1,0)$). On the remaining compact subset of
+$\{(p,x,y)\in K:x+y\le 1\}$ we have $y>0$: for $x+y<1$, $V=(1,-1)$
+targets the open bottom strictly, while at $x+y=1$ it lands on $10$
+(weak diagonal step resolved by Lemma~\ref{lem:tilting-compact}(c)); fixing $U$
+small first, then $V$ small covers all targets simultaneously.
+
+\emph{Stage 2 ($7$ nearly axial lights and $1$ final light).}
+The compact remainder $E_0$ satisfies $|x+y-1|\ge\delta>0$ and has no
+lower point over $p$. Fix $0<\varepsilon<\delta$ and take $E$ with the
+$2$ opposite tangents serving $B\setminus\{p,p'\}$, $W$ with the $2$
+directions serving $B\setminus\{s\}$, and $D$ with $3$ directions
+serving $B$ ($7$ lights). Upper points ($x+y>1$) are covered by $W,D$
+(using Stage~3 of Theorem~\ref{thm:diag-bound} and local polygonality
+at $s$ with $K_s=S$). Lower points over $L$: $s$ uses $E$, $p$ has none
+left, and on $L\setminus\{s,p\}$ both $E$ and $W$ are available;
+choosing $\varepsilon>0$ small, at any limit with $y=0$ there is
+positive $x$-room (all right endpoints over $L$ were covered, giving
+strict $E$-entry by interval continuity on $L$), while at $0<y<1$ the
+horizontal slice has positive length (by Lemma~\ref{lem:mixed-gen}(a),
+requiring no unit chord at an open-edge site), so moving strictly into
+the horizontal slice gives an interior hit by $E$ or $W$ that persists
+under interval continuity on $L$. Thus small tilts cover all lower
+points over~$L$.
+At $p'$ ($01\in K_{p'}$), every lower point has strict $N$-entry,
+persisting on an open neighborhood $W_{p'}$ by local polygonality; off
+$W_{p'}$, $E$ covers every lower point assigned $E$ by
+Stage~3 of Theorem~\ref{thm:diag-bound}. After fixing these $7$ lights,
+the compact remainder $E_1$ projects off $L$ (hence is illuminated in
+$B$ by the single direction $h_B$) and every point of $E_1$ satisfies
+the uniform $N$-estimate. One tilt of $N$ by $h_B$ finishes, giving
+$I(K)\le 7+7+1=15$, contradiction.
+\end{proof}
+
+\section{Class II (paired polygons): diagonal disjointness, endpoint tests, and side-clearing}
+\label{sec:paired-tools}
+
+Throughout Sections~\ref{sec:paired-tools}--\ref{sec:opp-one-zero}, let
+$B\subset\R^2$ be a paired $2k$-gon ($k\ge 3$) with vertices
+$v_0,\dots,v_{2k-1}$ in counterclockwise cyclic order (indices modulo
+$2k$), so each edge $[v_i,v_{i+1}]$ is parallel to its opposite edge
+$[v_{i+k},v_{i+k+1}]$, and each \emph{column} (strict opposite pair)
+$C_i=\{v_i,v_{i+k}\}$ is uniquely exposed by parallel supporting lines
+whose two opposite tangents illuminate $B\setminus C_i$
+(Lemma~\ref{lem:face-avoid}(c)). Any generic base direction has
+negative pairing with precisely $k$ consecutive edge normals and hence
+illuminates $k-1$ consecutive vertices (along with their open incident
+edges); splitting the $2k-2$ vertices outside any closed cycle edge
+$e=[v_i,v_{i+1}]$ into two runs of $k-1$ gives two directions
+illuminating $B\setminus e$, and any single generic direction extends
+to a serving triple of $B$ since the remaining $k+1$ vertices satisfy
+$k+1\le 2(k-1)$ (with equality at $k=3$). Call a graph edge of the
+\emph{cycle-plus-columns graph} (whose edges are the $2k$ cycle edges
+and the $k$ columns) a \emph{graph edge}.
+
+By Lemma~\ref{lem:basics}(c), on a polygon $B$, planar fibers
+$p\mapsto K_p$ and both horizontal and vertical coordinate intervals
+are continuous on $B$ and $B\times[0,1]$. Let $V_c=\{v\in\vertset B:c\in K_v\}$.
+Call a corner $c$ \emph{large} if $p_c=3$ and \emph{small} if $p_c\le 2$.
+Assume $K\subseteq B\times S$ satisfies the mixed single-chord
+hypothesis of Theorem~\ref{thm:main} (so every fiber has interior and
+meets all four sides, and every vertex fiber has a horizontal or
+vertical unit chord). Notice that if a corner $c$ has $r_c=3$, then
+$V_c$ is independent under cycle adjacency and strict opposition (a
+shared cycle edge gives $r_c\le 2$ by Lemma~\ref{lem:face-avoid}(a),
+and a shared column gives $r_c\le 2$ by Lemma~\ref{lem:face-avoid}(c));
+and if additionally $p_c\le 2$, then $V_c$ misses at least one column
+(as in Proposition~\ref{prop:classify}(b)).
+
+\subsection{Opposite-corner exclusion on a small diagonal}
+
+\begin{proposition}[No opposite corners on a small diagonal]
+\label{prop:no-double}
+Suppose $I(K)\ge 16$ and a diagonal has a small corner ($p_c\le 2$).
+Then no vertex fiber contains both ends of that diagonal.
+\end{proposition}
+
+\begin{proof}
+Normalize the diagonal to $\{01,10\}$ with $p_{10}\le 2$. By
+Lemma~\ref{lem:mixed-gen}(c), all four corners occur in $K$ and
+$r_{01}=r_{10}=3$, so $V_{01},V_{10}$ are independent on the
+cycle-plus-columns graph and $V_{10}$ misses some column $R$.
+
+Suppose for contradiction that a vertex $q$ carries both $01$ and $10$.
+By independence, its strict mate $p=q^*$ carries neither $01$ nor $10$,
+so $P=\{p,q\}$ is disjoint from $R$. Reflect across $x+y=1$ if needed
+so $K_p$ has a horizontal unit chord $[0,1]\times\{Y\}$ ($Y\in(0,1)$),
+and pick bottom and top contacts $(b,0),(t,1)\in K_p$.
+
+Let $m(r)=\min_{K_r}(x+y)$ and $M(r)=\max_{K_r}(x+y)$. By
+Lemma~\ref{lem:mixed-gen}(a), $M(r)-m(r)\ge 1$ on $B$, and $M-m$ is
+concave. If $M-m\equiv 1$ on $B$, then $m$ is affine and nonconstant
+(since $00,11$ occur, giving $m=0$ and $M=2$ somewhere), so $H_{00}$
+and $H_{11}$ lie in opposite proper faces of $B$, giving
+$p_{00},p_{11}\le 1$, contradicting Lemma~\ref{lem:mixed-gen}(c). Hence
+$M-m>1$ on $\intr B$. Because $m<Y$ and $M>1+Y$ are open conditions on
+$\intr B$ whose union covers $\intr B$ and both are nonempty (by
+interpolating $00$ and $11$ into $\intr B$), there exists $w\in\intr B$
+with $m(w)<Y$ and $M(w)>1+Y$. Perturbing $w$ slightly makes $h:=w-p$ parallel to no edge of $B$, so
+$h$ is generic, enters $B$ at $p$, illuminates $k-1$ consecutive
+vertices, and extends to a serving triple of $B$ (since the remaining
+$k+1$ vertices satisfy $k+1\le 2(k-1)$ for all $k\ge 3$).
+
+\emph{Five diagonal lights.} Use $J=(1,-1)$ with this serving triple
+(containing $h$) and $-J=(-1,1)$ with the two tangents serving
+$B\setminus R$, serving $H_{01}\times\{01\}$ and $H_{10}\times\{10\}$;
+both signs have inward choices at $p\notin R$. We omit one lower ray
+among $E=(1,\varepsilon),N=(\varepsilon,1)$ on $P$ and one upper ray
+among $W=-E,D=-N$ on $P$ by imposing compact diagonal targets over $p$:
+\begin{itemize}
+\item \emph{Lower region ($x+y\le 1$):}
+  \begin{itemize}
+  \item If $b\le Y$, omit $E$: require $J$ (with $h$) to cover
+    $T_1:=\{(p,x,y)\in K:x+y\le 1,\,y\ge Y\}$. This is a strict hit
+    everywhere except possibly at $(p,0,Y)$ when $b=Y$ (weak hit toward
+    $(b,0)$ with tying planar normal $-\lambda(1,1)$, $\lambda\ge 0$,
+    resolved by $h=w-p$ since $m(w)<Y$).
+  \item If $b>Y$, omit $N$: require $-J$ to cover
+    $T_2:=\{(p,x,y)\in K:x+y\le 1,\,y\le Y,\,x+y\ge(Y+b)/2\}$. For
+    $y=Y$, $x\ge(b-Y)/2>0$ and $x\le 1-Y<1$, so $-J$ enters strictly
+    using the top contact; for $y<Y$, $-J$ aims at $(x+y-Y,Y)$ on the
+    open horizontal chord (since $x+y-Y\ge(b-Y)/2>0$ and
+    $x+y-Y\le 1-Y<1$), strict entry. On the lower remainder ($x+y\le 1$),
+    for $y\le Y$ we have $x\le x+y<(Y+b)/2<b$, so the segment from
+    $(b,0)$ to $(1,Y)$ gives positive $x$-room; for $y>Y$,
+    interpolating $(1,Y)$ with a top contact $(t,1)$ gives abscissa at
+    height $y$ at least $(1-y)/(1-Y)>1-y\ge x$ (since $01\notin K_p$,
+    so $y<1$), again giving positive $x$-room so Stage~3 applies to~$E$.
+  \end{itemize}
+\item \emph{Upper region ($x+y\ge 1$):} Apply central reflection
+  $(x,y)\mapsto(1-x,1-y)$, giving reflected height $Y'=1-Y$, bottom
+  contact $b'=1-t$, and diagonal signs $J'=-J$, $-J'=J$. If $t>Y$
+  ($b'<Y'$), omit $W$ by the first strict option (on $-J$). If $t<Y$
+  ($b'>Y'$), omit $D$ by the second strict option (on $J$). If $t=Y$
+  ($b'=Y'$), omit $D$ as well using the following \emph{endpoint
+  version} of the second option on $-J'=J$ (stated in unprimed
+  coordinates for $b=Y$ on $-J$): require $-J$ to cover the compact set
+  \[
+    T_2':=\{(p,x,y)\in K:x+y\le 1,\,y\le Y,\,x+y\ge Y,\,x\ge Y/2\}.
+  \]
+  At $y=Y$, $0<x<1$ gives strict entry via a top contact; at $y<Y$,
+  $-J$ aims at $(x+y-Y,Y)$, giving strict entry for $x+y>Y$ and a weak
+  hit toward $(0,Y)$ for $x+y=Y$ whose tying planar normal is
+  $-\lambda(1,1)$ ($\lambda\ge 0$, tested against $(1,Y)$), resolved by
+  $h$ since $m(w)<Y$. On the lower remainder with $y\le Y$, either
+  $x<Y/2$ or $x+y<Y$, so $x<Y$, while the right boundary of
+  $\conv\{(Y,0),(0,Y),(1,Y)\}$ has abscissa $\ge Y$; thus $E$ enters
+  strictly throughout $\{y\le Y\}$ on the remainder, and for $y>Y$
+  interpolating $(1,Y)$ with a top contact gives abscissa at least
+  $(1-y)/(1-Y)>1-y\ge x$, so $E$ enters strictly by Stage~3 as above.
+  Applying this reflected for $t=Y$ prescribes the same $h$ on $-J'=J$
+  (because $2-M(w)<1-Y=Y'$), which is compatible with the first lower
+  option even if $b=t=Y$.
+\end{itemize}
+All compact diagonal targets are imposed simultaneously and resolved by
+Lemma~\ref{lem:tilting-compact}(b). Fix these $5$ diagonal lights.
+
+\emph{Ten nearly axial lights.} Fix $\varepsilon>0$ smaller than the
+separation parameter $\delta$ of~\eqref{eq:sep-delta} on the compact
+remainder $E_0$. Give the two omitted rays (one of $E,N$ and one of
+$W,D$) the $2$ tangents serving $B\setminus P$ each, and the two
+retained rays $3$ base tilts each ($5+4+6=15$ lights). Outside $P$ all
+four rays are available. At $p$, the surviving lower ray covers
+$x+y\le 1$ and the surviving upper ray covers $x+y\ge 1$. At $q$ (which
+carries both $01$ and $10$), Stage~2 of Theorem~\ref{thm:diag-bound}
+gives $E$ and $N$ individually on $x+y<1$, and $W$ and $D$ individually
+on $x+y>1$. On $x+y=1$ away from $\{01,10\}$ at $q$ (where
+$\delta\le x,y\le 1-\delta$): both $N,W$ and $E,D$ suffice by Stage~2;
+for $N,D$, assuming a horizontal chord $[0,1]\times\{a\}$ in $K_q$,
+$N=(\varepsilon,1)$ enters at $y<a$ (hitting $(x+\varepsilon(a-y),a)$
+on the open chord since $\varepsilon<\delta\le 1-x$),
+$D=(-\varepsilon,-1)$ enters at $y>a$ (hitting $(x-\varepsilon(y-a),a)$
+since $\varepsilon<\delta\le x$), and at $y=a$ we have
+$(x,a)\in\intr K_q$ (since $x\in(0,1)$ and $01,10\in K_q$); for $E,W$,
+the right side from $10$ up to $(1,a)$ gives positive $x$-room (hence
+strict $E$-entry) for $y<a$, the left side from $(0,a)$ up to $01$
+gives negative $x$-room (hence strict $W$-entry) for $y>a$, and
+$(x,a)\in\intr K_q$ at $y=a$, with vertical chord handled by swapping
+$x,y$. By polygonal fiber continuity, these strict hits persist near
+$P$, giving $I(K)\le 15$, contradiction.
+\end{proof}
+
+\subsection{Endpoint tests and extra omissions off shared edges}
+
+Under our standing contradiction hypothesis $I(K)\ge 16$ (which gives $r_{01}=r_{10}=3$ by Lemma~\ref{lem:mixed-gen}(c)), for a diagonal normalized to $\{01,10\}$ with $p_{01}=p_{10}=2$, write
+$S_{01}$ and $S_{10}$ for the nonempty sets of columns missing $01$ and
+$10$ respectively. Define the four \emph{endpoint tests} at a vertex
+$v\in\vertset B$:
+\begin{itemize}
+\item \emph{Test $E$:} passes strictly if the left face of $K_v$ has
+  positive length, or is a singleton $(0,a)$ with $a>b_{\min}$, where
+  $b_{\min}=\min\{b:(b,0)\in K_v\}$; \emph{ties} if the left face is a
+  singleton $(0,a)$ with $a=b_{\min}\in(0,1)$.
+\item \emph{Test $D$:} reflection of $E$ across $x+y=1$ (top face has
+  positive length, or is a singleton $(t,1)$ with
+  $t<r_{\max}=\max\{r:(1,r)\in K_v\}$; ties at $t=r_{\max}\in(0,1)$).
+\item \emph{Tests $N,W$:} $E$ and $D$ after interchanging $x$ and $y$
+  (bottom face for $N$, right face for $W$).
+\end{itemize}
+For any graph edge $F$ (a column or a closed cycle edge), $2$ base
+directions illuminate $B\setminus F$.
+
+\begin{proposition}[Endpoint tests and extended interior ties]
+\label{prop:endpoint}
+Suppose $I(K)\ge 16$ and $p_{01}=p_{10}=2$.
+\begin{enumerate}
+\item[(a)] Every fiber $K_r$ ($r\in B$) crosses $x+y=1$ strictly.
+  Consequently, $J=(1,-1)$ enters $\intr K_r$ strictly from $01$, and
+  $-J=(-1,1)$ enters $\intr K_r$ strictly from $10$.
+\item[(b)] \emph{Extended single omission:} If both endpoints of a
+  graph edge $F$ pass $E$ (or both pass $D$), counting interior ties as
+  passes (even with two ties on $F$), then every column in $S_{01}$
+  meets $F$. Symmetrically, if both endpoints pass $N$ (or both pass
+  $W$) counting interior ties, then every column in $S_{10}$ meets~$F$.
+\item[(c)] \emph{Double omission:} There cannot exist a graph edge $F$
+  whose endpoints both pass $E$ and a graph edge $G$ (possibly
+  overlapping or equal to $F$) whose endpoints both pass $D$, provided
+  at most one of the four endpoint tests is an interior tie. The
+  reflected statement holds for $N$ and $W$.
+\item[(d)] \emph{Local consequences:} Every vertex passes at least one
+  of $E,N$ and at least one of $D,W$ (counting interior ties). If $q$
+  carries $01$, then $q$ passes $E$ and $D$ strictly, its strict mate
+  $q^*$ has singleton left face $(0,a)$ with $a\le b_{\min}$ and
+  singleton top face $(t,1)$ with $t\ge r_{\max}$, and the same holds
+  at every cycle neighbor of $q$ whenever $|S_{01}|\ge 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:no-double}, no vertex fiber contains both
+$01$ and $10$. If a vertex fiber lay in $\{x+y\le 1\}$ or $\{x+y\ge 1\}$,
+its four side contacts would force both $01$ and $10$, impossible.
+Interpolation extends strict crossing to all $r\in B$. At $01\in K_r$,
+$J=(1,-1)$ enters $K_r$ weakly (Stage~1 of Theorem~\ref{thm:diag-bound}),
+and any tying planar outward normal is parallel to $(1,1)$, impossible
+by strict crossing of $x+y=1$ in $K_r$. Symmetrically for $-J$ at $10$.
+
+(b) Suppose both endpoints of $F$ pass $E$ (counting interior ties),
+and suppose some column $C\in S_{01}$ is disjoint from $F$. Fix two
+tilts of $-J$ serving $B\setminus C'$ (for a column $C'\in S_{10}$) to
+illuminate $H_{10}\times\{10\}$, leaving a compact remainder $R_0$
+avoiding $10$. For each $r\in F$, let $U_r(x)=\max\{y:(x,y)\in K_r\}$,
+continuous on $F\times[0,1]$ by Lemma~\ref{lem:basics}(c), and consider
+the compact extra target
+\begin{equation}\label{eq:E-target}
+  T_E:=\bigl\{(r,x,y)\in R_0: r\in F,\;x+y\le 1,\;y=U_r(x)\bigr\}.
+\end{equation}
+On $T_E$, $10$ is absent, so $x<1$. For $x>0$ and $x+y<1$, positive
+vertical width gives downward room $(0,-1)$ at $(x,U_r(x))$ and any
+right contact $(1,R)$ has slope $(R-y)/(1-x)>-1$, so $J=(1,-1)$ enters
+$\intr K_r$ strictly. For $x=0$, if the left face of $K_r$ has positive
+length the same holds; if it is a singleton $(0,a)$, affine interpolation from the endpoints
+of $F$ (a column $F$ consists only of its two endpoints, so no
+interpolation occurs there) gives $a\ge b_{\min}(r)$ (strict if at
+least one positive-weight endpoint in the interpolation passes $E$
+strictly, and $a\in(0,1)$ at an interior tie), so $J$ enters strictly if $a>b_{\min}(r)$ (aiming
+between $(b_{\min},0)$ and $(1,R)$, including $b_{\min}=0$) and enters
+weakly toward $(b_{\min},0)$ at an interior tie $a=b_{\min}\in(0,1)$,
+where any nonzero tying planar normal has the form $-\lambda(1,1)$
+($\lambda>0$, tested against $(1,R)$). At $x+y=1$, $J$ enters weakly
+and strict crossing from~(a) excludes any tying planar normal.
+
+Therefore, for sufficiently small $\delta_1>0$, the perturbed ray
+$J+\delta_1(1,1)$ enters $\intr K_r$ strictly at every point of $T_E$
+and at every occurrence of $01$ (a limiting unit witness as
+$\delta_1\downarrow 0$ would tie on $J$ and pair nonnegatively with
+$(1,1)$, impossible). Since $C\in S_{01}$ misses both $H_{01}$ and $F$,
+$2$ tangents serving $B\setminus C$ tilt $J+\delta_1(1,1)$ to cover
+$(H_{01}\times\{01\})\cup T_E$ (total $4$ diagonal lights).
+
+On the compact remainder $R_1$ over $F\times\{x+y\le 1\}$, we now have
+$y<U_r(x)$ (strict upward room). For sufficiently small $\varepsilon>0$,
+$N=(\varepsilon,1)$ enters $\intr K_r$ strictly on
+$R_1\cap(F\times\{x+y\le 1\})$: along a sequence of planar unit
+witnesses $(u_j,v_j)$ as $\varepsilon_j\downarrow 0$, continuity of
+$U_r(x)$ keeps $U_{r_j}(x_j)>y_j$ eventually, forcing $v_j\le 0$, hence
+$u_j\ge -v_j/\varepsilon_j\ge 0$ and $(u_j,v_j)\to(1,0)$, which tested
+against a right contact forces $x=1$ and hence $(x,y)=10$, excluded.
+On $R_1\cap(F\times\{x+y>1\})$, $W,D$ suffice, and outside $F$ all four
+rays $E,N,W,D$ suffice by Stage~3 of Theorem~\ref{thm:diag-bound}.
+Giving $E$ the $2$ tilts serving $B\setminus F$ and $N,W,D$ three base
+tilts each yields $4+2+9=15$ lights (polygonal continuity preserves
+strict hits at limits), contradiction. Reflect for $D,N,W$.
+
+(c) Give $-J$ two tilts outside a column missing $10$, and give $J$ a
+serving triple ($5$ diagonal lights). Impose both the $E$-target $T_E$
+on $F$ and the reflected $D$-target
+\begin{equation}\label{eq:D-target}
+  T_D:=\bigl\{(r,x,y)\in R_0: r\in G,\;x+y\ge 1,\;x=L_r(y)\bigr\}
+\end{equation}
+on $G$ (where $L_r(y)=\min\{x:(x,y)\in K_r\}$). With at most one
+interior tie among the four endpoints (say an $E$-tie at vertex $p$
+with $a=b\in(0,1)$), pick $w\in\intr B$ with a point of coordinate sum
+$<a$ (interpolating from $00$) and perturb $w$ slightly so $h=w-p$ is
+generic (parallel to no edge of $B$); then $h$ extends to a serving
+triple for $J$ (since $k+1\le 2(k-1)$), and testing at that point
+resolves the tie by Lemma~\ref{lem:tilting-compact}(b) (for a $D$-tie, reflect
+using $11$ and coordinate sum $>1+t$). On the remainder, $E$ takes $2$ tilts outside
+$F$, $D$ takes $2$ tilts outside $G$, and $N,W$ take $3$ tilts each
+(on $F\cap G$, $N$ covers $x+y\le 1$ and $W$ covers $x+y\ge 1$), giving
+$5+2+2+6=15$ lights, contradiction.
+
+(d) If a vertex has singleton left face $(0,a)$ and singleton bottom
+face $(b,0)$, then $a=b=0$ is impossible by the unit chord and $a=b=1$
+is impossible by Proposition~\ref{prop:no-double}, so $E$ or $N$ passes
+(counting ties); reflect for $D,W$. If $q$ carries $01$, then
+$10\notin K_q$, so $b_{\min}<1$ and $r_{\max}>0$, making $E$ and $D$
+pass strictly at $q$. Applying~(b) to $\{q,q^*\}$ (which misses any
+column in $S_{01}$) and to cycle edges $[q,p]$ when $|S_{01}|\ge 2$
+gives the stated inequalities.
+\end{proof}
+
+\begin{proposition}[Extra omission off a shared edge on a large diagonal]
+\label{prop:extra-omit}
+Suppose $I(K)\ge 16$ and $p_{00}=p_{11}=3$, $p_{01}=p_{10}=2$ (for any
+$k\ge 3$, even or odd). Call a graph edge \emph{shared} in corner $c$
+if both its endpoints carry $c$.
+\begin{enumerate}
+\item[(a)] No shared $00$-edge $F$ and shared $11$-edge $G$ can be
+  disjoint.
+\item[(b)] If $F$ is a shared $00$-edge and $G$ is a column disjoint
+  from $F$ such that one member of $G$ carries $11$, then the other
+  member of $G$ fails both endpoint tests associated to $11$ in the
+  large diagonal chart (counting interior ties as passes); in
+  particular, it has both a singleton top face and a singleton right
+  face. Symmetrically, if $F$ is a shared $11$-edge and $G$ is a
+  disjoint column with a $00$-vertex, its mate has singleton bottom and
+  singleton left faces.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Reflect $x\mapsto 1-x$ so the shared mark $00$ on $F$ becomes $10$ and
+the other large mark $11$ becomes $01$ (the small marks $01,10$ become
+new $11,00$, both occurring somewhere since $p=2>0$). Give both
+diagonal rays $J=(1,-1)$ and $-J=(-1,1)$ three base tilts each ($6$
+lights); since new $00$ and $11$ occur, $K$ crosses $x+y=1$ strictly,
+serving all new $01$ and $10$ occurrences. Give $N$ and $W$ two base
+tilts each serving $B\setminus F$ ($4$ lights); on $F$ (carrying $10$
+everywhere by convexity), $E$ and $D$ suffice by Stage~2 of
+Theorem~\ref{thm:diag-bound}.
+
+If $G$ is a disjoint shared $01$-edge, giving $E$ and $D$ two tilts
+each outside $G$ yields $6+4+4=14$ lights, proving~(a). For~(b), let
+$G=\{v_1,v_2\}$ be a column disjoint from $F$ with $v_1$ carrying new
+$01$ and suppose for contradiction that $v_2$ passes the new $E$-test
+(counting interior ties). Give $E$ two tilts outside $G$ and $D$ three
+tilts ($6+4+2+3=15$ lights). At $v_1$, $N$ and $W$ suffice (even if
+$v_1$ also carries $10$). At $v_2$ (which lacks $01$, else~(a) applies),
+impose the compact $E$-target $T_E$ of~\eqref{eq:E-target} at $v_2$ on
+the triple of $J$-lights: at $x+y=1$, any tying normal $(g,\lambda,\lambda)$
+has $g\neq 0$ supporting $B$ at $v_2$ (since every fiber meets $x+y=1$
+and both new $00$ and new $11$ occur in $K$, giving strict crossing of
+$x+y=1$), resolved by any inward tilt; at an interior tie
+$a=b\in(0,1)$, use one prescribed generic base tilt in $J$'s triple
+toward $w\in\intr B$ with coordinate sum $<a$ (available since new
+$00$ occurs, perturbed slightly to be parallel to no edge of $B$ so it
+extends to a serving triple since $k+1\le 2(k-1)$). Then $N$ covers $x+y\le 1$ at $v_2$, while $W,D$
+cover $x+y>1$. Polygonal continuity gives $I(K)\le 15$, contradiction.
+Reflect across $x+y=1$ for the new $D$-test.
+\end{proof}
+
+\subsection{Side-clearing lemmas and the eight final lights}
+
+To \emph{clear the left side at a column $P$} means to illuminate all
+singleton left intervals over all of $B$ together with both entire left
+intervals at the two vertices of $P$ (and analogously for the right,
+top, or bottom sides).
+
+\begin{lemma}[Compact small-speed sign test, four-light right clearing, and eight final lights]
+\label{lem:side-clear}
+Let $B$ be a paired $2k$-gon ($k\ge 3$) and $K\subseteq B\times S$
+satisfy the mixed single-chord hypothesis of Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item[(a)] \emph{Eight final lights:} If the left side is cleared at a
+  column $P$ and the right side is cleared at a column $Q\neq P$ using
+  $m$ lights total, then $I(K)\le m+8$. The same holds after rotating
+  to the top and bottom sides.
+\item[(b)] \emph{Compact small-speed test} (requiring only four-side contacts, nonempty fiber interiors, and polygonal continuity, with no unit-chord assumption): Let $C\subseteq B$ be
+  compact and $h$ illuminate $C$ in $B$, and let $T\subseteq K\cap(C\times\{1\}\times[0,1])$
+  be a compact set of right contacts with $y<1$ everywhere on $T$ such
+  that every point $(r,1,0)\in T$ has a nontrivial bottom interval in
+  $K_r$. Then for sufficiently small $\delta>0$ and then sufficiently
+  small $\tau>0$, $(\tau h,-1,\delta)$ illuminates $T$. Reflected
+  versions hold for all signs and all four sides.
+\item[(c)] \emph{Four lights on the right avoiding $P$:} Suppose
+  $I(K)\ge 16$, all four corner counts $p_c\le 2$, and $P$ is any
+  specified column. Then $4$ lights clear the right side at some column
+  $Q\neq P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) After clearing the left side at $P$ and the right side at $Q\neq P$,
+every remaining $y$-interval at fixed $(r,x)$ has positive length (all
+singleton left and right intervals are covered, and intermediate
+$0<x<1$ have positive vertical width). For the $2$ tangents $h$ serving
+$B\setminus P$ take $(\tau h,\tau,\pm 1)$, and for the $2$ tangents
+$h'$ serving $B\setminus Q$ take $(\tau h',-\tau,\pm 1)$ ($8$ lights).
+At $x=0$ the $+\tau$ choice is available, at $x=1$ the $-\tau$ choice
+is available, and for $0<x<1$ at least one is available since
+$P\cap Q=\emptyset$. Along any missed sequence as $\tau\downarrow 0$,
+choosing an available projected direction entering $B\times[0,1]$ and a
+$y$-sign with persistent room (by interval continuity on
+$B\times[0,1]$) forces unit witnesses to limit to a nonzero projected
+support annihilating $y$ and nonnegative on that inward direction,
+impossible.
+
+(b) At any limit $(r,1,y)\in T$ with $0<y<1$, $(-1,0)$ enters $\intr K_r$
+strictly by positive horizontal width, so $(-1,\delta)$ enters strictly
+for small $\delta>0$. Near a limit $(r,1,0)\in T$, $K_r$ has a bottom
+contact $(b,0)$ with $b<1$, so by interval continuity on $B\times[0,1]$
+nearby fibers have bottom contacts $(b_j,0)$ bounded away from $1$; the triangle formed by
+$(1,y_j)$, $(b_j,0)$, and any top contact $(t_j,1)$ admits $(-1,\delta)$
+strictly for all small $\delta>0$ (even if $t_j=1$). Compactness yields
+one small $\delta>0$ with uniform disk hits on $T$, and
+Lemma~\ref{lem:tilting-compact}(a) gives small $\tau>0$.
+
+(c) Here every corner mark is independent on the cycle-plus-columns
+graph and misses a column, opposite marks never coexist at a vertex
+(Proposition~\ref{prop:no-double}), and if one vertex in a column
+carries a right corner its mate has a singleton right interval by
+Proposition~\ref{prop:endpoint}(d) (so if both carry right corners,
+they are opposite singletons). Also, any singleton right interval at
+$10$ or $11$ occurs only at a vertex (by independence) and has a
+nontrivial adjacent horizontal interval (by its unit chord).
+
+Let $A,C$ be the disjoint sets of vertices with singleton right
+intervals at $10,11$ respectively. First observe that for any two
+disjoint independent vertex sets $A,C$ each missing a column, there
+exist disjoint graph edges $e_A,e_C$ avoiding $A,C$ respectively: take
+distinct missed columns if possible; else both miss only one common
+column $j$, and in a neighboring column one vertex lies in $A$ and its
+mate in $C$ (or fewer), so joining each to its cycle neighbor in $j$
+gives disjoint edges avoiding $A,C$.
+
+If some column $Q\neq P$ contains a vertex of $A\cup C$, its other
+right interval is either strictly intermediate or an opposite singleton.
+Give $(-1,\delta)$ the $2$ tilts serving $B\setminus e_A$ (covering all
+of $A$ since $e_A\cap A=\emptyset$) and give $(-1,-\delta)$ the $2$
+tilts serving $B\setminus e_C$ (covering all of $C$ since
+$e_C\cap C=\emptyset$). Because $e_A\cap e_C=\emptyset$,
+$(B\setminus e_A)\cup(B\setminus e_C)=B$, so every $A$-singleton has
+$+\delta$, every $C$-singleton has $-\delta$, and every intermediate
+right target has at least one sign; taking a compact refinement
+respecting the open conditions $y<1$ for $+\delta$ and $y>0$ for
+$-\delta$, part~(b) covers all right singletons and both right
+intervals at~$Q$.
+
+Otherwise $A\cup C\subseteq P$. Pick any column $Q\neq P$. At most one
+vertex $z\in Q$ carries a right corner (else both are opposite
+singletons in $A\cup C\subseteq P$, impossible). If neither vertex of
+$Q$ carries a right corner, use $4$ small-sign lights via $e_A,e_C$ as
+above. Otherwise let $z\in Q$ carry a right corner; its mate $z^*$ has
+only intermediate right contacts. Choose a serving base triple
+$\{h_0,h_1,h_2\}$ with $h_0$ entering at $z$ (hence avoiding $z^*$),
+and if $A,C$ are both nonempty, arrange that $h_0$ also enters at one
+of the two vertices of $P$ (the nearer member of $P$ is at cycle
+distance $\le\lfloor k/2\rfloor\le k-2$ from $z$, and any run of $k-1$
+vertices extends to a serving triple). Give $h_1,h_2$ the single small
+sign for the other singleton set (or whichever is nonempty, or arbitrary
+if both empty). At $z$:
+\begin{itemize}
+\item If $z$ has an intermediate left contact $(0,a)$ ($0<a<1$), give
+  $h_0$ the pair $(-1,a),(-1,a-1)$. For the right interval at $z$,
+  $(-1,a)$ serves its lower endpoint and $(-1,a-1)$ its upper endpoint
+  (by the triangles to $(0,a)$, with possible chord ties from $10,11$
+  to $(0,a)$), covering the whole right interval by convexity. For any
+  singleton right interval $(1,y)$ assigned to $h_0$, take $(-1,a)$ if
+  $y\le 1-a$ and $(-1,a-1)$ if $y\ge 1-a$: aiming between a bottom
+  contact (slope $\le -y$) and top contact (slope $\ge 1-y$, using a
+  nontrivial horizontal contact if $y\in\{0,1\}$) gives weak entry with
+  any tie running across $\intr S$ to $x=0$, resolved by
+  Lemma~\ref{lem:tilting-compact}(b)--(c) (all four corners occur in $K$).
+\item If $z$ has no intermediate left contact, its left contact is a
+  corner, sharing a horizontal side with its right corner by
+  Proposition~\ref{prop:no-double}; then the adjacent horizontal
+  interval is nontrivial, so giving $h_0$ the pair $(-1,\pm\delta)$
+  clears the entire right interval at $z$ and all assigned singletons
+  by~(b).
+\end{itemize}
+In all cases $z^*$ is covered by $h_1$ or $h_2$, giving $4$ lights.
+\end{proof}
+
+
+\section{Class II: Three or four large corners and two adjacent large corners}
+\label{sec:three-adj}
+
+\begin{lemma}[Six lights for the bottom face under full-parity bottom corners]
+\label{lem:six-bottom}
+Let $B$ be a paired $2k$-gon with $k=2l+1\ge 3$ odd, and let
+$K\subseteq B\times S$ be a compact convex body projecting onto $B$
+whose every fiber meets all four sides of $S$ and has nonempty planar
+interior. Let $C_0,C_1\subseteq B$ denote the convex hulls of the even
+and odd vertices of $B$ respectively.
+\begin{enumerate}
+\item[(a)] \emph{Base-to-even-hull triple:} Three unit base directions
+  send every point of $B$ into $\intr C_0$ at a positive step bounded
+  by $\diam B$; symmetrically, three unit directions send every point
+  of $B$ into $\intr C_1$.
+\item[(b)] \emph{Same parity ($00,10$ on all even vertices):} If every
+  even vertex carries both $00$ and $10$ (so
+  $C_0\times[0,1]\times\{0\}\subseteq K$), then $6$ ambient lights
+  illuminate the entire bottom face $K\cap\{y=0\}$.
+\item[(c)] \emph{Opposite parities ($00$ even, $10$ odd) and limiting
+  version:} Suppose every even vertex carries $00$ and every odd vertex
+  carries $10$ (so $C_0\times\{0\}\times\{0\}\subseteq K$ and
+  $C_1\times\{1\}\times\{0\}\subseteq K$). Then $6$ ambient lights
+  illuminate $K\cap\{y=0\}$ (via $3$ directions for $C_0$ with
+  horizontal speed $+\eta$ and $3$ for $C_1$ with $-\eta$, tilted
+  upward by small $\tau>0$). Moreover, given any cycle edge $F=[p,q]$
+  with $p$ even and $q$ odd, one of the three $C_1$-directions may be
+  taken to be $h_0:=q-p$ (which sends every vertex of its run except
+  $p$ into $\intr C_1$) while another enters $\intr C_1$ from $q$; in
+  this limiting version, prior to tilting, the only points of
+  $K\cap\{y=0\}$ possibly not relatively illuminated have
+  $r\in F\setminus\{q\}$ and $x=R(r,0)>L(r,0)$, where
+  $[L(r,y),R(r,y)]$ is the $x$-interval of $K_r$ at height~$y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Number vertices $v_0,\dots,v_{2k-1}$ counterclockwise with edge
+vectors $e_i=v_{i+1}-v_i$ and increasing real angle lifts $\angle e_i$
+satisfying $\angle e_{i+k}=\angle e_i+\pi$. Let $d_i$ be the lifted
+angle of $v_{i+2}-v_i=e_i+e_{i+1}$, so $\angle e_i<d_i<\angle e_{i+1}$.
+For any $l$ consecutive pairs $(v_{a+2m},v_{a+2m+1})$ ($0\le m<l$, $a$
+even), choose a unit direction $h$ with angle $\theta$ satisfying
+\[
+  \angle e_{a+2l-1}<\theta<d_{a-2}+\pi,
+\]
+nonempty since $a+2l-1=a-2+k$ gives $\angle e_{a+2l-1}=\angle e_{a-2}+\pi<d_{a-2}+\pi$.
+Then $h$ enters $C_0$ strictly at every indicated even vertex (all
+incident forward edge angles of $C_0$ lie in $[d_{a-2},d_{a+2l-2}]$)
+and enters $B$ strictly at every indicated odd vertex $v_{a+2m+1}$,
+crossing the open segment $(v_{a+2m},v_{a+2m+2})$ into $\intr C_0$.
+Three runs cover all $k=2l+1$ pairs since $3l\ge k$. Any point of an
+edge uses its odd endpoint's direction (interpolating with the
+stationary even endpoint); any interior point of $B\setminus\intr C_0$
+interpolates a boundary step with a stationary point of $\intr C_0$.
+Symmetric construction yields three directions into $\intr C_1$.
+
+(b) Append $(\pm\eta,0)$ ($0<\eta\diam B<1/2$) to each of the three
+unit directions into $\intr C_0$. At every $(r,x,0)\in K\cap\{y=0\}$,
+one sign reaches $\intr C_0\times(0,1)\times\{0\}$ (in the relative
+interior of the bottom facet $K\cap\{y=0\}$, where the unique outward
+unit normal of $K$ is $(0,0,0,-1)$). Adding a small positive $y$-tilt
+lifts these $6$ relative lights to $6$ ambient lights covering all of
+$K\cap\{y=0\}$ by compactness.
+
+(c) Note $\intr C_0\cap\intr C_1\neq\emptyset$ (strict alternation of
+even and odd vertices precludes even weak linear separation of $C_0$
+and $C_1$), so the bottom face $K\cap\{y=0\}$ is $3$-dimensional and
+every interior base point has a positive-length bottom interval.
+Assign horizontal speed $+\eta$ to each $C_0$-direction and $-\eta$ to
+each $C_1$-direction (with small $\eta>0$). For any vertex $v$ with a
+singleton bottom, a $C_0$-direction (if $v$ is even) or $C_1$-direction
+(if $v$ is odd) enters $\intr C_0$ or $\intr C_1$ where the bottom
+interval has positive width containing $0$ or $1$, serving the
+singleton for small $\eta>0$. Any nonvertex singleton bottom forces
+singleton bottoms at all positive-weight vertices in its
+representation, so one vertex direction serves it by scaling its step
+(Lemma~\ref{lem:basics}(b)). At any $(r,x,0)$ with $x<R(r,0)$, any
+supporting normal $(g,b)$ of the bottom face satisfies $b\le 0$;
+testing $(r+sh,0,0)\in K$ for a $C_0$-direction $h$ ($s>0$) gives
+$s(g\cdot h)\le bx\le 0$, so $g\cdot h+\eta b<0$ (strict base entry
+handles $b=0$). Symmetrically, at $x>L(r,0)$ a $C_1$-direction with
+$-\eta$ works. Adding a small positive $y$-tilt yields $6$ ambient
+lights illuminating $K\cap\{y=0\}$.
+
+For the limiting version on $F=[p,q]$ ($p$ even immediately preceding
+odd $q$, reflecting the plane if needed): partition the $k$ pairs
+(odd vertex, next even vertex) into three runs of $\le l$ pairs with
+one run of length $l$ ending at $p$, use the two ordinary
+$C_1$-directions on the other two runs (one of which enters $\intr C_1$
+at $q$), and take the lower angular endpoint $h_0=q-p$ on the run
+ending at $p$. Then $h_0$ still enters $C_1$ strictly at every odd
+vertex of its run and enters $\intr C_1$ from every even vertex of its
+run except $p$ (and from the open edge preceding $p$ by crossing the
+segment from the preceding odd vertex to $q$). For an interior base
+point interpolating a boundary point of $F$ with a stationary point of
+$\intr C_1$, moving the boundary point to $q$ along $h_0$ suffices
+because the stationary point has positive weight. Thus before tilting,
+$h_0$ is never needed for singletons at $p$ (even) or $q$ (has an
+ordinary $C_1$-choice), leaving at most points with
+$r\in F\setminus\{q\}$ and $x=R(r,0)>L(r,0)$.
+\end{proof}
+
+\begin{proposition}[Three or four large corners]\label{prop:three-large}
+Under the hypotheses of Theorem~\ref{thm:main} on a paired $2k$-gon
+$B$ ($k\ge 3$), if at least three corners of $S$ are large ($p_c=3$),
+then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. Every large corner occurs at $\ge 1$ vertex of
+each column and over every closed edge of $B$ (Lemma~\ref{lem:face-avoid}).
+For each $i\in\{0,\dots,2k-1\}$, set
+$X_i:=[v_{i-1},v_{i+1}]\cap[v_i,v_{i+2}]$ and
+$T:=\conv\{X_0,\dots,X_{2k-1}\}\subseteq\intr B$. For any large corner
+$c$, any linear functional $\ell$ exceeds $\max_{H_c}\ell$ at most at
+one vertex of $B$ (since $H_c$ meets every edge); since
+$[v_{i-1},v_{i+1}]$ and $[v_i,v_{i+2}]$ have disjoint endpoint sets,
+$\ell(X_i)\le\max_{H_c}\ell$, so $X_i\in H_c$ by convexity. Thus
+$T\times\conv\{c:c\text{ large}\}\subseteq K$.
+
+As in Lemma~\ref{lem:six-bottom}(a), let $d_i$ be the lifted angle of
+$v_{i+2}-v_i$. Whenever $b>a$ satisfies $d_b\le d_{a-2}+\pi$, a unit
+direction $h$ with angle in $[d_b,d_{a-2}+\pi]$ enters $B$ strictly on
+the closed boundary arc $A_{a,b}$ from $v_a$ to $v_b$ and sends every
+point of $A_{a,b}$ into $T$ at a step $\le\diam B$ (the functional
+$\det(\cdot,h)$ increases along $A_{a,b}$ with
+$\det(X_{a-1},h)\le\det(v_a,h)$ and $\det(X_b,h)\ge\det(v_b,h)$). Any
+arc of $k-3$ edges satisfies $d_{a+k-3}<d_{a-2}+\pi$, and among each
+opposite pair $\{a,a+k\}$ at least one start is \emph{favorable}
+($d_{a+k-2}\le d_{a-2}+\pi$).
+
+\emph{Case 1: Four large corners ($T\times S\subseteq K$).}
+Appending the four planar velocities $(\pm\eta,\pm\eta)$
+($0<\eta\diam B<1/2$) to $h$ gives $4$ lights illuminating all fibers
+over $A_{a,b}$. For $k\ge 5$, two arcs of lengths $k-2$ and $k-3$ cover
+$2k-5\ge k$ consecutive edges ($8$ lights); for $k=4$, two favorable
+starts $a,a+2$ exist (else favorable starts would be independent on
+each step-$2$ four-cycle, leaving an opposite pair with none), covering
+$4=k$ consecutive edges ($8$ lights). For $k=3$, writing
+$-e_{j+3}=\mu_j e_j$ ($\mu_j>0$) gives three alternating favorable
+edges ($\mu_{i+2}\ge\mu_{i+1}$). Each large corner meets all three
+columns at vertices, so it can miss at most one of the three disjoint
+intervening edges at its endpoints; by pigeonhole across the four
+corners, some intervening edge $[v_1,v_2]$ misses at most one corner in
+$P\cup Q$ ($P=K_{v_1},Q=K_{v_2}$). The endpoints $\lambda=0,1$ are
+already covered by the $8$ lights on $[v_0,v_1]$ and $[v_2,v_3]$. At
+any interior point $w=(1-\lambda)v_1+\lambda v_2$ ($0<\lambda<1$), the
+$4$ lights on $[v_2,v_3]$ move $(v_2,z')$ for every $z'\in S$ into
+$T\times\intr S\subseteq\intr K$ (interior base and interior planar
+coordinate); holding $(v_1,z_1)\in\{v_1\}\times P$ fixed and scaling
+the step by $\lambda$ illuminates every actual point $(w,z)\in K_w$
+with $z\in(1-\lambda)P+\lambda S$. Reversing with the $4$ lights on
+$[v_0,v_1]$ illuminates every actual point $(w,z)\in K_w$ with
+$z\in(1-\lambda)S+\lambda Q$ (we do not assume this union is contained
+in $K_w$). Whenever $P\cup Q$ contains $\{00,01,10\}$, this union
+contains the entire lower triangle $\Delta=\{x+y\le 1\}$: if $P$
+contains $\{00,10\}$ and $Q\ni 01$, then $(1-\lambda)P+\lambda S$
+covers $\{y\le\lambda\}$ while $(1-\lambda)S+\lambda Q$ covers
+$[0,1-\lambda]\times[\lambda,1]\supseteq\Delta\cap\{y\ge\lambda\}$; if
+$P$ contains $\{01,10\}$ and $Q\ni 00$, then $(1-\lambda)S+\lambda Q$
+covers $\{x+y\le 1-\lambda\}$ while $(1-\lambda)P+\lambda S$ covers
+$\Delta\cap\{x+y\ge 1-\lambda\}$; the remaining assignments follow by
+symmetry. Thus if $P\cup Q$ contains all four corners, all of $K_w$ is
+covered by applying this to both $\{x+y\le 1\}$ and $\{x+y\ge 1\}$.
+
+If instead $P\cup Q$ misses one corner (normalized to $11$), then every
+residual point $(w,x,y)\in K_w$ satisfies $x+y>1$. Put
+$R=(1-\lambda)P+\lambda Q\subseteq K_w$. Both $P$ and $Q$ cross $x=y$
+strictly because each lacks $11$ and meets all four sides of $S$ (a
+fiber confined to one closed side of $x=y$ would contain both $00$ and
+$11$). We check that $d=x-y$ lies strictly inside the range of $x'-y'$
+on $R$: if $10\in P$, then $x-y\ge 1-\lambda$ implies $x\ge 1-\lambda$
+and $y\le\lambda$, so $(x,y)\in(1-\lambda)\{10\}+\lambda S$ is already
+covered; thus $x-y<1-\lambda\le\max_R(x'-y')$ (as $Q$ meets $x=y$);
+reversing if $10\in Q$, and symmetrically using $01\in P\cup Q$ for the
+lower bound, places $d$ strictly inside the range on $R$. Consequently,
+the slice $R\cap\{x'-y'=d\}$ meets $\intr R$. Moreover, this slice
+contains a point of sum $\le 1$: assuming $d\ge 0$ (swap $x,y$ if
+$d<0$) and $10\in P$ (swap $P,Q$ if $10\in Q$), set $d_P=d/(1-\lambda)\in[0,1)$
+and $d_Q=0$; in $P$ the segment joining a left contact to a bottom
+contact meets $x=y$ at a point of sum $\le 1$, and interpolating it
+with $10\in P$ gives $p'\in P$ of difference $d_P$ and sum $\le 1$;
+mixing $p'$ with a diagonal point of sum $\le 1$ in $Q$ yields a point
+of $R$ on $\{x'-y'=d\}$ with sum $\le 1<x+y$. Interpolating that point
+with a point of $\intr R\cap\{x'-y'=d\}$ shows that $(-1,-1)$ enters
+$\intr K_w$ strictly at $(x,y)$. Thus a $9$th light
+$(\tau h_{\mathrm{gap}},-1,-1)$ (with $h_{\mathrm{gap}}$ entering $B$
+on $[v_1,v_2]$) clears $[v_1,v_2]$. In all cases $k\ge 3$, the compact
+remainder projects off at least $k$ consecutive closed edges, hence is
+illuminated in $B$ by one direction; Lemma~\ref{lem:mixed-gen}(b)
+finishes in $6$ lights, giving $8+6=14$ ($k\ge 4$) or $9+6=15$ ($k=3$),
+contradiction.
+
+\emph{Case 2: Three large corners ($00,01,10$ large, $11$ small).}
+By Lemma~\ref{lem:mixed-gen}(c), $r_{00}=3$, so $V_{00}$ is independent
+on the cycle-plus-columns graph and hits every column; hence $k$ is odd
+and $V_{00}$ is one full parity class (called \emph{even}). By
+Proposition~\ref{prop:no-double}, $V_{11}$ lies solely on odd vertices.
+Set $\Delta=\{x+y\le 1\}\subseteq S$, so $T\times\Delta\subseteq K$.
+
+\emph{Subcase 2a: $01$ or $10$ is shared on a graph edge $E^*$.}
+Normalize to $01$ shared on $E^*$. Over any closed arc with direction
+$h$ reaching $T$, appending the $3$ barycentric velocities
+$\eta(1,1),\eta(-2,1),\eta(1,-2)$ ($0<\eta\diam B<1/6$) covers
+$K\cap(A_{a,b}\times\Delta)$ (decreasing the largest of $1-x-y,x,y$).
+For $k\ge 5$, two arcs cover $\ge k$ edges with $6$ lights; for $k=3$,
+each of the three disjoint intervening edges carries $00$ at its even
+end, while at most one intervening edge misses $01$ at its endpoints
+and separately at most one misses $10$ at its endpoints (since each
+large mark hits all three columns), so at least one intervening edge
+carries $00,01,10$ in $P\cup Q$. By the same scaled-step interpolation
+argument as in Case~1 (now moving $\Delta$ into $T\times\intr\Delta\subseteq\intr K$),
+its two flanking favorable edges ($6$ lights) illuminate every actual
+point of $K_w$ in $((1-\lambda)P+\lambda\Delta)\cup((1-\lambda)\Delta+\lambda Q)\supseteq\Delta$,
+covering $K\cap([v_1,v_2]\times\Delta)$. On the
+compact remainder in $K\cap(B\times\Delta)$ (covered by one base
+direction $h_0$), $2$ diagonal tilts cover $x+y=1$ and $2$ tilts of
+$E,N$ cover $x+y<1$ (Theorem~\ref{thm:diag-bound}), totaling $10$
+lights. On the remaining upper set ($x+y\ge 1+\delta'$), give $W$ three
+base tilts and $D$ two tilts serving $B\setminus E^*$ ($5$ lights): on
+$E^*\subseteq H_{01}$, $W$ alone enters strictly by Stage~2 of
+Theorem~\ref{thm:diag-bound} (reflected to $01$). Polygonal continuity
+gives $10+5=15$ lights, contradiction.
+
+\emph{Subcase 2b: Neither $01$ nor $10$ is shared.}
+Then $V_{01}$ and $V_{10}$ are each independent and meet every column,
+hence each is a full parity class.
+\begin{itemize}
+\item If both $01,10$ are even, then $C_0\times\Delta\subseteq K$.
+  Appending $\eta(1,1),\eta(-2,1),\eta(1,-2)$ ($0<\eta\diam B<1/6$) to
+  the $3$ base directions of Lemma~\ref{lem:six-bottom}(a) into
+  $\intr C_0$ covers all of $K\cap(B\times\Delta)$ with $9$ lights.
+  Six tilts of $W,D$ finish the upper remainder ($9+6=15$).
+\item Otherwise swap $x,y$ if needed so $01$ is odd. Since $V_{11}$ is
+  also odd, every vertex carrying $11$ carries $01$ (full top), so no
+  singleton top at $11$ occurs anywhere on $B$. A singleton top at $01$
+  occurs only at an odd vertex (by independence and interpolation),
+  which lacks $00$ and hence has a horizontal unit chord strictly below
+  height $1$ (a vertical chord would have to be at $x=0$, giving $00$).
+  Cover the entire bottom with $6$ lights via
+  Lemma~\ref{lem:six-bottom}(b) (if $10$ even) or~(c) (if $10$ odd).
+  By Lemma~\ref{lem:side-clear}(b) rotated to the top, $3$ tilts of
+  $(\delta,-1)$ cover all singleton tops (since $x<1$ everywhere and
+  any $x=0$ singleton has a nontrivial left interval from its
+  horizontal chord below height $1$, or directly targeting the chord).
+  Finally, $6$ lights $(\tau h,\pm 1,-\tau)$ on a serving base triple
+  cover all remaining points (every remaining point has $y>0$ and
+  positive $x$-interval length), giving $6+3+6=15$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Two adjacent large corners on the same parity]
+\label{prop:adj-same}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ ($k\ge 3$),
+suppose each diagonal has one large and one small corner. If $I(K)\ge 16$,
+then $k$ is odd, each large mark is a full parity class, and the two
+large parity classes must differ.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. Since the opposite corner of each large mark is
+small, Lemma~\ref{lem:mixed-gen}(c) gives $r=3$ on both large marks, so
+each is independent on the cycle-plus-columns graph and hits every
+column; thus $k=2l+1\ge 3$ is odd and each large mark is a full parity
+class. Suppose for contradiction that the two large marks (normalized
+to $00,10$) occupy the same parity, called \emph{even}. By
+Proposition~\ref{prop:no-double}, $01$ and $11$ occur only at odd
+vertices.
+
+Fix $6$ lights illuminating the entire bottom $K\cap\{y=0\}$ via
+Lemma~\ref{lem:six-bottom}(b). Let $A,D$ be the disjoint sets of odd
+vertices with singleton tops at $01,11$ respectively; by independence
+and interpolation, no nonvertex site has a singleton top at $01$ or
+$11$, and every vertex of $A\cup D$ lacks $00,10$, hence has a
+horizontal unit chord at height $Y\in(0,1)$ (giving nontrivial left or
+right interval, so Lemma~\ref{lem:side-clear}(b) applies to
+$(\pm\delta,-1)$ on compact groups of singleton tops avoiding $11$ or
+$01$).
+
+\emph{Case 1: $A$ or $D$ fits in $l$ consecutive odd positions.}
+By symmetry assume $D$ does. If $D=\emptyset$, $3$ tilts of
+$(\delta,-1)$ cover all singleton tops. Else take a run of $2l=k-1$
+consecutive vertices containing $D$, pick $d\in D$ and an even neighbor
+in the run, give this run $(-\delta,-1)$, and split the remaining
+$2k-2$ vertices into two runs of $k-1$ with $(\delta,-1)$. This gives
+$3$ lights covering all singleton tops (respecting $x<1$ for $+\delta$
+and $x>0$ for $-\delta$). Six lights $(\tau h,\pm 1,-\tau)$ on a
+serving base triple then finish ($6+3+6=15$), contradiction.
+
+\emph{Case 2: Neither $A$ nor $D$ fits in $l$ consecutive odd
+positions.} Then $l\ge 2$ ($k\ge 5$). Pick $q,z\in A$ not consecutive
+among the odd positions, and let $p=q^*$ be the even mate of $q$. At
+$q$, let $[0,1]\times\{Y\}$ ($Y\in(0,1)$) be a horizontal unit chord,
+$b=\min\{x:(x,0)\in K_q\}\in(0,1)$, and $r=\min\{y:(1,y)\in K_q\}$.
+We claim
+\begin{equation}\label{eq:r-ge-1mb}
+  r\ge 1-b.
+\end{equation}
+Suppose $r<1-b$. In the reflected chart $(x,1-y)$ where $00$ plays
+$01$, take $J=(1,1)$ (original coordinates) with $3$ base tilts and
+$-J=(-1,-1)$ with $2$ tangents serving $B\setminus\{p,q\}$ (since
+$11\notin K_p\cup K_q$), serving $H_{00}\times\{00\}$ and
+$H_{11}\times\{11\}$ ($5$ lights). Impose two extra compact targets at
+$q$ on $J$:
+(1)~on $x\le y$, require $J$ on $y\le Y$ (for $y<Y$, $J$ targets the
+open horizontal chord at $(x+Y-y,Y)$ since $0<Y-y\le x+Y-y\le Y<1$;
+for $y=Y$ and $x>0$, $J$ enters using $(0,1)$ and $(1,Y)$; for
+$y=Y,x=0$, $J$ enters strictly into the triangle
+$\conv\{(0,Y),(0,1),(1,Y)\}$);
+(2)~on $y\le x$, require $J$ on all left endpoints $(L(y),y)$
+($y<Y$ since $L\equiv 0$ on $[Y,1]$ by $01$, and $x\le b(1-y/Y)\le b$,
+so $1-x>r-y$ and $1-y+x>0$, placing $J=(1,1)$ strictly inside
+$\conv\{(x,y),(0,1),(1,r)\}$).
+After fixing these $5$ diagonal lights, on the compact remainder at $q$:
+for $x\le y$ we have $y>Y$, so $(\varepsilon,-1)$ targets the open
+horizontal chord; for $y\le x$ we have strict negative $x$-room, so
+$(-1,\varepsilon)$ enters strictly for small $\varepsilon>0$ (a
+limiting unit witness as $\varepsilon\downarrow 0$ would point straight
+up, forcing $y=1$ and hence $11\in K_q$, impossible). At $p$, $00\in K_p$
+makes $(\varepsilon,-1),(-1,\varepsilon)$ suffice. Give
+$(\varepsilon,-1),(-1,\varepsilon)$ three tilts each and
+$(1,-\varepsilon),(-\varepsilon,1)$ two tilts each outside $\{p,q\}$,
+yielding $5+6+4=15$ lights, contradiction. This proves~\eqref{eq:r-ge-1mb}.
+
+Now the two runs of $k-1$ vertices between $z$ and $z^*$ each contain
+$l$ consecutive odd positions, containing $q$ and $p$ respectively, and
+each contains a vertex of $D$ (since $z\notin D$ and $D$ does not fit
+in one run). In the $p$-run, pick $d\in D$ and a neighbor in the run
+other than $p$ (if $d$'s only neighbor in the run were $p$, then $q$
+and $z$ would be consecutive odd positions, contrary to choice); call
+this edge $F$. Note $F$ avoids $\{p,q\}$ and contains no vertex of $A$.
+Take $5$ sloped lights:
+\begin{itemize}
+\item $(-1-\sigma,-1)$ on the $q$-run and $(-\delta,-1)$ on the $p$-run;
+\item $(\delta,-1)$ on the two runs of $k-1$ covering $B\setminus F$;
+\item $(\delta,1)$ at $q$.
+\end{itemize}
+Fix small $\sigma>0$ first so that $(1+\sigma)(1-Y)<1$ and also
+$(1+\sigma)(1-Y_d)<1$ at every $D$-vertex $d$ in the $q$-run (finitely
+many vertices, each having a horizontal unit chord at height
+$Y_d\in(0,1)$). At every $D$-vertex $d$ in the $q$-run, $(-1-\sigma,-1)$
+targets its open horizontal chord at $(1-(1+\sigma)(1-Y_d),Y_d)$. At
+$q$, it enters strictly on the entire right face $x=1$: for $y>Y$ it
+targets the open horizontal chord; for $y\le Y$,~\eqref{eq:r-ge-1mb}
+gives $y\ge r\ge 1-b$, so $(1+\sigma)y>1-b$, placing $(-1-\sigma,-1)$
+strictly between $(b-1,-y)$ and $(-1,Y-y)$. Fix this light first. Next
+fix small $\delta>0$: on remaining singleton tops, $-\delta$ covers $F$
+and all remaining $D$-sites while $+\delta$ covers $B\setminus F$ and
+all $A$-sites; at $p$, for each point with $y>0$, at least one of
+$(\delta,-1)$ (for $x\le 1/2$) or $(-\delta,-1)$ (for $x\ge 1/2$)
+targets the open bottom ($0<\delta<1/2$); at $q$, $x<1$ uniformly, and
+for each point at least one of $(\delta,1)$ (for $y<Y$, or $y=Y$ into
+$\conv\{(x,Y),(1,Y),(0,1)\}$) or $(\delta,-1)$ (for $y>Y$) enters
+strictly.
+
+The compact remainder now has $y>0$, positive $x$-interval length
+everywhere, and projects off $\{p,q\}$. Four final lights
+$(\tau h,\pm 1,-\tau)$ on the $2$ tangents $h$ serving
+$B\setminus\{p,q\}$ finish as in Lemma~\ref{lem:side-clear}(a), giving
+$6+5+4=15$ lights, contradiction.
+\end{proof}
+
+\begin{proposition}[Two adjacent large corners on opposite parities]
+\label{prop:adj-opp}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ ($k\ge 3$), if
+each diagonal has one large and one small corner, then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. By Proposition~\ref{prop:adj-same}, $k=2l+1$ is
+odd and we may normalize $00$ to all even vertices and $10$ to all odd
+vertices; by Proposition~\ref{prop:no-double}, $01$ occurs only at even
+vertices (with full left side) and $11$ only at odd vertices (with full
+right side). Pick an even vertex $a$ lacking $01$ and an odd vertex $z$
+lacking $11$. Any singleton top at $x=0$ (resp.\ $x=1$) occurs only at
+an even $01$-vertex (resp.\ odd $11$-vertex).
+
+Split the complement of an edge joining $z$ to an even neighbor other
+than $a$ into two runs of $k-1$ vertices: call the run containing $a$
+by $A$ and the other by $D$. In $A$, choose an edge $G$ joining $a$ to
+a neighbor in $A$.
+
+\emph{Case 1: $D$ contains no vertex with singleton top at $x=1$.}
+Use $6$ ordinary bottom lights from Lemma~\ref{lem:six-bottom}(c). Give
+$(-\delta,-1)$ to $A$ and $(\delta,-1)$ to the two runs of $k-1$
+covering $B\setminus G$ ($3$ lights): every singleton at $x=1$ lies in
+$A$ (since $z\notin V_{11}$), every singleton at $x=0$ lies outside $G$
+(since $a\notin V_{01}$), and Lemma~\ref{lem:side-clear}(b) covers all
+singleton tops. Six final lights $(\tau h,\pm 1,-\tau)$ on a serving
+base triple give $6+3+6=15$, contradiction.
+
+\emph{Case 2: Some odd vertex $q\in D$ has singleton top at $x=1$.}
+Pick an even neighbor $p$ of $q$ in $D$ and set $F=[p,q]$. Note $q$ has
+the full right side $\{1\}\times[0,1]$ and $F\cap G=\emptyset$. First
+fix $4$ downward lights:
+\begin{enumerate}
+\item On $D$, take $(-1,-1)$ tilted inward to cover all $11$
+  occurrences over $F$ and all singleton tops at $11$ in $D$ (via
+  Lemma~\ref{lem:tilting-compact}(b)--(c), using all four corners in $K$). By Lemma~\ref{lem:basics}(b) with $(q,1,0)\in K$, this light also
+  illuminates the entire right side of $K_q$ except $(q,1,0)$.
+\item On $A$ take $(-\delta,-1)$, and on the two runs covering
+  $B\setminus G$ take $(\delta,-1)$ ($3$ lights) to cover all remaining
+  singleton tops and all remaining top right endpoints $(R(r,1),1)$
+  over $F$ (which now satisfy $R(r,1)<1$, and any $x=0$ target over $F$
+  is a singleton at an even $01$-vertex, where the full left side
+  satisfies Lemma~\ref{lem:side-clear}(b)).
+\end{enumerate}
+
+Next apply the $6$ lights of the \emph{limiting} bottom construction of
+Lemma~\ref{lem:six-bottom}(c) for $F=[p,q]$, giving all $6$ lights
+positive $y$-speed $\tau>0$ and replacing $h_0=q-p$ on the special
+negative light by $h_0+\tau v$, where $v$ points strictly inward at
+$F$. We claim that for small $\tau>0$, these $6$ lights simultaneously
+cover the closed target
+\[
+  T:=\bigl(\{y=0\}\cup\{(r,R(r,y),y):r\in F\}\bigr)\cap R_0,
+\]
+where $R_0$ is the compact remainder after the $4$ downward lights (so
+on the second part of $T$, $y<1$, and if $y>0$ then $r\neq q$).
+
+Suppose along $\tau_j\downarrow 0$ there exist misses
+$(r_j,x_j,y_j)\to(r,x,y)\in T$ (with $y<1$). For each of the $6$
+lights, take outward normal witnesses $(g_j,b_j,c_j)$ (acting on
+$(r,x,y)$) normalized by $\|(g_j,b_j)\|=1$. Testing a top contact at $r_j$ gives $c_j\le|b_j|/(1-y_j)$. If $y=0$,
+testing any $(s,u,0)\in K$ gives
+$g_j\cdot(s-r_j)+b_j(u-x_j)\le c_j y_j$, with $\limsup c_j y_j\le 0$
+(and testing a bottom point $(r_j,x'_j,0)\in K$ with $x'_j\to x$ by
+interval continuity gives $\liminf c_j y_j\ge 0$, so $c_j y_j\to 0$);
+hence any limit of $(g_j,b_j)$ supports the bottom face at $(r,x)$ and
+pairs nonnegatively with the relative bottom direction; by
+Lemma~\ref{lem:six-bottom}(c), this forces $r\in F\setminus\{q\}$ and
+$x=R(r,0)>L(r,0)$. If $y>0$, we likewise have $r\in F\setminus\{q\}$
+and $x=R(r,y)>L(r,y)$ (positive width at intermediate height).
+
+Now specialize to the special negative light $(h_0+\tau_j v,-\eta,\tau_j)$.
+Since $x>L(r,y)$, interval continuity gives $b_j\ge 0$ eventually.
+Testing against $(q,1,y_j)\in K$ (full right side at $q$) yields
+\begin{equation}\label{eq:special-q}
+  g_j\cdot(q-r_j)\le -b_j(1-x_j)\le 0.
+\end{equation}
+Writing $r=p+\lambda h_0$ ($0\le\lambda<1$), any limit $(g,b)$
+satisfies $g\cdot h_0\le 0$ by~\eqref{eq:special-q} and
+$g\cdot h_0-\eta b\ge 0$ by failure, forcing $b=0$ and $g\cdot h_0=0$.
+If $y>0$, testing bottom and top contacts at $r_j$ gives
+$-|b_j|/y_j\le c_j\le|b_j|/(1-y_j)$, so $c_j\to 0$; if $y=0$,
+$c_j\le|b_j|/(1-y_j)\to 0$ gives $\limsup c_j\le 0$, and testing any
+bottom contact $(s,u_s,0)\in K$ yields
+$g\cdot(s-r)\le\limsup c_j y_j\le 0$. In either case $g$ is the outward
+unit normal of $B$ to $F$, so $g\cdot v<0$. Writing
+$r_j=p+\lambda_j h_0+\mu_j v$ ($\lambda_j\to\lambda<1$, $\mu_j\ge 0$),
+\eqref{eq:special-q} gives $(1-\lambda_j)(g_j\cdot h_0)\le\mu_j(g_j\cdot v)\le 0$
+eventually, contradicting the failure inequality
+$0\le g_j\cdot h_0-\eta b_j+\tau_j(g_j\cdot v+c_j)$ for large~$j$.
+Fix these $6$ lights.
+
+Every remaining point now has $y>0$ and positive $x$-interval length,
+and no remaining right endpoint lies over $F$. Take $5$ final lights:
+$(\sigma h,+1,-\sigma)$ on a serving base triple ($3$ lights) and
+$(\sigma h',-1,-\sigma)$ on the $2$ directions serving $B\setminus F$.
+At every remaining right endpoint the negative sign is available; at
+every other point $+1$ has strict room. By interval continuity on
+$B\times[0,1]$, all remaining points are covered for small $\sigma>0$,
+giving $4+6+5=15$ lights, contradiction.
+\end{proof}
+
+
+\section{Class II: Opposite large, one large, and all small corners; proof of Theorem~\ref{thm:main}}
+\label{sec:opp-one-zero}
+
+\subsection{Two opposite large corners}
+
+\begin{lemma}[Common missing column on a small diagonal for even $k$]
+\label{lem:even-missing}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ with $k\ge 4$
+even, suppose $I(K)\ge 16$ and $p_{01}=p_{10}=2$. Then $01$ and $10$
+share a single unique missing column $j$ ($S_{01}=S_{10}=\{j\}$). Along
+the two paths of $k-1$ vertices between the two members of $j$, the
+marks $01$ and $10$ alternate, occupying opposite vertices in every
+column other than $j$, and each member of $j$ has both a cycle neighbor
+carrying $01$ and a cycle neighbor carrying~$10$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $|S_{01}|\ge 2$ and $|S_{10}|\ge 2$. By
+Proposition~\ref{prop:endpoint}(b), no column can have both vertices
+passing $E$ (even counting ties), nor both passing $N$; since every
+vertex passes at least one of $E,N$ by Proposition~\ref{prop:endpoint}(d),
+every column splits strictly between $E$ and $N$ (an interior tie gives
+both, impossible). Symmetrically, every column splits strictly between
+$D$ and $W$. Because $k$ is even, strict mates share cycle parity, so
+no independent set of size $k$ on the $2k$-cycle can split every
+column. Thus there exists a cycle edge with strict $E$ at both ends and
+a cycle edge with strict $D$ at both ends, contradicting
+Proposition~\ref{prop:endpoint}(c).
+
+Hence by swapping $x,y$ if needed, $S_{01}=\{j\}$ is a singleton. Along
+the remaining $k-1$ columns, $01$ occurs at exactly one vertex per
+column and alternates between the two parallel paths by independence.
+Since $k-1$ is odd, both ends of the same path carry $01$; because the
+two paths run from one member of $j$ to its mate, each member of $j$
+has a cycle neighbor carrying $01$, hence passing $E$ and $D$ strictly
+(Proposition~\ref{prop:endpoint}(d)). If some member of $j$ passed $E$
+strictly and some member passed $D$ strictly, pairing each with its
+$01$-neighbor would contradict Proposition~\ref{prop:endpoint}(c). Thus
+either both members of $j$ fail strict $E$ (hence both pass $N$,
+possibly by ties) or both fail strict $D$ (hence both pass $W$).
+Applying Proposition~\ref{prop:endpoint}(b) to the column $j$ forces
+$S_{10}=\{j\}$. Since $01,10$ are disjoint at vertices
+(Proposition~\ref{prop:no-double}) and each hits every column other
+than $j$, they occupy opposite vertices on every column outside $j$ and
+alternate along the two paths, giving each member of $j$ a neighbor of
+each small mark.
+\end{proof}
+
+\begin{proposition}[Two opposite large corners, even $k$]
+\label{prop:opp-even}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ with $k\ge 4$
+even, if $p_{00}=p_{11}=3$ and $p_{01}=p_{10}=2$, then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. Each large mark ($00,11$) occurs in every column.
+By Lemma~\ref{lem:even-missing}, $01$ and $10$ share one unique missing
+column $j$, alternate outside $j$, and each vertex of $j$ has a
+neighbor carrying $01$ and a neighbor carrying $10$.
+
+\emph{Case 1: Some vertex $p\in j$ carries only one large mark.}
+Normalize that mark to $11$ (so $p$ carries only $11$, no other corner).
+By the unit chord at $p$, either its top or right interval has positive
+length; interchange $x,y$ if needed (fixing $00,11,p,j$) so the top
+interval at $p$ has positive length. Pick a neighbor $q$ of $p$
+carrying $01$ (hence lacking $10$) and set $F=[p,q]$.
+
+Fix $2$ tilts of $-J=(-1,1)$ serving $B\setminus j$ to remove all
+occurrences of $10$, leaving compact $R_0$. Consider the compact
+targets $T_E$ and $T_D$ of~\eqref{eq:E-target}--\eqref{eq:D-target} on
+$F$. Fix a single special light with planar velocity $(1,-\delta)$
+($\delta>0$ small) and an inward base tilt entering $B$ at both ends of
+$F$:
+\begin{itemize}
+\item At $p$: set $a_p:=U_p(0)>0$ (valid whether the left face at $p$
+  is a singleton or nontrivial, since $00\notin K_p$). On $T_E$ we have
+  $x<1$ and $0<y<1$ (since $00,01,10\notin K_p$ and intermediate
+  vertical sections have positive length). If there is downward room at
+  $(x,y)$, combine it with $(1,1)-(x,y)$ for strict entry for any
+  $\delta>0$; otherwise $x=0$ and $y=a_p>0$ is the singleton left
+  height, where combining a bottom contact $(b_p,0)$ ($0<b_p<1$) with
+  $11$ gives strict entry for $0<\delta<a_p/b_p$. On
+  $T_D$ at $p$, $y>0$ and $x<1$ with positive rightward room (even at
+  $y=1$ by the nontrivial top); combining $(1,0)$ with $(b_p-x,-y)$
+  writes $(1,-\delta)=\alpha(1,0)+(\delta/y)(b_p-x,-y)$ with
+  $\alpha=1-\delta(b_p-x)/y>1-\delta>0$ since $b_p<1$ and $x+y\ge 1$.
+\item If $q$ has a singleton left interval, that singleton is $01$, so
+  its unit chord forces a nontrivial top interval at $q$. By
+  interpolation, every $r\in F$ has a top contact $(t_r,1)$ with
+  $t_r\ge t_q>0$ and upper left height $U_r(0)\ge a_p>0$. Require the
+  same light $(1,-\delta)$ ($0<\delta<a_p$) also on the entire $x=0$
+  part of $T_E$ along $F$: at $(r,0,a)$ ($a\in[a_p,1]$), $(1,-\delta)$
+  lies strictly between $(b_r,-a)$ (slope $\le -a_p$) and
+  $(t_r,1-a)$ (slope $\ge 0$, even at $a=1$).
+\end{itemize}
+Compactness on these targets permits fixing this $1$ special light.
+
+Next apply $2$ regular $J=(1,-1)$ tilts serving $B\setminus j$ to cover
+all occurrences of $01$ and all remaining parts of $T_E\cup T_D$ over
+$F$ (which now avoid $p$). If $q$ has positive left length, every
+$r\in(p,q)$ has positive left and top lengths (by interpolation from
+$q$ and $p$) and $q$ passes $E,D$ strictly; if $q$ had singleton left,
+remaining $T_E$ points have $x>0$ and all $r\in F$ have positive top
+length. In both cases $J$ enters strictly in every fiber (with ties at
+$x+y=1$ excluded by strict crossing, Proposition~\ref{prop:endpoint}(a)).
+Finally, on the compact remainder over $F$, $N=(\varepsilon,1)$ covers
+$x+y\le 1$ (upward room) and $W=(-1,-\varepsilon)$ covers $x+y\ge 1$
+(leftward room); give $N,W$ three tilts each and $E,D$ two tilts each
+serving $B\setminus F$ ($2+1+2+6+4=15$ lights), contradiction.
+
+\emph{Case 2: Every vertex of $j$ carrying any large mark carries both.}
+If both vertices of $j$ carried both $00$ and $11$, then $j$ would be
+shared in both $00$ and $11$; by Proposition~\ref{prop:extra-omit}(a),
+both $00$ and $11$ would alternate outside $j$, giving each member of
+$j$ a $00$-neighbor and an $11$-neighbor; pairing one member of $j$
+with a $00$-neighbor and its mate with an $11$-neighbor produces
+disjoint shared edges (since $k\ge 4$), contradicting
+Proposition~\ref{prop:extra-omit}(a).
+
+Thus one vertex $p\in j$ carries both $00$ and $11$, while its mate
+$p^*\in j$ carries no corner at all. Comparing the side contacts of
+$K_{p^*}$ in the reflected large-diagonal chart $x\mapsto 1-x$ (where
+all four corners are absent at $p^*$, so any singleton left and bottom
+contacts lie strictly in $(0,1)$), $p^*$ passes an extended endpoint
+test for one of the large marks, normalized to $00$. By
+Proposition~\ref{prop:extra-omit}(b) applied to $j$, every shared
+$11$-edge must meet $j$, so outside $j$ the mark $11$ alternates along
+the two paths and coincides with one small mark, normalized to $01$ by
+swapping $x,y$. Let $a$ be the $11$-neighbor of $p$ (so $[p,a]$ is
+shared in $11$) and $b$ its other neighbor (carrying $10$). Along the
+$k-2\ge 2$ columns outside $j$ and $\operatorname{col}(a)$,
+Proposition~\ref{prop:extra-omit}(a) with $[p,a]$ forces $00$ to
+alternate, coinciding either with $01$ (and $11$) or with $10$.
+
+Because $00$ occurs in all $k$ columns and $k$ is even, $00$ cannot be
+independent on the $2k$-cycle: an independent set on an even $2k$-cycle
+has size at most $k$, attaining $k$ only as a full parity class, which
+for even $k$ contains both vertices of $k/2$ columns and misses the
+other $k/2$ columns. Hence there exists a shared $00$-cycle edge $e_0$. By Proposition~\ref{prop:extra-omit}(a), $e_0$ meets $[p,a]$, so
+$e_0$ touches at most one of the $k-2\ge 2$ remaining columns, leaving
+an untouched column $G=\{x,x^*\}$. If $00$ coincided with $01$ on those
+$k-2$ columns, then $x$ would carry $00,11,01$ and $x^*$ would carry
+only $10$; applying Proposition~\ref{prop:extra-omit}(b) twice to $G$
+(using $e_0$ and $[p,a]$) would force $x^*$ to have both singleton
+right and singleton bottom faces (at $10$), impossible by its unit
+chord. Thus $00$ coincides with $10$ on all $k-2$ columns, giving full
+bottom ($00,10$) and full top ($01,11$) on opposite vertices there; in
+particular $b$ has full bottom and $b^*$ has full top. Moreover $[p,b]$
+is shared in $00$ and disjoint from $\operatorname{col}(a)$, where $a$
+has $11$; Proposition~\ref{prop:extra-omit}(b) forces $a^*$ (which
+carries $10$) to have singleton right face, hence positive bottom
+length by its unit chord.
+
+Now clear the top at column $j$ in $3$ lights and the bottom at
+$\operatorname{col}(b)\neq j$ in $4$ lights (then
+Lemma~\ref{lem:side-clear}(a) finishes with $8$ lights, giving $15$):
+\begin{itemize}
+\item \emph{Three top lights at $j$:} Every vertex carrying $01$ has
+  full top, so no singleton top at $01$ occurs anywhere; every vertex
+  carrying $11$ other than $p$ has full top. If $p$ has nontrivial
+  right interval, $3$ tilts of $(-\delta,-1)$ clear the top at $j$ by
+  Lemma~\ref{lem:side-clear}(b) ($p^*$ has no corners). Otherwise $p$
+  has singleton right face $11$, so its top interval is nontrivial and
+  every singleton top anywhere has strictly intermediate abscissa
+  $0<x<1$. Follow the boundary path of length $k-1$ from $p$ through
+  $a$ to $b^*$, and let $q_0$ be the vertex immediately before $b^*$
+  (at distance $k-2$ from $p$, distance $2$ from $p^*$). One light
+  illuminates $(p,1,1)$ and the singleton top $(q_0,x_0,1)$ if present:
+  otherwise a nonzero linear form $g\cdot r+ux+vy$ minimized at
+  $(p,1,1)$ and maximized at $(q_0,x_0,1)$ has $u\le 0$ (nontrivial top
+  at $p$), $v\ge 0$ (left contact at $q_0$), $g$ minimized over $B$ at
+  $p$ (right contacts everywhere), $g\neq 0$ (else $ux+vy$ minimized at $(1,1)$ gives $v\le 0$, hence
+  $v=0$ with $v\ge 0$, and maximized at $(x_0,1)$ with $x_0>0$ tested
+  against a left contact $(0,y')\in K_{q_0}$ gives $u\ge 0$, hence
+  $u=0$ with $u\le 0$, impossible), $g\cdot b^*\ge g\cdot q_0$
+  (monotonicity along the path from $p$ to $p^*$), and
+  $g\cdot p^*>g\cdot q_0$ ($q_0$ is not in the maximum face of $g$),
+  contradicting maximality at $(b^*,0,1)$ if $u<0$ and at a top contact
+  of $p^*$ if $u=0$. Fix this light; $2$ tilts of $(0,-1)$ serving
+  $B\setminus[q_0,b^*]$ finish (as $[q_0,b^*]$ misses $j$ and has no
+  remaining singleton top).
+\item \emph{Four bottom lights at $\operatorname{col}(b)$:} Every
+  vertex carrying $10$ (including $a^*$) has positive bottom length, so
+  no singleton bottom at $10$ occurs anywhere; every singleton bottom
+  at $00$ has nontrivial left interval. Take a serving base triple
+  $\{h_0,h_1,h_2\}$ with $h_0$ entering at $b$ (avoiding $b^*$), give
+  $h_0$ the pair $(t,1),(t-1,1)$ for a top contact $(t,1)\in K_b$
+  ($0<t<1$), and give $h_1,h_2$ the ray $(\delta,1)$ each. Exactly as
+  in Lemma~\ref{lem:side-clear}(c) rotated to the bottom, these $4$
+  lights clear the bottom at $\operatorname{col}(b)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Two opposite large corners, odd $k$]
+\label{prop:opp-odd}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ with $k\ge 3$
+odd, if $p_{00}=p_{11}=3$ and $p_{01}=p_{10}=2$, then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. Each large mark ($00,11$) occurs in every column;
+$01,10$ are independent, disjoint at vertices, and each misses a column.
+First observe that $01$ and $10$ occur on opposite parities: by
+Proposition~\ref{prop:endpoint}(b),(d), color each vertex $E$ or $N$
+with $01\mapsto E$ and $10\mapsto N$ (every vertex passes at least one
+counting interior ties, and every monochromatic graph edge must meet
+every column in $S_{01}$ or $S_{10}$). If some column has both ends $E$
+(resp.\ $N$), it is the unique column in $S_{01}$ (resp.\ $S_{10}$), so
+along the remaining $k-1$ columns $01$ keeps constant parity by
+independence (for odd $k$, changing parity between neighboring columns
+gives adjacent vertices) and $10$ keeps the opposite parity; if every
+column splits between $E$ and $N$ with constant parity the claim is
+immediate; if parity changes around the cycle of $k$ columns, it
+changes at $\ge 2$ distinct column transitions, each giving both an $E$
+and an $N$ edge, whose pairs of incident columns intersect in at most
+one column (since $k\ge 3$), forcing $S_{01}=S_{10}=\{j\}$ and constant
+opposite parities on the remaining $k-1$ columns.
+
+\emph{Step 1: One large mark is confined to a single parity.}
+Suppose both $00$ and $11$ occur on both parities. Selecting one
+occurrence per column using both parities (possible since $k\ge 3$)
+produces at least two parity changes around the cyclic column order;
+since $k$ is odd, vertices of opposite parity in neighboring columns
+are adjacent, giving at least two shared cycle edges for $00$ and at
+least two for $11$. Because $k$ is odd, the cycle-plus-columns graph
+is simple and bipartite (no triangles). If two shared $00$-edges
+$e_1,e_2$ were disjoint, every shared $11$-edge would join $e_1$ to
+$e_2$ (by Proposition~\ref{prop:extra-omit}(a)); by bipartiteness any
+two distinct joins are disjoint, placing $11$ on all four vertices of
+$e_1\cup e_2$ and making $e_2$ a shared $11$-edge disjoint from $e_1$,
+impossible. Thus all shared $00$-edges pairwise intersect at a common
+vertex $s$, and by absence of triangles every shared $11$-edge and
+every shared $00$-edge contains $s$.
+
+Take any column $G\neq\operatorname{col}(s)$. Since $s$ has at most one
+neighbor in $G$ (even for $k=3$), at least one shared $00$-edge and at
+least one shared $11$-edge miss $G$. Outside $\operatorname{col}(s)$,
+both $00$ and $11$ have constant parity opposite to $s$, so one vertex
+of $G$ carries both $00$ and $11$ and its mate $v^*\in G$ carries
+neither. Applying Proposition~\ref{prop:extra-omit}(b) twice to $G$
+forces $v^*$ to fail all four extended endpoint tests on the large
+diagonal, impossible: if $v^*$ carries a small corner, its unit chord
+makes an incident side nontrivial (a strict pass); if $v^*$ has no
+corner, comparing its side contacts in the reflected large-diagonal
+chart $x\mapsto 1-x$ (where all singleton contacts lie strictly in
+$(0,1)$) immediately gives an extended pass.
+
+Normalize the confined large mark to $00$, occupying all even vertices
+and no odd vertices; swap $x,y$ if needed so $01$ occurs only at even
+vertices and $10$ only at odd vertices.
+
+\emph{Step 2: Three left lights at a column $P$.}
+Because $01$ misses a column, some even vertex lacks $01$. No left
+singleton at $01$ can occur (every $01$-vertex is even and carries
+$00$). We clear the left side at a column $P=\{p,p^*\}$ with even $p$
+lacking $01$ in $3$ lights (using only the incidences of $00,01$):
+\begin{itemize}
+\item If some even $p$ lacking $01$ has nontrivial bottom, $3$ tilts of
+  $(1,\delta)$ work by Lemma~\ref{lem:side-clear}(b) (odd $p^*$ has
+  strictly intermediate left interval).
+\item Otherwise every even vertex lacking $01$ has singleton bottom
+  $00$ and hence nontrivial left interval by its unit chord, while
+  every even vertex with $01$ has full left side; thus all singleton
+  left intervals occur at odd vertices (strictly intermediate). Choose
+  even $p$ lacking $01$ and odd $q\neq p^*$ as follows: if $V_{01}\neq\emptyset$,
+  take three consecutive vertices $p,q,t$ with $p\notin V_{01}$ and
+  $t\in V_{01}$; else let $q$ minimize the upper left endpoint among
+  odd vertices and pick any even $p$ with $p^*\neq q$. One light
+  illuminates $(p,0,0)$ and the left singleton $(q,0,a)$ ($0<a<1$) if
+  present: a separating form $g\cdot r+ux+vy$ minimized at $(p,0,0)$
+  and maximized at $(q,0,a)$ has $v\ge 0$ (nontrivial left at $p$),
+  $u\le 0$ (top contact at $q$, with $u<0$ if $v>0$), $g$ minimized at
+  $p$ (bottom contacts everywhere), $g\neq 0$ (bottom contact at odd
+  $q$ has $x>0$), and unique odd maximizer $p^*$ (by parallel opposite
+  edges); in the first choice $g\cdot t\ge g\cdot q$ kills $v>0$ via
+  $(t,0,1)$ and $g\cdot p^*>g\cdot q$ kills $v=0$ via a left contact at
+  $p^*$; in the second choice $g\cdot p^*>g\cdot q$ contradicts
+  maximality directly at the upper left endpoint of $p^*$. Fix this
+  light; $2$ tilts of $(1,0)$ serving $B\setminus[q,e]$ (where $e\neq p$
+  is an even neighbor of $q$) clear all remaining left targets (all
+  strictly intermediate).
+\end{itemize}
+
+\emph{Step 3: Four right lights at some column $Q\neq P$.}
+By Lemma~\ref{lem:side-clear}(a), it suffices to clear the right side
+at some column $Q\neq P$ in $4$ lights. Note that any right singleton
+at $10$ occurs only at an odd vertex (with nontrivial bottom), and any
+right singleton at $11$ has nontrivial top (by vertex unit chord and
+interpolation).
+\begin{itemize}
+\item \emph{Subcase A: No right singleton at $10$ occurs.} By
+  Proposition~\ref{prop:endpoint}(b) for $W$, at most one column has
+  both right intervals nontrivial (any such column equals the unique
+  column in $S_{10}$). Since $k\ge 3$, pick $Q\neq P$ avoiding that
+  column, so at most one vertex of $Q$ has a nontrivial right interval.
+  If neither vertex of $Q$ has a nontrivial right interval, then both
+  right intervals are singletons avoiding $10$, so $3$ tilts of
+  $(-1,-\delta)$ already clear the entire right side at $Q$ by
+  Lemma~\ref{lem:side-clear}(b). Otherwise let $z\in Q$ be the unique
+  vertex with a nontrivial right interval. If $z$ has an intermediate
+  left contact $(0,a)$, give one direction $h_0$ of a serving triple
+  entering at $z$ the pair $(-1,a),(-1,a-1)$ and the other two
+  directions $(-1,-\delta)$ each ($4$ lights, as in
+  Lemma~\ref{lem:side-clear}(c)). If $z$ has no
+  intermediate left contact, $z$ must be even with left singleton $00$
+  (odd vertices lack $00,01$; $01$ brings full left), so $z$ lacks $10$
+  and its unit chord must be vertical at some $x_0<1$; hence if
+  $11\in K_z$ its top is nontrivial, so $3$ tilts of $(-1,-\delta)$
+  already clear the entire right side at $Q$ by
+  Lemma~\ref{lem:side-clear}(b).
+\item \emph{Subcase B: Some odd vertex $u$ has right singleton $10$.}
+  Then $u$ has nontrivial bottom. Observe that whenever its even mate
+  $u^*$ carries $11$, $u^*$ carries both $00$ and $11$, and by
+  Proposition~\ref{prop:endpoint}(d) applied to $10$ at $u$, $u^*$ has
+  singleton bottom ($00$) and singleton right ($11$); either unit chord
+  at $u^*$ then forces $01\in K_{u^*}$, whence $\operatorname{col}(u)\neq P$
+  (since $P$'s even vertex lacks $01$).
+  \begin{itemize}
+  \item If $11$ occurs only on odd vertices: let $A,C$ be the disjoint
+    sets of odd vertices with right singletons $10,11$. If both are
+    nonempty, pick $z\in(A\cup C)\setminus P$ (exists since
+    $A,C\neq\emptyset$ and $P$ has only one odd vertex), set
+    $Q=\operatorname{col}(z)\neq P$, and take two disjoint edges
+    $[v_A,e_1],[v_C,e_2]$ with $v_A\in A,v_C\in C$ and following even
+    neighbors $e_1,e_2$; give $(-1,\delta)$ two tilts outside
+    $[v_C,e_2]$ and $(-1,-\delta)$ two tilts outside $[v_A,e_1]$ ($4$
+    lights). If $C=\emptyset$, pick any $Q\neq P$ with odd $z$ (having
+    intermediate left contact $(0,a)$) and use $(-1,a),(-1,a-1)$ at $z$
+    plus two tilts of $(-1,\delta)$ ($4$ lights).
+  \item If $11$ occurs on both parities: by
+    Proposition~\ref{prop:extra-omit}(b) with $00\in K_{u^*}$ and
+    nontrivial bottom at $u$, every shared $11$-edge must meet
+    $\operatorname{col}(u)$. Since $11$ has shared cycle edges at two
+    distinct column transitions (Step~1) whose incident column pairs
+    share at most one column ($k\ge 3$), $u$ is the \emph{unique}
+    vertex with right singleton $10$. Moreover $u^*$ carries $11$ (as
+    $u$ does not), so $Q:=\operatorname{col}(u)\neq P$ and both right
+    intervals at $Q$ are opposite singletons. One tilt of $(-1,\delta)$
+    at $u$ plus $3$ tilts of $(-1,-\delta)$ on a serving triple give
+    $4$ lights.
+  \item If $11$ occurs precisely on all even vertices: before choosing
+    $P$ in Step~2, reflect across $x+y=1$ (swapping $00\leftrightarrow 11$
+    and fixing $01,10$) so that a chosen even vertex $v$ lacking $01$
+    (hence carrying $00,11$ and neither $01$ nor $10$, so any unit
+    chord is intermediate) has a horizontal unit chord and therefore a
+    nontrivial right interval. Then apply Step~2; if Subcase~A applies
+    we are done, else take $u$ with right singleton $10$ and set
+    $Q=\operatorname{col}(u)\neq P$ (since $u^*$ is even and carries
+    $11$). Pick an odd vertex $w$ lacking $10$. Choose two disjoint
+    cycle edges $e_1=[v,x_1]$ ($x_1\neq w$) and $e_2=[w,x_2]$
+    ($x_2\neq v$), disjoint for all odd $k\ge 3$ by parity. Then $e_1$
+    contains no right singleton at $11$ ($v$ has nontrivial right,
+    odd $x_1$ lacks $11$) and $e_2$ contains no right singleton at $10$.
+    Two tilts of $(-1,-\delta)$ outside $e_1$ and two of $(-1,\delta)$
+    outside $e_2$ give $4$ lights.
+  \end{itemize}
+\end{itemize}
+In every subcase, $3+4+8=15$ lights contradict $I(K)\ge 16$.
+\end{proof}
+
+\subsection{Exactly one large corner, and all four corners small}
+
+\begin{proposition}[Exactly one large corner]\label{prop:one-large}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ ($k\ge 3$), if
+exactly one corner of $S$ is large ($p_c=3$) and the other three are
+small ($p\le 2$), then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$ and normalize the unique large corner to $00$. By
+Lemma~\ref{lem:mixed-gen}(c), $r_{00}=r_{11}=r_{01}=r_{10}=3$,
+$p_{01}=p_{10}=2$, $V_{00}$ is a full parity class (called \emph{even})
+with $k\ge 3$ odd, and by Proposition~\ref{prop:no-double} $V_{11}$
+lies solely on odd vertices.
+
+By the two-color argument at the start of Proposition~\ref{prop:opp-odd},
+$01$ and $10$ occur on opposite parities. Swap $x,y$ if needed so $01$
+occurs only at even vertices and $10$ only at odd vertices. Now
+$00,01$ occur only at even vertices (with $00$ on all evens and $01$
+missing some even vertex) and $10,11$ occur only at odd vertices.
+Applying Step~2 ($3$ left lights at $P$) and Step~3 Subcase~A or
+Subcase~B ($11$ only on odd vertices, $4$ right lights at $Q\neq P$) of
+Proposition~\ref{prop:opp-odd}---which use \emph{only} these parity
+incidences, the endpoint-test constraints of
+Proposition~\ref{prop:endpoint}(b),(d) on the small diagonal
+$\{01,10\}$ (valid here since $p_{01}=p_{10}=2$), the vertex
+singleton-side unit-chord estimates, and Lemma~\ref{lem:side-clear}(a)---yields
+$3+4+8=15$ lights, contradiction.
+\end{proof}
+
+\begin{proposition}[All four corners small]\label{prop:all-small}
+Under Theorem~\ref{thm:main} on a paired $2k$-gon $B$ ($k\ge 3$), if
+all four corners of $S$ are small ($p_c\le 2$), then $I(K)\le 15$.
+\end{proposition}
+
+\begin{proof}
+Suppose $I(K)\ge 16$. By Lemma~\ref{lem:mixed-gen}(c) and
+Proposition~\ref{prop:no-double}, all four counts $p_c=2$, all four
+$r_c=3$, every corner mark is independent on the cycle-plus-columns
+graph and misses a column, opposite marks never coexist at a vertex,
+and any singleton side at a corner occurs only at a vertex (with
+nontrivial adjacent side by its unit chord).
+
+\emph{Step 1: All eight endpoint-singleton types occur.}
+Suppose for contradiction that no vertex has singleton left interval at
+$01$. If some column $P$ missing $01$ has no $00$ or has $00$ with
+nontrivial bottom, $3$ tilts of $(1,\delta)$ clear the left side at $P$
+by Lemma~\ref{lem:side-clear}(b). Otherwise every column missing $01$
+has a vertex $p$ carrying $00$ with singleton bottom (hence nontrivial
+left interval); let $U$ be these vertices and $V=V_{01}$ (every vertex
+of $V$ has nontrivial left interval by assumption). Each column has one
+member of $U\cup V$, and all their mates have strictly intermediate
+left singletons (mates of $V=V_{01}$ cannot carry $00$, since Proposition~\ref{prop:endpoint}(d) reflected to the opposite diagonal $\{00,11\}$ would force the corresponding vertex of $V$ to have a singleton left face); both $U$ and $V$ are nonempty ($U\neq\emptyset$
+because $01$ misses a column, and if $V=\emptyset$ then $U$ would meet
+every column, contradicting the missing column of $00$ directly). There exist $p\in U$ and
+$t\in V$ at cycle distance in $[2,k-1]$: else every $U$-vertex would be
+adjacent to every $V$-vertex (opposite vertices being excluded), and
+applying Proposition~\ref{prop:endpoint}(b) to each such adjacent pair
+would force $S_{01}=\{\operatorname{col}(p)\}$ and
+$S_{00}=\{\operatorname{col}(t)\}$, giving $|U|=|V|=1$, impossible
+for $k\ge 3$. Let $q$ immediately precede $t$ along the shorter path
+from $p$ to $t$ (distance $\le k-2$ from $p$), and set
+$P=\operatorname{col}(p)$. By the exact separation argument of
+Proposition~\ref{prop:opp-odd} Step~2 (since $g\cdot t\ge g\cdot q$ and
+$g\cdot p^*>g\cdot q$ for $g\neq 0$ minimized at $p$), one light
+illuminates $(p,0,0)$ and the left singleton at $q$ if present; $2$
+tilts of $(1,0)$ outside $[q,t]$ clear all remaining left targets (all
+strictly intermediate), giving $3$ left lights at $P$. Combining with
+Lemma~\ref{lem:side-clear}(c) ($4$ right lights at $Q\neq P$) and
+Lemma~\ref{lem:side-clear}(a) ($8$ final lights) gives $15$,
+contradiction. By symmetry, all eight endpoint-singleton types occur.
+
+\emph{Step 2: $k$ must be even.}
+Suppose $k$ is odd. Applying the two-color argument of
+Proposition~\ref{prop:opp-odd} to both diagonals gives opposite
+parities for $01,10$ and for $00,11$; swap $x,y$ if needed so $00,01$
+are even and $10,11$ are odd. In the $E,N$ coloring ($01\mapsto E$,
+$10\mapsto N$), at most one even vertex can be colored $N$: if a column
+is monochromatic, parity is fixed outside that column; if all columns
+split with a parity change, both missing sets equal one single column
+with fixed parity elsewhere; in each case $E$ is even elsewhere by the
+nonempty $01,10$ sets. Every vertex with singleton left $00$ fails $E$,
+hence receives $N$; thus there is a unique such vertex $p$. Set
+$P=\operatorname{col}(p)$ (its odd mate has strictly intermediate left
+interval). Give $(1,\delta)$ one inward tilt serving $[p,w]$ (where $w$
+is the following odd neighbor of $p$, which cannot carry $01$) and give
+$(1,-\delta)$ the two tilts serving $B\setminus[p,w]$; by
+Lemma~\ref{lem:side-clear}(b) these $3$ lights clear the left side at
+$P$. Combined with Lemma~\ref{lem:side-clear}(c) and~(a), this gives
+$3+4+8=15$, contradiction. Thus $k\ge 4$ is even.
+
+\emph{Step 3: Closure for even $k\ge 4$.}
+By Lemma~\ref{lem:even-missing} applied to both diagonals, $01,10$
+share one unique missing column $j$, and $00,11$ share one unique
+missing column $i$. At every column outside $\{i,j\}$, each vertex
+carries one corner from each diagonal, hence a whole square side, with
+opposite whole sides in the column; along consecutive columns outside
+$\{i,j\}$, adjacent vertices have disjoint marks and hence opposite
+whole sides, keeping the axis of whole sides constant.
+\begin{itemize}
+\item If $i=j$, all other columns share one axis of whole sides
+  (normalized to vertical); then $00$ brings $01$ outside $i$ and is
+  absent at $i$, eliminating singleton left $00$, contradicting Step~1.
+\item If $i,j$ are neighboring columns, normalize the common axis
+  outside $\{i,j\}$ to vertical. Singleton left $00$ occurs only at the
+  unique $00$-vertex $p\in j$, and singleton left $01$ occurs only at
+  the unique $01$-vertex $q'\in i$. Pick a cycle neighbor $w$ of $p$
+  different from $q'$. Giving $(1,\delta)$ one tilt serving $[p,w]$ and
+  $(1,-\delta)$ the two tilts serving $B\setminus[p,w]$ clears the left
+  side at $P=j$ (as $p^*$ carries only $11$, hence has strictly
+  intermediate left interval). Lemma~\ref{lem:side-clear}(c) and~(a)
+  give $3+4+8=15$, contradiction.
+\item If $i,j$ are separated columns, let $p\in j$ carry $11$ (so $p$
+  carries no other corner). Swap $x,y$ if needed so $p$ has nontrivial
+  top interval, and let $q$ be a neighbor of $p$ carrying $01$
+  (Lemma~\ref{lem:even-missing}). Since $i,j$ are separated,
+  $\operatorname{col}(q)\notin\{i,j\}$, so $q$ carries $00$ and $01$
+  (full left side, as $11$ is excluded by adjacency to $p$). Applying
+  Case~1 of Proposition~\ref{prop:opp-even} verbatim on $F=[p,q]$
+  (2 tilts of $-J$ outside $j$, 1 special light $(1,-\delta)$ at $p$,
+  2 regular $J$ tilts outside $j$, and 10 final lights $3N+3W+2E+2D$)
+  yields $I(K)\le 15$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Assembly of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $B$ is a parallelogram, an affine map makes $B=[0,1]^2$. Since every
+extreme-base fiber meets $x=0$ and $x=1$, the projection of $K$ onto
+$(p,x)$ is the exact unit $3$-cube $[0,1]^3$, so
+Lemma~\ref{lem:davis} ($n=3$) yields $I(K)\le 16$, with equality
+if and only if $K$ is a four-dimensional parallelotope.
+
+Now assume $B$ is not a parallelogram and suppose for contradiction
+that $I(K)\ge 16$. By Proposition~\ref{prop:classify}(a), $B$ lies in
+Class~I or Class~II. Class~I is eliminated by
+Proposition~\ref{prop:trunc-sq} ($k=1$) and
+Proposition~\ref{prop:chain-cap} ($k\ge 2$). In Class~II ($B$ a paired
+$2k$-gon, $k\ge 3$), all five possible large-corner configurations are
+eliminated: three or four large corners by
+Proposition~\ref{prop:three-large}; two adjacent large corners by
+Proposition~\ref{prop:adj-opp}; two opposite large corners by
+Propositions~\ref{prop:opp-even} and~\ref{prop:opp-odd}; one large
+corner by Proposition~\ref{prop:one-large}; and all four corners small
+by Proposition~\ref{prop:all-small}. This contradiction proves
+$I(K)\le 15$ for every non-parallelogram planar base $B$, completing
+the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:non-iso}: chord-free bound under non-isolated extreme corners}
+\label{sec:non-iso}
+
+\begin{proof}[Proof of Theorem~\ref{thm:non-iso}]
+If $B$ is a parallelogram, normalizing $B=[0,1]^2$ makes the projection
+of $K$ onto $(p,x)$ equal to $[0,1]^3$ (since every extreme-base fiber
+meets all four sides of $S$), so Lemma~\ref{lem:davis} ($n=3$) yields
+$I(K)\le 16$.
+
+Assume henceforth that $B$ is not a parallelogram and suppose for
+contradiction that $I(K)\ge 17$. By Proposition~\ref{prop:classify}(b),
+$B$ is a paired $2k$-gon with $k\ge 3$ odd, all four $r_c=3$, on each
+diagonal one corner is large ($p=3$) and the other has $p\ge 2$, every
+$V_c$ is independent under cycle adjacency and strict opposition, every
+large mark fills a parity class, and every small mark ($p_c=2$) misses
+some column. By Lemma~\ref{lem:basics}(c), fibers and coordinate
+intervals are continuous on $B$ and $B\times[0,1]$. Moreover, every
+fiber $K_r$ ($r\in B$) has nonempty planar interior: a degenerate
+vertex fiber would be a full diagonal, violating the incident-side
+condition at its corners, so all vertex fibers have interior, hence all
+fibers do by interpolation.
+
+\emph{Step 1: No vertex carries opposite square corners.}
+Suppose for contradiction that a vertex $q$ carries both $01$ and $10$.
+By independence under strict opposition, its mate $p=q^*$ carries
+neither $01$ nor $10$. At $p$, comparing left and bottom faces (if both
+are singletons $(0,a)$ and $(b,0)$, then $a=b=0$ violates the
+incident-side condition at $00$ and $a=b=1$ is impossible since
+$01,10\notin K_p$) shows that $p$ passes at least one of the endpoint
+tests $E,N$ and (reflected) at least one of $D,W$, counting interior
+ties as passes.
+
+Notice that the single-column omission argument of
+Proposition~\ref{prop:endpoint}(b)--(c) at $p$ uses only four-side
+contacts, interior of $K_p$, polygonal continuity, and Stage~3 of
+Theorem~\ref{thm:diag-bound}: to omit $E$ on $P=\{p,q\}$, after fixing
+the opposite diagonal lights (or simultaneously when both diagonal
+triples are fixed together), impose the compact target $T_E$
+of~\eqref{eq:E-target} at $p$ on $J=(1,-1)$ (since $01,10\notin K_p$,
+$K_p$ crosses $x+y=1$ strictly, so there is no tie at $x+y=1$; in case
+of an interior tie $(p,0,a)$, pick $w\in\intr B$ with coordinate sum
+$<a$ from $00$, perturb $w$ slightly so $h=w-p$ is generic, and extend
+$h$ to a serving triple for $J$ since $k+1\le 2(k-1)$); to omit $N$,
+interchange $x,y$ using $-J$; to omit $D$ or $W$, reflect across
+$x+y=1$. At $q$ (carrying both $01$ and $10$), on $|x+y-1|>0$ both
+pairs $\{N,W\}$ and $\{E,D\}$ suffice by Stage~2 of
+Theorem~\ref{thm:diag-bound}, while on $x+y=1$ away from $\{01,10\}$
+any three of $\{E,N,W,D\}$ suffice (since $K_q$ has interior, any
+point of $(01,10)$ either lies in $\intr K_q$, or has both positive
+rooms covered by $E$ and $N$, or has both negative rooms covered by
+$W$ and $D$).
+\begin{itemize}
+\item If one of $01,10$ is small (say $p_{10}=2$), let $R$ be a column
+  missing $10$. Since $q\in V_{10}$, $R$ is disjoint from $P=\{p,q\}$,
+  so both $J$ and $-J$ are available at $P$. First fix $-J$ with the
+  $2$ tangents serving $B\setminus R$ to illuminate $H_{10}\times\{10\}$,
+  leaving compact $R_0$ avoiding $10$; next fix $J$ with a serving
+  triple ($3$ lights, total $5$ diagonal lights) to illuminate
+  $H_{01}\times\{01\}$ and impose one lower omission ($E$ or $N$,
+  choosing $E$ on a tie so $J$'s triple supplies the prescribed generic
+  tilt $h$, or swapping the fixing order of $J$ and $-J$ when choosing
+  a strict $N$-omission on $-J$) at $P$. The omitted lower ray takes
+  $2$ tilts outside $P$, while the other three nearly axial rays take
+  $3$ tilts each ($11$ lights). Outside $P$ all four nearly axial rays
+  are available (covering the compact remainder after both diagonal families, off $P$,
+  by Stage~3 of Theorem~\ref{thm:diag-bound}); at $p$, the surviving
+  lower ray covers $x+y\le 1$ and $W,D$ cover $x+y>1$; at $q$, three of
+  $\{E,N,W,D\}$ (including both $W,D$ and one of $E,N$) remain
+  available and cover the remainder at $q$. Total: $5+11=16$ lights,
+  contradiction.
+\item If both $01$ and $10$ are large ($p_{01}=p_{10}=3$), both occupy
+  the same parity class (that of $q$). Since $k\ge 3$, pick two
+  distinct columns $P_1=\{p_1,q_1\}$ and $P_2=\{p_2,q_2\}$ with
+  $q_1,q_2$ carrying both $01,10$ and $p_1,p_2$ carrying neither. Give
+  both $J$ and $-J$ serving triples ($6$ diagonal lights), requiring
+  them simultaneously to cover the entire diagonal $x+y=1$ on all of
+  $B$ (every fiber meets $x+y=1$ in a positive-length segment by four
+  contacts and nondegeneracy, so Lemma~\ref{lem:tilting-compact}(c) applies as
+  in Lemma~\ref{lem:mixed-gen}(b)) together with one lower omission
+  ($E$ or $N$; choose $E$ on a tie, prescribing at most one generic
+  direction $h_1$ in $J$'s triple to resolve the tie at $p_1$) at $P_1$
+  and one upper omission ($W$ or $D$; choose $W$ on a tie, prescribing
+  at most one generic direction $h_2$ in $-J$'s triple to resolve the
+  tie at $p_2$) at $P_2$. Because $p_1,p_2$ lack $01,10$, their fibers
+  cross $x+y=1$ strictly, and each diagonal triple carries at most one
+  prescribed generic direction ($h_1$ for $J$ at $p_1$, $h_2$ for $-J$
+  at $p_2$) handling its exceptional tie independently of all other
+  targets. On the compact remainder ($|x+y-1|\ge\delta>0$), the two
+  omitted rays are distinct (one lower, one upper) and take $2$ tilts
+  outside $P_1$ and $P_2$ respectively, while the other two take $3$
+  tilts each ($10$ lights): at $q_1$ the surviving pair covers
+  $|x+y-1|\ge\delta$ (one of $\{N,W\},\{E,D\}$ has both rays available
+  since $P_1\cap P_2=\emptyset$), and symmetrically at $q_2$. Total:
+  $6+10=16$ lights, contradiction.
+\end{itemize}
+By symmetry, no vertex carries opposite corners on either diagonal.
+
+\emph{Step 2: Six bottom lights, at most four singleton-top lights, and
+six final lights.}
+Choose two adjacent large marks (one from each diagonal) and normalize
+them to $00$ and $10$. Since each fills a parity class, they occupy
+either the same parity class or opposite parity classes; by
+Lemma~\ref{lem:six-bottom}(b) or~(c) (which use only full-parity bottom
+corners and interior of fibers, with no unit chords), $6$ ambient
+lights illuminate the entire bottom face $K\cap\{y=0\}$.
+
+Because $V_{01},V_{11}$ are independent, any singleton top at $01$ or
+$11$ occurs only at a vertex and has a nontrivial adjacent vertical
+side by the incident-side hypothesis. Let $A,C\subseteq\vertset B$ be
+the disjoint sets of vertices with singleton tops at $01,11$
+respectively.
+\begin{itemize}
+\item \emph{Exactly two large marks ($00,10$ large, $01,11$ small):}
+  Each of $A,C$ is independent and misses a column, so as in
+  Lemma~\ref{lem:side-clear}(c) there exist disjoint graph edges
+  $e_A,e_C$ avoiding $A,C$ respectively. Giving $(\delta,-1)$ two tilts
+  outside $e_A$ and $(-\delta,-1)$ two tilts outside $e_C$ ($4$ lights)
+  illuminates all singleton tops by Lemma~\ref{lem:side-clear}(b)
+  rotated to the top.
+\item \emph{Three or four large marks:} Normalize $00,10,01$ large with
+  $00$ even. By Step~1, every $11$-vertex is odd, and since $10,01$ are
+  disjoint large marks, one of them fills the odd parity. Swap $x,y$ if
+  needed (fixing $00,11$ and choosing the $6$ bottom lights in these
+  coordinates) so $01$ fills the odd parity. Then every vertex carrying
+  $11$ also carries $01$ (full top), so $C=\emptyset$ (no singleton top
+  at $11$ occurs anywhere). Three tilts of $(\delta,-1)$ on a serving
+  base triple then illuminate all singleton tops by
+  Lemma~\ref{lem:side-clear}(b).
+\end{itemize}
+
+Finally, every remaining point has $y>0$ and positive $x$-interval
+length (singleton tops and bottom are served, and intermediate heights
+have positive horizontal width by planar interior). Taking the $6$
+lights $(\tau h,\pm 1,-\tau)$ on a serving base triple $\{h_1,h_2,h_3\}$
+for small $\tau>0$ illuminates all remaining points by interval
+continuity on $B\times[0,1]$ (as in Lemma~\ref{lem:side-clear}(a)).
+Total: at most $6+4+6=16$ lights, contradicting $I(K)\ge 17$.
+\end{proof}
+
+
+\section{Proof of Theorem~\ref{thm:inner-poly}: inner polygon and chord-free bound for paired polygons}
+\label{sec:inner-poly}
+
+Let $B\subset\R^2$ be a paired convex $2k$-gon ($k\ge 4$) with vertices
+$v_0,v_1,\dots,v_{2k-1}$ in counterclockwise cyclic order (indices
+modulo $2k$) and edge vectors $e_i=v_{i+1}-v_i$. Figure~\ref{fig:inner-poly}
+illustrates the short-diagonal crossings $X_i=[v_{i-1},v_{i+1}]\cap[v_i,v_{i+2}]$
+and the resulting inner polygon $T=\conv\{X_0,\dots,X_{2k-1}\}\subseteq\intr B$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.65, >=Stealth]
+  \foreach \i in {0,...,7}{
+    \coordinate (v\i) at ({22.5+45*\i}:1.35);
+  }
+  \draw[thick] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v7)--cycle;
+  \foreach \i in {0,...,7}{
+    \pgfmathtruncatemacro{\j}{mod(\i+2,8)}
+    \draw[gray!55, thin] (v\i)--(v\j);
+  }
+  \foreach \i in {0,...,7}{
+    \coordinate (c\i) at ({45*\i}:1.0332);
+  }
+  \fill[blue!14, draw=blue!70!black, thick] (c0)--(c1)--(c2)--(c3)--(c4)--(c5)--(c6)--(c7)--cycle;
+  \node[blue!75!black] at (0,0) {\small $T\times S\subseteq K$};
+  \draw[ultra thick, red!75!black] (v0)--(v1)--(v2);
+  \foreach \i in {0,...,7}{
+    \fill (v\i) circle (1.2pt);
+  }
+  \node[right] at (v0) {\scriptsize $v_0$};
+  \node[above right] at (v1) {\scriptsize $v_1$};
+  \node[above] at (v2) {\scriptsize $v_2$};
+  \draw[->, thick, red!75!black] (v1) -- ++(247.5:0.72) node[below left=-1pt] {\scriptsize $h$};
+\end{tikzpicture}
+\caption{Short-diagonal crossings of a paired $2k$-gon ($k=4$ shown) producing the inner polygon $T\subseteq\intr B$ with $T\times S\subseteq K$ and a single boundary direction $h$ steering a closed boundary arc into $T$ (Theorem~\ref{thm:inner-poly}).}
+\label{fig:inner-poly}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inner-poly}]
+For each $i\in\{0,\dots,2k-1\}$, let
+\[
+  X_i:=[v_{i-1},v_{i+1}]\cap[v_i,v_{i+2}]
+\]
+be the crossing of the two indicated short diagonals, and set
+$T:=\conv\{X_0,\dots,X_{2k-1}\}\subseteq\intr B$. We claim that
+$T\times S\subseteq K$. Fix any corner $c\in\{0,1\}^2$. Because the
+compact convex set $H_c$ meets every edge of $B$, any linear functional
+$\ell$ on $\R^2$ exceeds $\max_{H_c}\ell$ at \emph{at most one} vertex
+of $B$ (the strict upper level on $\vertset B$ is a consecutive run
+and cannot contain two adjacent vertices). Each $X_i$ lies on two
+segments $[v_{i-1},v_{i+1}]$ and $[v_i,v_{i+2}]$ whose endpoint sets
+are disjoint, so at least one of these two segments has both endpoints
+satisfying $\ell\le\max_{H_c}\ell$, whence $\ell(X_i)\le\max_{H_c}\ell$.
+By separation, $X_i\in H_c$ for every $i$ and every corner $c$, so
+$T\times S\subseteq K$ by convexity.
+
+Let $d_i$ be the increasing real angle lift of the short diagonal
+vector $v_{i+2}-v_i=e_i+e_{i+1}$, so that
+$\angle e_i<d_i<\angle e_{i+1}$ and $\angle e_{i+k}=\angle e_i+\pi$.
+Whenever $b>a$ satisfies
+\begin{equation}\label{eq:fav-arc}
+  d_b\le d_{a-2}+\pi,
+\end{equation}
+choose a unit vector $h$ with angle in $[d_b,d_{a-2}+\pi]$. Every
+forward edge $e_j$ ($a-1\le j\le b$) turns strictly counterclockwise
+by less than $\pi$ to $h$, so $h$ enters $B$ strictly at every vertex
+of the closed boundary arc $A_{a,b}$ from $v_a$ to $v_b$. The linear
+functional $L(w)=\det(w,h)$ increases strictly along $A_{a,b}$ and
+satisfies $L(X_{a-1})\le L(v_a)$ (since $X_{a-1}$ lies from $v_a$
+toward $v_{a-2}$) and $L(X_b)\ge L(v_b)$ (since $X_b$ lies from $v_b$
+toward $v_{b+2}$). Hence the segment $[X_{a-1},X_b]\subseteq T$ meets
+the ray $w+\R_{>0}h$ for every $w\in A_{a,b}$ at a positive step
+bounded by $\diam B$. Appending the four planar sign vectors
+$(\pm\eta,\pm\eta)$ to $h$ with $0<\eta\diam B<1/2$, at this step at
+least one sign lands in $T\times\intr S\subseteq\intr K$ (any outward
+normal of $K$ at a point of $T\times\intr S$ annihilates $S$ and would
+support $B$ at an interior point, impossible). Thus $4$ ambient lights
+illuminate all fibers over $A_{a,b}$ (equality in~\eqref{eq:fav-arc}
+is permitted).
+
+An arc of $k-3$ edges always satisfies~\eqref{eq:fav-arc} because
+$d_{a+k-3}<\angle e_{a+k-2}=\angle e_{a-2}+\pi<d_{a-2}+\pi$. Call a
+start $a$ \emph{favorable} if the arc of $k-2$ edges from $v_a$ to
+$v_{a+k-2}$ satisfies~\eqref{eq:fav-arc}. Comparing
+$d_{a+k-2}$ with $d_{a-2}+\pi$ in the two opposite orders shows that
+among each opposite pair $\{a,a+k\}$, at least one is favorable (and
+every shorter positive arc from a favorable start also
+satisfies~\eqref{eq:fav-arc}).
+
+\emph{Proof of~(a) ($k\ge 4$).} For $k\ge 5$, choose a favorable start
+$a$; two successive closed arcs of lengths $k-2$ and $k-3$ cover
+$2k-5\ge k$ consecutive edges. For $k=4$, we need two favorable starts
+$a$ and $a+2$: if no such pair existed, the favorable starts would
+form an independent set on each of the two step-$2$ four-cycles,
+forcing each four-cycle to have at most two (hence opposite) favorable
+starts, leaving an opposite pair $\{a,a+4\}$ with no favorable start,
+impossible. Thus $8$ lights cover at least $k$ consecutive closed edges
+including both endpoints. The compact remainder projects off these $k$
+closed edges, so all remaining boundary normals lie in an arc of at
+most $k$ consecutive edge normals (length strictly less than $\pi$).
+One base direction therefore illuminates the remaining projection. Since $T\times S\subseteq K$ (with $T$ nonempty) already guarantees that $K$ crosses $x+y=1$ strictly, Lemma~\ref{lem:mixed-gen}(b) costs $6$ more lights, giving
+$8+6=14$.
+
+\emph{Proof of~(b) ($k\ge 8$, no chords).} Since
+$(k-2)+(k-3)+(k-3)=3k-8\ge 2k$, starting at a favorable vertex three
+closed arcs cover all of $\bd B$, using $3\times 4=12$ lights. Observe
+that $X_i\neq X_{i+1}$ (otherwise $[v_{i-1},v_{i+1}]\cap[v_{i+1},v_{i+3}]=\{v_{i+1}\}$
+would lie on $[v_i,v_{i+2}]$, impossible). Hence for any $w\in\intr B$
+there is $z\in T\setminus\{w\}$. Extending the ray from $z$ through $w$
+hits $\bd B$ at $w'$, so $w=(1-\lambda)z+\lambda w'$ ($\lambda\in(0,1)$);
+if $w'+t h\in T$ for the assigned direction $h$ of $w'$, then
+$w+(\lambda t)h=(1-\lambda)z+\lambda(w'+th)\in T$ with step
+$\lambda t\le\diam B$. Thus the very same $12$ lights illuminate every
+fiber over $\intr B$ as well, proving $I(K)\le 12$.
+\end{proof}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
