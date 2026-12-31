@@ -1,0 +1,27 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "ParallelPlanes.planar_b",
+    "ParallelPlanes.three_planes",
+    "ParallelPlanes.polytope_few_vertices",
+    "ParallelPlanes.one_extra",
+    "ParallelPlanes.mixed_bound",
+    "ParallelPlanes.box_image_number",
+    "ParallelPlanes.diagonal",
+    "ParallelPlanes.nonisolated",
+    "ParallelPlanes.inner_polygon",
+    "ParallelPlanes.spectrum",
+    "ParallelPlanes.finite_projection",
+    "ParallelPlanes.assignment",
+    "ParallelPlanes.universal",
+    "ParallelPlanes.universal_planar"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

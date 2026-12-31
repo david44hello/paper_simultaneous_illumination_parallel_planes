@@ -1,0 +1,27 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1	138-157	ParallelPlanes.planar_b	PROVED	Exact planar simultaneous illumination sequence 4, 6, 7, 9, then 2t for t ≥ 5; sharp inclusive light-angle thresholds 45 and 30 degrees for 0 < φ ≤ 90; bound 2t for t ≥ 2 with a parallelogram.	yes
+Theorem 1.2	175-186	ParallelPlanes.three_planes	PROVED	In dimension three, at most three projected extreme-point locations give I(K) ≤ 8 with equality iff K is a parallelepiped, and at most four give I(K) ≤ 9.	yes
+Theorem 1.3	191-195	-	not proved yet	Six parallel two-planes in dimension four (bound 16 and rigidity) remain open in general; one_extra at n = 2 covers at most five locations.	no
+Theorem 1.4(a)	205-210	ParallelPlanes.polytope_few_vertices	PROVED	For n ≥ 2, a full-dimensional non-parallelotope convex polytope with at most 2^n + 2 vertices has I(B) ≤ 2^n - 1.	yes
+Theorem 1.4(b)	211-216	ParallelPlanes.one_extra	PROVED	For n ≥ 2, at most 2^n + 1 projected extreme-point locations give Hadwiger's bound and rigidity, and I(K) ≤ 4 · 2^n - 1 for non-parallelotope bases.	yes
+Theorem 1.4(c)	211-217	-	not proved yet	Parallelotope base with 2^n + 2 projected extreme-point locations remains open.	no
+Theorem 1.4(d)	211-222	-	not proved yet	At most one site of cost at most 2 with 2^n + 2 projected extreme-point locations remains open.	no
+Theorem 1.5 (upper bound)	241-253	ParallelPlanes.mixed_bound	PROVED	I(K) ≤ 16 over arbitrary planar bases with four-side contacts and mixed horizontal or vertical unit chords in extreme fibers.	yes
+Theorem 1.5 (sufficiency)	254-257	ParallelPlanes.box_image_number	PROVED	Every invertible affine image of the four-dimensional unit cube has illumination number 16.	yes
+Theorem 1.5 (necessity and strictness)	254-257	-	not proved yet	Converse parallelotope rigidity at 16 and the strict bound 15 for non-parallelogram bases remain open.	no
+Theorem 1.6	259-275	ParallelPlanes.diagonal	PROVED	Both diagonal crossing orientations in every dimension n ≥ 1 under four-side contacts and the corresponding incident-corner conditions.	yes
+Theorem 1.7	277-289	ParallelPlanes.nonisolated	PROVED	I(K) ≤ 16 over arbitrary planar bases under four-side contacts and incident-side non-isolation at every occurring corner.	yes
+Theorem 1.8	308-323	ParallelPlanes.inner_polygon	PROVED	Over paired convex 2k-gons with every corner occurring on every closed edge: I(K) ≤ 14 for k ≥ 4 with four-side contacts and mixed unit chords, and I(K) ≤ 12 for k ≥ 8 without them.	yes
+Theorem 1.9	335-346	-	not proved yet	Unrestricted four-side contacts over arbitrary paired 2k-gons and converse equality at k = 2 remain open; box_image_number proves sufficiency for parallelotopes and box_base proves the k = 2 upper bound.	no
+Theorem 3.1	462-484	ParallelPlanes.spectrum	PROVED	One-unit gap between packing and simultaneous illumination, exact attained spectrum with threshold change at t = 11, and threshold implication for all k > 0.	yes
+Theorem 3.2	502-524	ParallelPlanes.finite_projection	PROVED	Valid-grouping bound, minimum-group budget bound, equality characterization by pairwise incompatible extreme points, and both numerical criteria for Hadwiger's bound and rigidity.	yes
+Theorem 3.3	534-548	ParallelPlanes.assignment	PROVED	Disjoint two-vertex and three-vertex assignments on polytope bases: bound 4v, 4v incompatible points at equality, and Hadwiger's bound with rigidity when v ≤ 2^n.	yes
+Theorem 3.4(a)-(c)	555-575	ParallelPlanes.universal	PROVED	Six ambient lights for jointly inward compact subsets, 6 I(conv H) and 6 I(B) total bounds, and five lights for three jointly inward points under a full-square witness and full-side fibers.	yes
+Theorem 3.4(d)	576-584	ParallelPlanes.universal_planar	PROVED	In dimension two over a non-parallelogram base with crossed-chord full-side fibers and a corner missed on opposite supporting lines, I(K) ≤ 15.	yes
+Support (box_base)	-	ParallelPlanes.box_base	PROVED	Supporting result: I(K) ≤ 16 over parallelogram bases under four-side contacts.	no
+Support (FanChain.four_twelve)	-	ParallelPlanes.FanChain.four_twelve	PROVED	Supporting result: I(K) ≤ 12 for k ≥ 6 with a fan chain and all four corners large.	no
+Support (FanChain.large_three)	-	ParallelPlanes.FanChain.large_three	PROVED	Supporting result: I(K) ≤ 16 for k ≥ 6 with a fan chain, four-side contacts, I(B) ≤ 3 and three lower large corners.	no
+Support (FanChain.large_mixed)	-	ParallelPlanes.FanChain.large_mixed	PROVED	Supporting result: I(K) ≤ 15 for k ≥ 6 with a fan chain, four-side contacts, mixed chords, non-parallelogram base and three lower large corners.	no
+Support (tight_marks)	-	ParallelPlanes.tight_marks	PROVED	Supporting result: necessary corner-occurrence and mark-parity conditions if I(K) ≥ 16 on a non-parallelogram base under all-incident contacts.	no
+Support (three_marks)	-	ParallelPlanes.three_marks	PROVED	Supporting result: for k ≥ 6 with three large corners over a paired non-parallelogram base and four-side contacts, I(K) ≤ 16 (and ≤ 15 under all-incident contacts).	no
+Support (two_extra_obstruction)	-	ParallelPlanes.two_extra_obstruction	PROVED	Supporting result: necessary conditions for an obstruction at 2^n + 2 locations over a non-parallelotope base in dimension n ≥ 3.	no
